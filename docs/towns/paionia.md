@@ -1,0 +1,26 @@
+# Paionia
+
+`python scripts/build_paionia.py <cache_dir> data` reads maps Π.1.4.Α, Β and Γ, "sidewalk widths", of the [accessibility plan](https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap) of the Municipality of Paionia, part 1, February 2023. They are pictures of 4960 x 3507 pixels in [one archive](https://paionia.gov.gr/wp-content/uploads/2025/01/xartes_p1.zip), one each for Polykastro, Axioupoli and Goumenissa. The three are one town on this site, `paionia`, and the search finds it by each of their names.
+
+- `survey_sidewalk_*_class_m`: `none`, `<1.5`, `1.5-2.1`, `2.1-3.0` or `>3.0`, as in the legend.
+- It is the gross width, which the [report](https://paionia.gov.gr/wp-content/uploads/2025/01/tefxos_p1.pdf) calls "μικτό πλάτος", not clear passage. It was measured on site.
+- Only the streets that the plan examined have a class: 6 km of streets in the three towns.
+- `survey_date` is `2023-02`, the date on the maps. The day of the visits is not stated.
+
+## How it is read
+
+- Each map has north up and a scale bar, 591 pixels for 500 m. It is laid on today's OpenStreetMap streets by the white streets of its ground. Only one place fits, and the blocks of the picture then lie within about 1 m (median).
+- Each side of a street has a line on the edge of its block. Every 3 m along the street, its colour is read up to 16 m from the middle. A side is blank when under half of the places show a class, or under 70% of them agree.
+- "No sidewalk" is a row of grey dots. The blocks have grey outlines too, but these are thinner than the dots, which is how the two are told apart.
+- `RATED` lists the streets that the maps rate. Without it, a lane close to a main street would get the line of that street.
+- Blank by hand: the arms of the roundabout of Polykastro, and the lane beside the square of Axioupoli.
+
+## Checks
+
+- **By eye**, 31 December 2026: all stretches were looked at on top of the maps.
+- **Made-up maps**: random classes were drawn on the same streets in the same way. All 531 sides that were read had the right class, and 55 stayed blank.
+- **The report's text** (pages 70 to 82) gives average widths for some streets. They agree with the maps for Megalou Alexandrou (3.85 m), Kyprou (0.60 to 0.80 m) and Stadiou (2.90 m) in Polykastro. For 1ou Lochou Tavoulari in Goumenissa the text speaks of a sidewalk on one part and one side only, and the map draws more. The site follows the map.
+
+## Terms
+
+The site and the plan state no reuse terms, and the link "Terms of use" leads nowhere. Only the width classes and one sentence of the plan are used, with credit to the Municipality of Paionia and to Eleni Andreou, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
