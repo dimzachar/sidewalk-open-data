@@ -78,3 +78,12 @@ def test_streets_named_after_it_with_another_ending_follow_below(visit):
         look(page, typed); page.locator('#town-list [data-street]').first.wait_for()
         assert page.locator('#town-list li').first.get_attribute('data-missing') and page.locator('#town-list li').first.get_attribute('aria-selected') == 'true'
         assert street in page.locator('#town-list [data-street]').first.inner_text() and not page.locator('#town-list').get_attribute('data-lead')
+
+
+def test_of_two_names_that_sound_the_same_the_one_that_was_typed_comes_first(visit, counting):      # noqa: F811
+    page = ready(visit(360, 780, locale='el-GR', town='')); top = lambda: page.evaluate("[...document.querySelectorAll('#town-list li')].slice(0, 2).map(e => e.dataset.missing || e.dataset.town || null)")
+    for typed, first in (('Πύλη', ['pyli', 'kos']), ('Πυλί', ['kos', 'pyli']), ('Ηράκλεια', ['irakleia', 'naxos-and-small-cyclades']), ('Ηρακλειά', ['naxos-and-small-cyclades', 'irakleia'])): look(page, typed); assert top() == first, typed
+    # the same when one of them is on the map. Μυτιληνιοί is a village on Samos
+    look(page, 'Μυτιλήνη'); assert top() == ['mytilene', 'east-samos']
+    look(page, 'Μυτιληνιοί'); assert top() == ['east-samos', 'mytilene'] and not page.problems
+    page = counting(town=''); look(page, 'Μυτιλήνη'); page.press('#town', 'Enter'); page.wait_for_function("document.getElementById('town').dataset.town === 'mytilene'"); assert counted(page) == []

@@ -270,7 +270,7 @@
   "municipality_el": "Φιλοθέη-Ψυχικό",
   "regional_unit": "North Athens",
   "population_2021": 27400,
-  "status": "planned only",
+  "status": "unreachable",
   "sources": [
    {
     "title": "National planning map, layer 6: 504 city blocks filed under ΦΙΛΟΘΕΗΣ-ΨΥΧΙΚΟΥ",
@@ -2638,7 +2638,7 @@
   "municipality_el": "Αίγινα",
   "regional_unit": "Islands",
   "population_2021": 12938,
-  "status": "planned only",
+  "status": "unreachable",
   "sources": [
    {
     "title": "Mobility plan site",

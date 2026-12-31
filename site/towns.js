@@ -80,10 +80,14 @@ const Towns = (() => {
     const finder = async () => { await Promise.all([search().then(s => s.load()), load()]); if (!sights) await landmarks(); return { streets, sights, titles, lacking: lacking() }; };
     /** Whether something may be missing from the list because a file did not come. */
     const lacking = () => sights === null || !!streets?.lacking();
-    /** The towns that the typed name can mean and that are not on the map, or none when a town on the map has just that name. nothing: no street or place was found either. */
+    /** The places that the typed name can mean and that are not on the map. nothing: no street or place was found either. A town on the map that sounds like it goes first, and others of its name are left out,
+        unless they are spelt another way, as Πυλί on Kos beside Πύλη. Those are in later, or in lost when one of them, and not the town, is spelt as it was typed: ahead says that they go before the town. */
     const notHere = (typed, nothing, fit = cities(typed)) => {
-      const name = typed.trim();
-      return name.length > 2 && !fit.some(a => titles(a).some(n => sound(n) === sound(name))) ? streets.lost(name, nothing, fit.length) : [];
+      const name = typed.trim(), spelt = (names, as) => names.some(n => plain(n) === plain(as)), alike = fit.filter(a => titles(a).some(n => sound(n) === sound(name)));
+      if (name.length < 3) return { lost: [], later: [] };
+      if (!alike.length) return { lost: streets.lost(name, nothing, fit.length), later: [] };
+      const other = streets.lost(name, false, true).filter(o => !alike.some(a => spelt(titles(a), o.names[1])));
+      return alike.some(a => spelt(titles(a), name)) || !other.some(o => spelt(o.names, name)) ? { lost: [], later: other } : { lost: other, later: [], ahead: true };
     };
     let gone; // a municipality that was only guessed, and then chosen
     // the town was looked for in vain, so it counts. Where another town of its municipality is on the map, that one opens, and otherwise the page that says why not
@@ -99,7 +103,7 @@ const Towns = (() => {
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
       if (!ready() || sights === undefined || lacking()) return null;
       const found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length + Object.values(look(typed)).flat().length;
-      const lost = notHere(typed, !found);
+      const { lost } = notHere(typed, !found);
       return { towns: lost.length ? 0 : cities(typed).length, streets: found, guessed: guess?.typed === typed && guess.found.length, missing: gone || lost[0]?.id };
     } }); misses.type(box.value); }).catch(() => {}));
 
@@ -145,8 +149,9 @@ const Towns = (() => {
       // a whole name goes before the start of one, and a town before a street that has only its last word typed
       const first = s => s.full || (s.sure && !fit.length);
       const seen = there ? look(typed) : NONE, any = Object.values(seen).some(x => x.length);
-      const lost = there ? notHere(typed, !hits.length && !by.places.length && !about.length && !any, fit.map(c => c.town)).map(o => ({ missing: o })) : []; // before the streets, because many are named after a town, and after a neighbourhood with just that name
-      found = [...fit.filter(sure), ...(here.length && lost[0]?.missing.page ? [...here, ...lost] : [...lost, ...here]), ...hits.filter(first), ...fit.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
+      const away = there ? notHere(typed, !hits.length && !by.places.length && !about.length && !any, fit.map(c => c.town)) : { lost: [], later: [] }, [lost, other] = [away.lost, away.later].map(all => all.map(o => ({ missing: o }))); // before the streets, because many are named after a town, and after a neighbourhood with just that name
+      const same = [...fit.filter(sure), ...other];
+      found = [...(away.ahead ? [] : same), ...(here.length && lost[0]?.missing.page ? [...here, ...lost] : [...lost, ...here]), ...(away.ahead ? same : []), ...hits.filter(first), ...fit.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
       // Schools and health services go before the streets when a word such as "school" was typed. Otherwise a street is meant, and a few come after the first streets
       const some = by.kind || !hits.length ? by.places : by.places.slice(0, 3), before = found.findIndex(o => o.street);
       found.splice(by.kind ? (before < 0 ? found.length : before) : Math.min(found.length, 5), 0, ...some);

@@ -255,7 +255,8 @@ const Find = (() => {
       let all = [...new Set(ways.flatMap(q => [...(exact.get(same(q)) || [])]))];
       if (!all.length && nothing && !one) { all = fits(has); const long = x => Math.max(...x.own.filter(own => ways.some(q => has(q, own))).map(own => own.length)), most = Math.max(...all.map(long)); all = all.filter(x => long(x) === most); }
       for (const { o } of all) if (!found.some(f => f.id === o.id)) found.push(o);
-      return found.slice(0, AT_MOST);
+      const as = typed.trim().toLowerCase(), rank = o => (o.names.some(n => n.toLowerCase() === as) ? 0 : o.names.some(n => plain(n) === plain(as)) ? 1 : 2); // Πύλη and Πυλί sound the same: first the one that is spelt as it was typed
+      return found.sort((a, b) => rank(a) - rank(b)).slice(0, AT_MOST);
     }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: [...Object.keys(absent).map(off), ...elsewhere().map(x => x.o)] });
