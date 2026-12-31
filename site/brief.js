@@ -43,11 +43,11 @@ const Brief = (() => {
     // the first line is the headline of the page, whose words already say which part of the town it is about
     if (O.all) list.push(line(`${T('headline.' + area, { n: O.narrow, all: O.all })}. ${T('brief.nothing', { n: O.nothing })}`, `${T('brief.obstacles_basis')} ${from}.`));
     else if (F.sides.read >= SURE) list.push(line(`${t.headline ? t.headline(share(F.sides)) : T('headline.' + area, { n: share(F.sides), part })}.`, basis('brief.basis_sides', F.sides)));
+    // streets without any sidewalk and streets with two bad sides are shares of the same metres, so one line has the two and says once what they rest on
+    const none = !F.missing ? '' : F.none.bad ? ` ${T('brief.none', { bad: size(F.none.bad) })}${F.none.read < SURE ? '' : ` ${T(share(F.none) ? 'brief.share_same' : 'brief.share_same_small', { n: share(F.none), read: size(F.none.read) })}`}` : F.narrow.bad ? ` ${T('brief.none_zero')}` : '';
     if (F.narrow.read < SURE && !F.narrow.bad) list.push(line(T('brief.both_few', { read: size(F.narrow.read), all: size(F.narrow.all) }), `${from}.`)); // no street with two bad sides among a few metres says nothing about the town
-    else list.push(line(F.narrow.bad || !F.missing ? `${T(F.missing ? 'brief.narrow' : 'brief.narrow_only', { bad: size(F.narrow.bad), w })} ${of(F.narrow)}` : T('brief.narrow_zero', { w }), basis('brief.basis', F.narrow)));
+    else list.push(line(F.narrow.bad || !F.missing ? `${T(F.missing ? 'brief.narrow' : 'brief.narrow_only', { bad: size(F.narrow.bad), w })} ${of(F.narrow)}${none}` : T('brief.narrow_zero', { w }), basis('brief.basis', F.narrow)));
     if (!F.missing) list.push(`<li>${T('brief.not_marked')}</li>`);
-    else if (F.none.bad) list.push(line(`${T('brief.none', { bad: size(F.none.bad) })} ${of(F.none)}`, basis('brief.basis', F.none)));
-    else if (F.narrow.bad) list.push(line(T('brief.none_zero'), basis('brief.basis', F.none)));
     const vague = L.at !== 1.5 && L.vague ? `<p>${T('brief.vague', { w: t.nice(L.vague), limit: at })}</p>` : '';
     const end = (html) => html.replace(/μ\.\./g, 'μ.'); // a Greek unit ends in a full stop, and so may the sentence
     return {

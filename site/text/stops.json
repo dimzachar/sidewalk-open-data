@@ -16,6 +16,7 @@
  "stops.up_to": {"en": "up to {w} m", "el": "έως {w} μ."},
  "stops.between": {"en": "{a} to {b} m", "el": "{a} έως {b} μ."},
  "stops.wide": {"en": "{w} m", "el": "{w} μ."},
+ "stops.side.both": {"en": "Both sides", "el": "Και οι δύο πλευρές"},
  "stops.side.north": {"en": "North side", "el": "Βόρεια πλευρά"},
  "stops.side.north-east": {"en": "North-east side", "el": "Βορειοανατολική πλευρά"},
  "stops.side.east": {"en": "East side", "el": "Ανατολική πλευρά"},

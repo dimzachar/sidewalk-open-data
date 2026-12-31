@@ -30,7 +30,7 @@ const Report = (() => {
 #paper .planned{display:inline-block;border:1.2pt solid #000;padding:1mm 3mm;font-weight:800;margin:4mm 0 0}
 #paper figure{margin:4mm 0 4mm;break-inside:avoid}#paper figure img{display:block;width:100%;border:.6pt solid #000}#paper figcaption{display:flex;flex-wrap:wrap;gap:1mm 6mm;margin-top:2mm;font-size:9pt}
 #paper figcaption span{display:inline-flex;align-items:center;gap:2mm}#paper figcaption svg{width:9mm;height:3mm}
-#paper table{font-size:9pt;margin:2mm 0 3mm}#paper th{font-weight:600;border-bottom:1pt solid #000}#paper td{border-bottom:.4pt solid #999;padding:1.2mm 3mm 1.2mm 0}#paper :is(th,td).n{text-align:right;white-space:nowrap;padding-right:0;font-variant-numeric:tabular-nums}#paper td:first-child.i{width:8mm;font-weight:800}
+#paper table{font-size:9pt;margin:2mm 0 3mm}#paper :is(#paper-gaps,#paper-schools,#paper-health,#paper-unread) table{break-inside:avoid}#paper th{font-weight:600;border-bottom:1pt solid #000}#paper td{border-bottom:.4pt solid #999;padding:1.2mm 3mm 1.2mm 0}#paper :is(th,td).n{text-align:right;white-space:nowrap;padding-right:0;font-variant-numeric:tabular-nums}#paper td:first-child.i{width:8mm;font-weight:800}
 #paper .s{color:#333;font-size:8pt;line-height:1.35}#paper p{margin:0 0 2mm;break-inside:avoid}#paper ul.on{font-size:10pt;margin:2mm 0;padding-left:5mm}#paper ul.on .s{font-size:8.5pt}#paper .un{border:.8pt solid #000;padding:2mm 3mm;margin:2mm 0}#paper-question .un{break-inside:avoid;font-size:9.5pt}#paper-question .un>div{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}#paper-question p{white-space:pre-line}#paper-question .un>div>:last-child,#paper-question div p:last-child{margin:0}#paper thead{display:table-header-group}
 #paper .s a::after{font-size:7.5pt}}`;
 
@@ -189,13 +189,14 @@ const Report = (() => {
   async function first(t) {
     const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s > 0).slice(0, firsts(t)); if (!top.length) return null;
     const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t, slopes = await ramps(t, top.flatMap(x => x.r));
-    const notes = t.about ? Priority.thin(t.about, t) + Priority.notes(t.about, t.classes, { ...t, part: t.part }) : `<p class="s">${T('fix.method')}</p>`;
+    const notes = t.about ? Priority.thin(t.about, t) + Priority.notes(t.about, t.classes, { ...t, part: t.part, paper: true }) : `<p class="s">${T('fix.method')}</p>`;
     return {
       spots: top.map(x => x.r.slice().sort((a, b) => points(b) - points(a) || b.length_m - a.length_m)),
       html: `<section class="new" id="paper-fix"><h2>${T('council.fix')}</h2><p>${T('council.fix_lead')}</p>`
         + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
           const [what, near] = t.because(x, new Set()), way = inWay(t, x.r);
-          return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>${way && ` <span class="s hinder">${way}</span>`}`, num(x.s, 1)];
+          const part = Math.round(x.l) < Math.round(x.all) && `<span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>`; // as in "Fix first": said only where a part could not be judged
+          return [i + 1, `<b>${spell(x.n)}</b>`, [`${upper(what)}.${near ? ` ${upper(near)}.` : ''}`, [part, way && `<span class="s hinder">${way}</span>`].filter(Boolean).join(' ')].filter(Boolean).join('<br>'), num(x.s, 1)];
         })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${t.sees('obstacles') ? T('council.left_note', { year: TOWNS[t.area].surveyed }) : self.Spots ? T('council.spots_note', { year: TOWNS[t.area].surveyed }) : poor(t, top.flatMap(x => x.r)) + T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + (slopes && `<p class="s slopes">${slopes}</p>`) + parked(t) + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
     };
   }
@@ -221,7 +222,7 @@ const Report = (() => {
       return `<section id="paper-${k}"><h2>${T(k + '.title')}</h2><p>${t.part ? `${T('council.district', { n: here.length })} ` : ''}${esc(about[lang])}</p>`
         + (shown.length ? table([['', 'i'], [T('council.place.'+k)], [T('council.beside')]], shown.map((o, i) => [i + 1, `<b>${o.name ? esc(t.written(o.name)) : T(k + '.unnamed')}</b>`, o.streets.map(([name, w]) => `${typeof name === 'string' ? spell(name) : name ? esc(name[lang]) : T('council.nameless')}. ${esc(w[lang])}`).join('<br>')])) : '')
         + more(t, places(t), here.length, '/' + k) + '</section>';
-    }).join('').replace(/<\/section>$/, `<p class="s">${T('council.beside_note')}${t.can('summary') ? ' ' + T('council.beside_town') : ''}</p>$&`);
+    }).join('').replace(/<\/section>$/, `<p class="s">${T('council.beside_note')}${t.about?.read_on ? '' : ' ' + T('council.beside_osm')}${t.can('summary') ? ' ' + T('council.beside_town') : ''}</p>$&`);
   }
 
   async function unread(t) {

@@ -421,8 +421,11 @@
   "en": "This town’s source does not say which streets are main roads, so that reason is left out.",
   "el": "Η πηγή αυτής της πόλης δεν λέει ποιοι δρόμοι είναι κύριοι, γι’ αυτό αυτός ο λόγος δεν μετρά."},
  "fix.rules": {
-  "en": "Each reason adds its points within 150 m in a straight line. A street’s score is the average along the part that could be judged. The points are this map’s own choice, not an official method. A score of 0 does not mean the street meets the 1.50 m rule, because clear passage was not measured along it.",
-  "el": "Κάθε λόγος προσθέτει τους βαθμούς του σε απόσταση έως 150 μ. σε ευθεία γραμμή. Η βαθμολογία του δρόμου είναι ο μέσος όρος στο μήκος που μπορούσε να κριθεί. Οι βαθμοί είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος. Βαθμολογία 0 δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα του 1,50 μ., γιατί η ελεύθερη ζώνη όδευσης δεν μετρήθηκε κατά μήκος του."},
+  "en": "Each reason adds its points within 150 m in a straight line. A street’s score is the average along the part that could be judged. The points are this map’s own choice, not an official method.",
+  "el": "Κάθε λόγος προσθέτει τους βαθμούς του σε απόσταση έως 150 μ. σε ευθεία γραμμή. Η βαθμολογία του δρόμου είναι ο μέσος όρος στο μήκος που μπορούσε να κριθεί. Οι βαθμοί είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος."},
+ "fix.zero": {
+  "en": "A score of 0 does not mean the street meets the 1.50 m rule, because clear passage was not measured along it.",
+  "el": "Βαθμολογία 0 δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα του 1,50 μ., γιατί η ελεύθερη ζώνη όδευσης δεν μετρήθηκε κατά μήκος του."},
  "fix.places": {
   "en": "Found in OpenStreetMap near the streets judged here, on {date}: schools and kindergartens {school}, health services {health}, bus stops {bus_stop}. It may lack some, and a street near a missing school stands too low in the list. Doctors’ offices and pharmacies are not counted.",
   "el": "Στο OpenStreetMap βρέθηκαν κοντά στους δρόμους που κρίθηκαν εδώ, στις {date}: σχολεία και νηπιαγωγεία {school}, μονάδες υγείας {health}, στάσεις λεωφορείων {bus_stop}. Μπορεί να λείπουν κάποια, και ένας δρόμος κοντά σε σχολείο που λείπει είναι πιο χαμηλά στη λίστα απ’ όσο πρέπει. Τα ιατρεία και τα φαρμακεία δεν μετρούν."},
@@ -481,7 +484,7 @@
   "en": "1.5 m or more on one side for {n} m",
   "el": "1,5 μ. ή περισσότερο στη μία πλευρά σε {n} μ."},
  "rank.judged": {
-  "en": "Judged on {n} of {all} m",
+  "en": "Judged on {n} of {all} m.",
   "el": "Κρίθηκαν {n} από {all} μ."},
  "rank.first": {
   "en": "Show the first 12",
