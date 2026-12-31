@@ -61,7 +61,8 @@ def test_a_town_is_kept_removed_and_kept_again(phone):
     page.goto(page.site); ready(page, False); page.locator('#kept-line').wait_for(); find(page, 'Αραφηνίδων Αλών'); assert not page.problems
 
 def test_the_report_of_a_town_is_ready_to_print(phone):
-    page = ready(phone('#lamia')); page.evaluate("() => { window.print = () => { window.printed = 1 }; document.getElementById('sum').open = true }"); page.click('#sum-print'); page.wait_for_function('window.printed', timeout=60000)
+    page = ready(phone('#lamia'), False); page.evaluate("() => { window.print = () => { window.printed = 1 } }"); page.click('#g-town > summary'); page.click('#sum > summary')  # as a visitor does. With all groups open at once, the lists above came late and moved the button away from the press
+    page.wait_for_function("document.getElementById('sum-ask').childElementCount"); page.click('#sum-print'); page.wait_for_function('window.printed', timeout=60000)
     assert page.locator('#paper figure img').evaluate('e => e.naturalWidth') > 500 and not page.problems
 
 def test_the_pages_beside_the_map(phone):
