@@ -10,7 +10,7 @@ from test_streets_next_town import opened
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
 def rows(town): return [p for f in again.read(ROOT / f"data/{TOWNS[town].get('file', 'segments')}.geojson")['features'] if (p := f['properties'])['settlement'] == town]
-def surveyed(p): return p.get('survey_steps') or p.get('survey_pedestrian_street')
+def surveyed(p): return p.get('survey_steps') or p.get('survey_pedestrian_street') and p.get('road_class') != 'steps'
 
 def test_every_such_stretch_has_a_line_in_openstreetmap():
     for town in TOWNS:
@@ -42,3 +42,14 @@ def test_a_town_without_sidewalk_widths_says_how_many_km_are_steps(visit, town, 
 def test_no_figure_where_no_steps_are_recorded_and_none_beside_measured_sidewalks(visit):
     page = ready(visit(town='grevena'), False); assert page.inner_text('#no-fix') == TEXT['fix.planned']['en'] and not page.problems
     page = ready(visit(town='athens-1'), False); assert page.locator('#no-fix').is_hidden()
+
+@pytest.mark.parametrize('town, locale', [('dafni-ymittos', 'el-GR'), ('agios-nikolaos', 'en-GB')])
+def test_steps_that_a_survey_calls_a_pedestrian_street_are_still_named(visit, town, locale):
+    p = next(p for p in rows(town) if p['road_class'] == 'steps' and p['survey_pedestrian_street']); page = opened(visit, town, p, locale=locale); lang = locale[:2]
+    assert TEXT['class.steps'][lang] in page.inner_text('#on-foot') and TEXT['survey.pedestrian'][lang] in page.inner_text('#card dl') and not page.problems
+
+@pytest.mark.parametrize('said', [True, False])
+def test_a_plan_is_the_source_only_of_what_it_says(visit, said):
+    """Chalandri's plan draws some pedestrian streets. Others are known from OpenStreetMap alone, and the card must not name the plan for them."""
+    p = next(p for p in rows('chalandri') if p['road_class'] == 'pedestrian' and p['street_name'] and bool(p['survey_pedestrian_street']) == said); page = opened(visit, 'chalandri', p)
+    assert (TEXT['survey.type']['en'] in page.locator('#card dt').all_inner_texts()) == said and page.locator('#on-foot').count() == (not said) and not page.problems
