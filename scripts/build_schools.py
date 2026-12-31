@@ -96,7 +96,7 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
         source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
         coarse = f' {esc(S("coarse", first=num(B.LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != B.LIMITS[0] else ''
         rows = []
-        about = (f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{coarse}{f" {esc(t["why"][lang])}" if t["why"] else ""}{said(t)}</p>'
+        about = (f'<p>{esc(B.counted(texts, page, lang, n, t))}{coarse}{f" {esc(t["why"][lang])}" if t["why"] else ""}{said(t)}</p>'
                  f'<p class="s">{esc(S("source", year=year))} {source}</p><p><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p>')
         for x in t['listed']:
             streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}">{spelled(nameless.shown(s, lang) or S("street"), lang)}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
