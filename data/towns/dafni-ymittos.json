@@ -36,6 +36,10 @@
   "download": "dafni-ymittos"
  },
  "text": {
+  "when.dafni-ymittos": {
+   "en": "by February 2021",
+   "el": "έως τον Φεβρουάριο του 2021"
+  },
   "area.dafni-ymittos": {
    "en": "Dafni-Ymittos",
    "el": "Δάφνη-Υμηττός"

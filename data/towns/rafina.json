@@ -26,6 +26,10 @@
   "download": "rafina"
  },
  "text": {
+  "when.rafina": {
+   "en": "by September 2021",
+   "el": "έως τον Σεπτέμβριο του 2021"
+  },
   "area.rafina": {
    "en": "Rafina",
    "el": "Ραφήνα"

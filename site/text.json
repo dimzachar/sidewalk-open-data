@@ -118,8 +118,8 @@
   "en": "Press a row to hide it.",
   "el": "Πατήστε μια γραμμή για να την κρύψετε."},
  "key.halves": {
-  "en": "Each side counts as half its street’s length.",
-  "el": "Κάθε πλευρά μετρά για το μισό μήκος του δρόμου."},
+  "en": "Beside the colours of the map, each side counts as half its street’s length.",
+  "el": "Δίπλα στα χρώματα του χάρτη, κάθε πλευρά μετρά για το μισό μήκος του δρόμου."},
  "key.walk.none": {
   "en": "No sidewalk",
   "el": "Χωρίς πεζοδρόμιο"},
@@ -838,11 +838,11 @@
   "en": "Source:",
   "el": "Πηγή:"},
  "study.existing": {
-  "en": "Existing, {date}",
-  "el": "Υφιστάμενο, {date}"},
+  "en": "Real widths, recorded in a study, {date}",
+  "el": "Πραγματικά πλάτη, όπως καταγράφηκαν σε μελέτη, {date}"},
  "study.planned": {
-  "en": "Planned, {date}",
-  "el": "Προτεινόμενο, {date}"},
+  "en": "Planned widths, only what a study proposed, {date}",
+  "el": "Προβλεπόμενα πλάτη, μόνο ό,τι πρότεινε μελέτη, {date}"},
  "study.drawing": {
   "en": "Cross-section drawn to scale",
   "el": "Διατομή υπό κλίμακα"},
@@ -908,8 +908,8 @@
   "en": "Charging point plan of September 2021, survey date not stated",
   "el": "Σχέδιο φόρτισης οχημάτων, Σεπτέμβριος 2021. Η ημερομηνία αποτύπωσης δεν αναφέρεται"},
  "survey.2022.enough": {
-  "en": "Survey for the mobility plan, 2022",
-  "el": "Απογραφή για το ΣΒΑΚ, 2022"},
+  "en": "Mobility plan, data of 2022",
+  "el": "ΣΒΑΚ, στοιχεία του 2022"},
  "survey.undated.to_165": {
   "en": "Site survey for the accessibility plan of August 2023, day not stated",
   "el": "Επιτόπια αποτύπωση για το ΣΑΠ του Αυγούστου 2023, η ημέρα δεν αναφέρεται"},
@@ -955,9 +955,6 @@
  "side_check.unchecked": {
   "en": "<b>Which side is which is not confirmed.</b> The two widths may be swapped.",
   "el": "<b>Δεν έχει επιβεβαιωθεί ποια πλευρά είναι ποια.</b> Τα δύο πλάτη μπορεί να είναι αντίστροφα."},
- "outline": {
-  "en": "Municipal road outline, undated",
-  "el": "Περίγραμμα δρόμου του δήμου, χωρίς ημερομηνία"},
  "edges": {
   "en": "Municipal sidewalk outlines, undated",
   "el": "Περιγράμματα πεζοδρομίων του δήμου, χωρίς ημερομηνία"},
@@ -985,12 +982,6 @@
  "city_maps": {
   "en": "Municipal map system",
   "el": "Σύστημα χαρτών του δήμου"},
- "city_plan": {
-  "en": "City plan, planned",
-  "el": "Σχέδιο πόλης, προβλεπόμενο"},
- "property": {
-  "en": "Between property lines",
-  "el": "Ανάμεσα στα όρια των ιδιοκτησιών"},
  "property.note": {
   "en": "Measured on registered property lines. It is not a measured road or sidewalk.",
   "el": "Μετρήθηκε στα καταχωρισμένα όρια ιδιοκτησιών. Δεν είναι μετρημένο οδόστρωμα ή πεζοδρόμιο."},
@@ -1000,9 +991,6 @@
  "city_plan.width": {
   "en": "{w} m, sidewalks included",
   "el": "{w} μ., μαζί με τα πεζοδρόμια"},
- "city_plan.note": {
-  "en": "Legal width, which may not be built.",
-  "el": "Θεσμοθετημένο πλάτος, που ίσως δεν έχει υλοποιηθεί."},
  "thesis": {
   "en": "NTUA thesis, 2009",
   "el": "Διπλωματική εργασία ΕΜΠ, 2009"},
@@ -1377,17 +1365,17 @@
   "en": "Within 150 m of a school, neither sidewalk is 1.5 m wide on at least {km} km of streets. Only {read} km could be read there, too little to give a share.",
   "el": "Σε απόσταση έως 150 μ. από σχολείο, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. σε τουλάχιστον {km} χλμ. δρόμων. Διαβάστηκαν εκεί μόνο {read} χλμ., πολύ λίγα για να δοθεί ποσοστό."},
  "sum.basis": {
-  "en": "Both sides read on {read} of {all} km. Unknown: {unknown} km. Municipal survey, April 2020.",
-  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all} χλμ. Άγνωστα: {unknown} χλμ. Αποτύπωση του δήμου, Απρίλιος 2020."},
+  "en": "Both sides read on {read} of {all} km. Unknown: {unknown} km. Real widths, recorded in April 2020.",
+  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all} χλμ. Άγνωστα: {unknown} χλμ. Πραγματικά πλάτη, όπως καταγράφηκαν τον Απρίλιο του 2020."},
  "sum.basis_sides": {
-  "en": "Each side of a street counts separately. Unknown: {unknown} km of street sides, with or without a sidewalk. Municipal survey, April 2020.",
-  "el": "Κάθε πλευρά του δρόμου μετρά χωριστά. Άγνωστα: {unknown} χλμ. πλευρών, με ή χωρίς πεζοδρόμιο. Αποτύπωση του δήμου, Απρίλιος 2020."},
+  "en": "Each side of a street counts separately. Unknown: {unknown} km of street sides, with or without a sidewalk. Real widths, recorded in April 2020.",
+  "el": "Κάθε πλευρά του δρόμου μετρά χωριστά. Άγνωστα: {unknown} χλμ. πλευρών, με ή χωρίς πεζοδρόμιο. Πραγματικά πλάτη, όπως καταγράφηκαν τον Απρίλιο του 2020."},
  "sum.basis_school": {
   "en": "Distance in a straight line. Schools from the municipal map system and OpenStreetMap.",
   "el": "Απόσταση σε ευθεία γραμμή. Σχολεία από το σύστημα χαρτών του δήμου και το OpenStreetMap."},
  "sum.share": {
-  "en": "<b>The shares describe only the streets that could be read, not the whole town.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out.",
-  "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν, όχι όλο τον οικισμό.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν."},
+  "en": "<b>The shares describe only the streets that could be read, not the whole town.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out. Streets may have changed since they were recorded.",
+  "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν, όχι όλο τον οικισμό.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν. Οι δρόμοι μπορεί να έχουν αλλάξει από τότε που καταγράφηκαν."},
  "sum.centre": {
   "en": "In Elounda the survey covers only the centre.",
   "el": "Στην Ελούντα η αποτύπωση καλύπτει μόνο το κέντρο."},

@@ -35,6 +35,10 @@
   "download": "chaidari"
  },
  "text": {
+  "when.chaidari": {
+   "en": "by January 2023",
+   "el": "έως τον Ιανουάριο του 2023"
+  },
   "area.chaidari": {
    "en": "Chaidari",
    "el": "Χαϊδάρι"

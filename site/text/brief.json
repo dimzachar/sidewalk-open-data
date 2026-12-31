@@ -67,17 +67,13 @@
   "en": "One reading for each side of a block, at its narrowest obstacle. A reading of 1.5 m or more says nothing about the rest of the block.",
   "el": "Μία μέτρηση για κάθε πλευρά τετραγώνου, στο στενότερο εμπόδιο. Μια μέτρηση από 1,5 μ. και πάνω δεν λέει τίποτα για το υπόλοιπο τετράγωνο."
  },
- "brief.drawn": {
-  "en": "Measured for this map on a municipal drawing, not on the street",
-  "el": "Μετρήθηκε για αυτόν τον χάρτη σε σχέδιο του δήμου, όχι στον δρόμο"
- },
  "brief.vague": {
   "en": "This source has no class that ends at 1.5 m, so the limit here is {limit} m. A sidewalk in its class {w} may or may not reach 1.5 m.",
   "el": "Αυτή η πηγή δεν έχει κατηγορία που να τελειώνει στο 1,5 μ., γι’ αυτό το όριο εδώ είναι {limit} μ. Ένα πεζοδρόμιο της κατηγορίας {w} μπορεί να φτάνει ή να μη φτάνει το 1,5 μ."
  },
  "brief.whole": {
-  "en": "<b>The shares describe only the streets that could be read.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out.",
-  "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν."
+  "en": "<b>The shares describe only the streets that could be read.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out. Streets may have changed since they were recorded.",
+  "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν. Οι δρόμοι μπορεί να έχουν αλλάξει από τότε που καταγράφηκαν."
  },
  "brief.about": {
   "en": "How to read the figures",

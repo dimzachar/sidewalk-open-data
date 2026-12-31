@@ -38,6 +38,10 @@
  },
  "also_called": ["Crete", "Κρήτη"],
  "text": {
+  "when.rethymno": {
+   "en": "in November 2023, and the road by November 2021",
+   "el": "τον Νοέμβριο του 2023, και το οδόστρωμα έως τον Νοέμβριο του 2021"
+  },
   "area.rethymno": {
    "en": "Rethymno",
    "el": "Ρέθυμνο"

@@ -19,7 +19,7 @@ def test_a_visitor_opens_the_town(visit):
     page = TOWN.visit(visit, TOWN.share(ROADS, '<5.5'))
     assert 'No sidewalk widths' in page.inner_text('#share') and '7.5–11 m' in page.inner_text('#keys')
     assert page.locator('.views button:visible').count() == 0 and page.locator('#plan').is_hidden()
-    card = details(page, 'Mobility plan of 2021'); assert 'Mobility plan of 2021' in card and 'idewalk' not in card.split('Mobility plan of 2021')[1].split('Source')[0]
+    card = details(page, 'Real widths, recorded by October 2021'); assert 'They may have changed since.' in card and 'idewalk' not in card.split('Real widths')[1].split('Source')[0]
 
 def test_the_town_is_all_greek_on_a_phone(visit):
     TOWN.check_greek(visit, {'all', 'rights', 'reserved', 'Google', 'Maps', 'Street', 'View'})

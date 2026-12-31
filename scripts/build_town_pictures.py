@@ -86,10 +86,16 @@ def words(T, lang, key, values=None):
     # ('km', 1575.0) has one decimal
     return put(T[key][lang], lang, {k: figure(v[1], lang, 1) if isinstance(v, tuple) else v for k, v in (values or {}).items()})
 
+def recorded(T, lang, town, m):
+    """Whether the widths are real, and when they were recorded, as the card of a street and the colours of the map say it (basis() in site/index.html). Planned widths have a band instead."""
+    if m['say'][0].startswith('preview.picture.') or f'when.map.{town}' in T: return ''        # several sources with a year each, which the credit names
+    if f'real.{town}' in T: return f" {T[f'real.{town}'][lang]}."
+    return f" {T['real.seen'][lang].replace('{when}', T[f'when.{town}'][lang]) if f'when.{town}' in T else T['real.drawn'][lang]}."
+
 def said(T, lang, town, m, credit):
     w = lambda key, limit: words(T, lang, f'preview.picture.{key}', {'a': limit[0], 'b': limit[1]} if isinstance(limit, tuple) else {'w': limit})
     return {'name': T[f'area.{town}'][lang], 'figure': m['figure'], 'say': words(T, lang, *m['say']), 'band': T['preview.picture.band'][lang] if m.get('band') else '',
-            'keys': [(c, w(k, limit)) for c, k, limit in m['keys']], 'note': words(T, lang, *m['note']), 'credit': credit}
+            'keys': [(c, w(k, limit)) for c, k, limit in m['keys']], 'note': words(T, lang, *m['note']) + recorded(T, lang, town, m), 'credit': credit}
 
 # ---- the picture
 @functools.cache

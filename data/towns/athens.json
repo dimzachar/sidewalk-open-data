@@ -31,6 +31,10 @@
   "download": "athens"
  },
  "text": {
+  "when.athens": {
+   "en": "from street images of 2022",
+   "el": "από εικόνες δρόμων του 2022"
+  },
   "area.athens": {
    "en": "Athens",
    "el": "Αθήνα"

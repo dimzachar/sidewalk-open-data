@@ -23,6 +23,10 @@
   "download": "lamia"
  },
  "text": {
+  "when.lamia": {
+   "en": "by June 2023",
+   "el": "έως τον Ιούνιο του 2023"
+  },
   "area.lamia": {
    "en": "Lamia",
    "el": "Λαμία"

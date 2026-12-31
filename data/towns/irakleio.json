@@ -38,6 +38,10 @@
   "download": "irakleio"
  },
  "text": {
+  "when.irakleio": {
+   "en": "by December 2019",
+   "el": "έως τον Δεκέμβριο του 2019"
+  },
   "question.text.works.irakleio": {
    "en": "The final proposal of this plan, of March 2023, has {new} m of new sidewalks, {rebuild} m of sidewalks to rebuild and {ramps} new ramps. Which of these works have been carried out and on which streets, and when will the rest be?",
    "el": "Η τελική πρόταση αυτού του σχεδίου, του Μαρτίου 2023, έχει {new} μ. νέων πεζοδρομίων, {rebuild} μ. πεζοδρομίων για ανακατασκευή και {ramps} νέες ράμπες. Ποια από αυτά τα έργα έχουν υλοποιηθεί και σε ποιους δρόμους, και πότε θα γίνουν τα υπόλοιπα;"

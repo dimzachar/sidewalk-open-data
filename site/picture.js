@@ -150,11 +150,13 @@ const Picture = (() => {
     return !w ? T('sharing.unknown') : w.figure === 'none' ? T('width.zero') : w.min_m == null ? T(w.as_published[0] === '≤' ? 'width.up_to' : 'width.under', { w: n(w.max_m) }) : w.max_m == null ? T(w.as_published[0] === '≥' ? 'width.from' : 'width.over', { w: n(w.min_m) })
       : T('m', { w: w.min_m === w.max_m ? n(w.min_m) : `${n(w.min_m)}–${n(w.max_m)}` });
   }
+  /** "by November 2022", where the date is only that of the plan, which does not say when somebody recorded the street. */
+  const by = (town, date, lang) => { const when = TEXT['when.' + town]; return when?.en.startsWith('by ') && when.en.includes(date.slice(0, 4)) && !when.en.includes(',') ? when[lang] : ''; };
   /** Everything the picture says, also for people who cannot see it. */
   function texts(t, s, f, index) {
     const { T, num, lang } = t, [say, n] = message(f), town = index.towns[s.town];
     const used = [...new Map([f.whole, f.left, f.right, f.road, ...f.least].filter(Boolean).map(w => [w.source, w])).values()];
-    const named = used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('sharing.recorded', { date: day(w.date, lang) }) : S.published ? T('sharing.published', { date: day(S.published, lang) }) : T('sharing.undated')}.`; }).join(' ') || T('sharing.no_source');
+    const named = used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('sharing.recorded', { date: by(s.town, w.date, lang) || day(w.date, lang) }) : S.published ? T('sharing.published', { date: day(S.published, lang) }) : T('sharing.undated')}.`; }).join(' ') || T('sharing.no_source');
     const least = i => f.least[i] && f.least[i].min_m < 1.5 ? `, ${T('sharing.at_obstacle', { w: num(f.least[i].min_m) })}` : '';
     const labels = f.whole ? [[T('sharing.whole'), words(t, f.whole)]] : f.foot ? [[T('sharing.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
       : [[T(f.unsided ? 'walk.one' : 'walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T(f.unsided ? 'walk.other' : 'walk.' + s.right_faces) + least(1), words(t, f.right)]];

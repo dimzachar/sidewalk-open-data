@@ -45,6 +45,10 @@
   "routes": "its streets are in three towns kilometres apart, with only the main ones rated, so they do not join"
  },
  "text": {
+  "when.paionia": {
+   "en": "by February 2023",
+   "el": "έως τον Φεβρουάριο του 2023"
+  },
   "area.paionia": {
    "en": "Paionia",
    "el": "Παιονία"

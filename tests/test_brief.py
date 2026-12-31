@@ -84,7 +84,7 @@ def test_the_limits_of_each_source_stand_in_its_summary(visit):
         whole, _ = summary(page, town); o = OPEN['towns'][town]; used = o['sources']
         assert o['coverage']['en'] in whole and OPEN['sources'][used.get('survey') or used['outline']]['method']['en'] in whole, town
         assert 'no street here is shown to meet the rule' in whole and 'April 2020' not in whole, town
-        assert ('Measured for this map on a municipal drawing, not on the street' in whole) == ('survey' not in used), town
+        assert ('measured by this site on' in whole) == ('survey' not in used), town
         assert page.locator('#sum-text a').last.get_attribute('href').startswith('https://'), town
 
 def test_what_only_some_sources_need_said(visit):

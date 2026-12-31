@@ -36,6 +36,10 @@
   "download": "pyli"
  },
  "text": {
+  "when.pyli": {
+   "en": "in 2025",
+   "el": "το 2025"
+  },
   "area.pyli": {
    "en": "Pyli",
    "el": "Πύλη"

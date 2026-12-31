@@ -29,14 +29,14 @@ const Brief = (() => {
   }
 
   /* t: what the page has. T, num, nice and sides(p); narrow and classes, see limit(); drawn, whether the widths were measured on a drawing;
-     mark, the key of the text that names the survey and its date; source, a link to it; area and part. rows: the town's streets */
+     basis, the sentence that says whether the widths are real and when they were recorded; source, a link to it; area and part. rows: the town's streets */
   function parts(t, rows) {
     const { T, num, area, part } = t, F = figures(rows, t.sides, t.narrow), L = limit(t.narrow, t.classes), O = obstacles(rows);
     const size = (v) => (v < 1000 ? T('m', { w: num(Math.round(v)) }) : T('km', { w: num(v / 1000, 1) })), share = (f) => Math.round((100 * f.bad) / f.read);
     const ranged = rows.some((p) => ['left', 'right'].some((d) => p[`survey_sidewalk_${d}_min_m`] < p[`survey_sidewalk_${d}_max_m`]));
     const at = num(L.at, L.at * 10 === Math.round(L.at * 10) ? 1 : 2);
     const w = T(t.drawn ? 'brief.usually' : ranged ? 'brief.narrows' : L.upTo ? 'brief.up_to' : 'brief.under', { w: at });
-    const from = T(t.drawn ? 'brief.drawn' : t.mark), basis = (k, f) => T(k, { read: size(f.read), all: size(f.all), unknown: size(f.all - f.read) }) + ` ${from}.`;
+    const from = t.basis, basis = (k, f) => T(k, { read: size(f.read), all: size(f.all), unknown: size(f.all - f.read) }) + ` ${from}.`;
     const line = (bold, small) => `<li><b>${bold}</b><br><span class="s">${small}</span></li>`;
     const of = (f) => T(f.read < SURE ? 'brief.few' : f.bad && !share(f) ? 'brief.share_small' : 'brief.share', { n: share(f), read: size(f.read) });
     const list = [];
@@ -61,7 +61,7 @@ const Brief = (() => {
   // the summary on the page. report.js puts the same parts on paper
   function town(t, rows) {
     const p = parts(t, rows), { T, area, part } = t;
-    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${p.clear}<details class="rest"><summary>${T('brief.about')}</summary><div>${p.read}${p.how}</div></details>`;
+    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${p.clear}<details class="rest"><summary>${T('brief.about')}</summary><div>${p.read}<p>${T('key.halves')}</p>${p.how}</div></details>`;
   }
   return { town, parts, figures, limit };
 })();

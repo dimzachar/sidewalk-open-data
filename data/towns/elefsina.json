@@ -23,6 +23,10 @@
   "download": "elefsina"
  },
  "text": {
+  "when.elefsina": {
+   "en": "in 2022",
+   "el": "το 2022"
+  },
   "area.elefsina": {
    "en": "Elefsina",
    "el": "Ελευσίνα"

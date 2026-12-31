@@ -189,8 +189,8 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4
     for part in ('.views', '#plan', '#walk', '#about-crete', '#about-athens', '#parts'):
         assert page.locator(part).is_hidden(), part
-    card = tap(page, 'City plan, planned')
-    assert 'City plan, planned' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
+    card = tap(page, 'Planned widths')
+    assert 'Planned widths, only what the city plan foresees' in card and 'Today’s street may be different.' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
     assert 'survey' not in card.lower() and 'Difference' not in card and (town != 'kifisia' or 'Source: City blocks, national planning map of the Technical Chamber of Greece' in card)
     assert page.locator(f'#card a[href$="{source}"]').count() == 1 and page.locator('#card a[href*="dimosagn"]').count() == 0
     if town_files.towns(ROOT / 'data')[town]['about'] == 'planned':       # what it says about the source is about this town alone

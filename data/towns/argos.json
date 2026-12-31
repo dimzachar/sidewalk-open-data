@@ -34,6 +34,10 @@
   "download": "argos"
  },
  "text": {
+  "when.argos": {
+   "en": "by December 2021",
+   "el": "έως τον Δεκέμβριο του 2021"
+  },
   "area.argos": {
    "en": "Argos",
    "el": "Άργος"

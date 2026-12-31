@@ -1,0 +1,30 @@
+{
+ "real.seen": {
+  "en": "Real widths, recorded {when}",
+  "el": "Πραγματικά πλάτη, όπως καταγράφηκαν {when}"
+ },
+ "real.drawn": {
+  "en": "Real widths, measured by this site on the municipality’s undated map",
+  "el": "Πραγματικά πλάτη, που μέτρησε αυτός ο ιστότοπος σε χάρτη του δήμου χωρίς ημερομηνία"
+ },
+ "real.since": {
+  "en": "They may have changed since.",
+  "el": "Μπορεί να έχουν αλλάξει από τότε."
+ },
+ "real.against": {
+  "en": "Real widths, recorded {when}, against the planned ones.",
+  "el": "Πραγματικά πλάτη, όπως καταγράφηκαν {when}, σε σχέση με τα προβλεπόμενα."
+ },
+ "real.plan": {
+  "en": "Planned widths, only what the city plan foresees",
+  "el": "Προβλεπόμενα πλάτη, μόνο ό,τι ορίζει το σχέδιο πόλης"
+ },
+ "real.today": {
+  "en": "Today’s street may be different.",
+  "el": "Ο δρόμος σήμερα μπορεί να είναι διαφορετικός."
+ },
+ "real.property": {
+  "en": "Widths between property lines, not of the road or a sidewalk",
+  "el": "Πλάτη ανάμεσα στα όρια των ιδιοκτησιών, όχι του οδοστρώματος ή ενός πεζοδρομίου"
+ }
+}
