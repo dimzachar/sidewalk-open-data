@@ -81,7 +81,7 @@ def left_on_parts(town, lang):
 def test_a_town_without_a_list_is_asked_about_its_plan_and_the_figure_of_the_whole_town_opens_the_question_where_it_is_fair(town):
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; ask = without_works(ask); plan = PLANS[town]; first = opening(town, lang); assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [*first, *left_on_parts(town, lang), T('measure.law'), plan[lang]]
-        assert ask.split('\n') == [T('ask'), *(f'{n}. {T(k)}' for n, k in enumerate((asked(plan, False), *(['parts_clear'] if town == 'chalandri' else []), 'measure.next', *([f'extended.{town}'] if f'question.text.extended.{town}' in TEXT else []), *(['unread'] if first else [])), 1))] and plan['url'] in sources and ('/' + town in sources) == bool(first)
+        assert ask.split('\n') == [T('ask'), *(f"{n}. {T(k)}{' ' + T('budget') if k == 'measure.next' else ''}" for n, k in enumerate((asked(plan, False), *(['parts_clear'] if town == 'chalandri' else []), 'measure.next', *([f'extended.{town}'] if f'question.text.extended.{town}' in TEXT else []), *(['unread'] if first else [])), 1))] and plan['url'] in sources and ('/' + town in sources) == bool(first)
         assert town != 'chalandri' or '%' not in known      # streets with one good and one bad side are left out there, so its share is not the town's
 
 def test_lamia_asks_about_its_plan_already(): assert 'lamia' not in PLANS and 'με ποια απόφαση' in read('lamia-question.json')['el'][-3]
@@ -93,7 +93,7 @@ def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(t
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign')
         known = [x for x in known.split('\n') if not (works and x.startswith(T('measure.proposed').split('{')[0]))]; assert known == [T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else []), T('measure.none').replace('{url}', ADDRESS)]      # the law first: what a map lacks is no reason for a municipality to answer
         second = 'measure.works_proposed' if works else 'measure.plan' if not plan else asked(plan, plan.get('online'))      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
-        assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
+        assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')} {T('budget')}"]
         assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, *known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
         assert '5122' not in whole + sources and ('Πράσινο Ταμείο' if lang == 'el' else 'Green Fund') in whole      # no official text with the last deadline could be opened, so the question names who says it
         assert not re.search(r'\blate\b|overdue|missed|εκπρόθεσμ|καθυστ', whole)      # no source says so of any town
@@ -123,9 +123,18 @@ def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_an
         if built := TEXT.get(f'question.text.built.{town}'): assert found.endswith(f'\n{built[lang]}') and T(f'built_source.{town}') in source; found = found.removesuffix(f'\n{built[lang]}')      # what was built since the plan, with its sources
         first, *dated = found.split('\n'); hall = own.get('town_hall', {}).get(lang); dated = dated[:-1] if hall and dated[-1] == hall else dated; blocked = TOWNS[town].get('state') in ('obstacles', 'quality'); dated = dated[1:] if blocked else dated      # the line on obstacles: tests/test_plan_obstacles.py and test_plan_quality.py
         assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
-        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {TEXT.get(f'question.text.finding.since.{town}', TEXT['question.text.finding.since'])[lang]}", f'2. {plan}', f"3. {TEXT.get(f'question.text.finding.others.{town}', TEXT['question.text.finding.others'])[lang]}", *([f"4. {T('clear' if TOWNS[town]['state'] == 'obstacles' else f'mend.{town}' if f'question.text.mend.{town}' in TEXT else 'mend')}"] if blocked else []), *([f'{4 + blocked}. {line(town, lang)}'] if town in PLANS else [])]
+        own_ask = f'question.text.finding.plan.{town}'; plan = (TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan')) + f" {T('budget')}"; assert ask.split('\n') == [T('ask'), f"1. {TEXT.get(f'question.text.finding.since.{town}', TEXT['question.text.finding.since'])[lang]}", f'2. {plan}', f"3. {TEXT.get(f'question.text.finding.others.{town}', TEXT['question.text.finding.others'])[lang]}", *([f"4. {T('clear' if TOWNS[town]['state'] == 'obstacles' else f'mend.{town}' if f'question.text.mend.{town}' in TEXT else 'mend')}"] if blocked else []), *([f'{4 + blocked}. {line(town, lang)}'] if town in PLANS else [])]
         assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
         assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
+
+def test_every_question_asks_once_whether_the_works_are_in_the_budget_and_names_no_cost():
+    names = sorted(p.name for p in SITE.glob('*-question.json') if not re.match(r'athens-\d', p.name)); assert len(names) == len(TOWNS)
+    for name in names:
+        for lang, parts in read(name).items():
+            said = TEXT['question.text.budget'][lang]; row = [x for p in parts for x in p.split('\n') if said in x]; assert len(row) == 1 and re.match(r'\d\. ', row[0]) and row[0].endswith(f"{'χρήματα;' if lang == 'el' else 'money?'} {said}"), (name, lang)
+            assert not re.search(r'€|\beuro|\bευρώ', '\n'.join(parts).replace('https://data.europa.eu/', '')), (name, lang)
+    for part in range(1, 8):
+        for lang, parts in read(f'athens-{part}-question.json').items(): assert '\n'.join(parts).count({'el': 'άρθρο 368', 'en': 'article 368'}[lang]) == 1
 
 def test_the_question_of_piraeus_counts_the_rows_of_the_plans_table():
     """From the table and not the map: a row is one side of a block. Dilaveri and Dafniou from Gravias to Dragatsaniou are not on the map, and so not counted anywhere."""

@@ -6,6 +6,7 @@ Law 5314/2026, read in the official text on 30 December 2026 with its changes up
 164 par. 2 c  the council proposes, on its own initiative, about the upkeep of the municipality's streets and of all public spaces
 166           it decides nothing about them, unless the municipal council has handed it that power
 170           a proposal goes to the mayor within eight days from the decision, and the municipality has to study it and answer within one month. The law does not say from which day that month counts, so no text here does, nor that the answer is in writing, so the proposal asks for it
+368 par. 2    the mayor draws up the next budget by the end of September, with an annex of the works that concern the districts (read on 31 December 2026)
 150 par. 3    the president can also put a topic to the municipality's accountability session. At most two such topics are discussed, and more go to a draw
 
 Law 5354/2026, article 387, changed article 164 only in par. 1 (small payments in cash). The official site does not show that change.
