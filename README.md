@@ -602,6 +602,15 @@ The card of a street first says whether a sidewalk of the stretch is wide enough
 - **The QR code leads to the address in `data/site.json`**, also when the poster is made on a copy of the site. It is the link of [Sharing a street](#sharing-a-street), so it finds the street after a rebuild. Paper cannot be changed: after a move, the old address must go on leading to the new one, and the form of the link must stay.
 - The code is made by `site/vendor/qrcode`, without another company's service.
 
+### The sheet to sign with neighbours
+
+"Print the sheet", in a fold under the letter to the municipality, prints one A4 page in Greek: the street, what the municipality is asked for, and empty rows. `site/signatures.js` makes it, and it is fetched only then.
+
+- The figures and their source are those of the letter. Where the letter claims nothing about the sidewalks, the sheet has two lines to write on by hand instead.
+- It asks for a name and a signature, and nothing else. Who gets the answer is in the letter that goes with it. Nothing is typed in, stored or sent.
+- The browser counts how many rows fit, so a long name or source takes rows and never makes a second page.
+- Its QR code is that of the poster, with the same promise about addresses on paper.
+
 ## The picture of a town
 
 `scripts/build_town_pictures.py` draws a picture of every town with every build, in Greek and English: its name, one figure and its map to scale. Social apps show the Greek one beside a link to `/<town>`, and "Share this town" on the page (`site/features/town-picture.js`) saves or sends the one in the visitor's language. A new town needs nothing here.

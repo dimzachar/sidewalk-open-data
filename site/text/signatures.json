@@ -1,0 +1,17 @@
+{
+  "signatures.file": {"en": "Signatures", "el": "Υπογραφές"},
+  "signatures.to": {"en": "To the municipality. Request from residents about the sidewalks of the street", "el": "Προς τον Δήμο. Αίτημα κατοίκων για τα πεζοδρόμια του δρόμου"},
+  "signatures.scan": {"en": "See it on the map", "el": "Δείτε τον στον χάρτη"},
+  "signatures.ask": {"en": "We ask the municipality", "el": "Ζητάμε από τον δήμο"},
+  "signatures.check": {"en": "to check on site whether a wheelchair or a pram can pass,", "el": "να ελέγξει επί τόπου αν μπορεί να περάσει ένα αμαξίδιο ή ένα παιδικό καρότσι,"},
+  "signatures.build": {"en": "to build sidewalks where there are none,", "el": "να φτιάξει πεζοδρόμιο όπου λείπει,"},
+  "signatures.build_wider": {"en": "to repair the places where the sidewalk is too narrow,", "el": "να διορθώσει τα σημεία όπου το πεζοδρόμιο είναι πολύ στενό,"},
+  "signatures.build_both": {"en": "to build sidewalks where there are none and repair the places where they are too narrow,", "el": "να φτιάξει πεζοδρόμιο όπου λείπει και να διορθώσει τα σημεία όπου είναι πολύ στενό,"},
+  "signatures.repair": {"en": "to repair what stops us, as we describe it below,", "el": "να διορθώσει όσα μας εμποδίζουν και περιγράφουμε πιο κάτω,"},
+  "signatures.answer": {"en": "to answer us in writing which works are planned, and when.", "el": "να μας απαντήσει γραπτώς ποιες εργασίες προβλέπονται και πότε."},
+  "signatures.widths": {"en": "What the published widths show, counting each side by itself", "el": "Τι δείχνουν τα δημοσιευμένα πλάτη, μετρώντας κάθε πλευρά χωριστά"},
+  "signatures.trouble": {"en": "What stops us, and where", "el": "Τι μας εμποδίζει και σε ποιο σημείο"},
+  "signatures.name": {"en": "Full name", "el": "Ονοματεπώνυμο"},
+  "signatures.signature": {"en": "Signature", "el": "Υπογραφή"},
+  "signatures.use": {"en": "The names are only for this request and are given to the municipality together with the letter, which says who receives the answer.", "el": "Τα ονόματα συγκεντρώνονται μόνο για αυτό το αίτημα και παραδίδονται στον δήμο μαζί με το γράμμα, που γράφει ποιος θα λάβει την απάντηση."}
+}

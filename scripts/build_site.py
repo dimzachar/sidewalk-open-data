@@ -100,6 +100,7 @@ fetched={'later-walk':{'html':parts['walk'],'text':alone(('route.','round.','fol
 # the report of a town, with the titles of the two pages whose lists it has, and the headline of a town that the page only shows in parts
 fetched['later-council']={'site':SITE,'text':{**alone('council.',script=('report.js',)),**{f'{p}.{k}':T[f'{p}.{k}'] for p in('schools','health') for k in('title','unnamed')}},'whole':{t:T[f'preview.{t}'] for t in towns if towns[t].get('parts')}}
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script=('poster.js',))}
+fetched['later-signatures']={'site':SITE,'text':alone('signatures.',script=('signatures.js',))}
 for n,x in fetched.items():save(n+'.json',x)
 # a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together
 WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'guess.js':(),'keep.js':(),'landmarks.js':('landmark.',),'nameless.js':('nameless.',),'near.js':(),'paper.js':('paper.',),'priority.js':(),'question.js':()}

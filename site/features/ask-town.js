@@ -35,6 +35,7 @@
    - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
    - Where the street lies in the municipality next door (fetch_next_towns.py), the text names that one and goes there, and says nothing of this town's plans.
    - Under it, folded, is a second letter for somebody who got no answer, with the days that the law gives a municipality (reminder.js).
+   - Folded too is a sheet to print and sign with neighbours, with the same figures (../signatures.js).
    - Nothing is sent from here. The address is the one on the municipality's own website, with a link to it ("letter" in data/towns/<town>.json). Where none is known, the page says so.
    tests/test_ask_town.py works the figures out again from the data. */
 import { whole, classes, unread } from './whole-street.js';
@@ -360,7 +361,8 @@ function letter(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, 
     ...(own ? [OWN, ''] : []),
     t('ask-town.map', { url }), '', t('ask-town.bye'),
   ];
-  return { subject: t('ask-town.subject', { street, town }), body: joined(l, body, own) };
+  const facts = { missing: totals[0][0], thin: totals[1][0], totals: totals.filter(([n]) => n).map(([n, key]) => t(key, { n })), from: origin(l, parts.flatMap(o => o.on.map(s => s.p)).filter(o => !unknown(o)), p.settlement, sources) }; // for the sheet to sign
+  return { subject: t('ask-town.subject', { street, town }), body: joined(l, body, own), facts };
 }
 /** The text for a street of which no missing or narrow sidewalk is known, but not every width either, or something that hinders a wheelchair, a sidewalk in poor condition, or a guide path that is missing or stops. */
 function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, sources, planned, url, pressed, own, access }) {
@@ -430,17 +432,23 @@ export default {
     const works = !next && TOWNS[p.settlement].only?.includes('proposed') && (await get(`${TOWNS[p.settlement].file}-proposed.json`).catch(() => null))?.streets.find(s => s.name === p.street_name)?.letter; // the letter is of use without it too
     const mine = !next && (await check(parts.flatMap(o => o.on), get).catch(() => null)); // the letter is of use without it too
     const finding = !next && (await get('findings.json').catch(() => ({})))[p.settlement];
-    const about = { p, promise, mine, own: finding, access: next ? null : accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
+    const about = { p, promise, mine, own: finding, access: next ? null : accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body, facts } = shorter(letters, about);
     const to = (await get('letter-to.json').catch(() => ({})))[next ? next.town : p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
     const again = (l, subject) => { const { t } = words(l); return reminder(t, { subject, point: p.block?.point(l), map: t('ask-town.map', { url: about.url }), bye: t('ask-town.bye') }); };
     const english = document.documentElement.lang === 'en' && letters('en', { ...about, cut, own }), second = again('el', subject);
     box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: to.seen && day(to.seen, document.documentElement.lang) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
       ${english ? `<details id="ask-translated"><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(latin(english.body))}</p></details>` : ''}
+      <details id="ask-sign"><summary>${T('ask-town.sign')}</summary><p>${T('ask-town.sign_intro')}</p><button id="sign-print">${T('ask-town.sign_print')}</button><p id="sign-msg" class="s" role="status"></p></details>
       <details id="ask-again"><summary>${T('ask-town.again')}</summary>${inside(T, { row: 'b', mail: where !== 'ask-town.page', body: esc(second.body), english: english && esc(latin(again('en', english.subject).body)) })}</details>
       <p class="s">${T('ask-town.private')}</p>`;
     const at = id => box.querySelector(id), more = () => (at('#ask-more').hidden = !self.CantPass);
     at('#ask-neighbour').onclick = () => self.CantPass.invite(p, at('#ask-more').lastElementChild, 'write', 'ask-town.message');
+    at('#sign-print').onclick = async () => {
+      const { t } = words('el'), where = Share.place(p, 'el', t) + (part && !next ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : ''), say = key => (at('#sign-msg').textContent = key && T(key));
+      say('');
+      try { await (await import('../signatures.js')).print({ get, esc, words: t, p, part }, { street: p.street_name || p.block.street('el'), town: where, point: p.block?.point('el'), facts }); } catch (e) { app.fault(e, 'printing a sheet for signatures'); say('ask-town.sign_failed'); }
+    };
     buttons(box, 'ask', T, { to: to.email, subject, then: more }); buttons(box, 'again', T, { to: to.email, subject: second.subject });
   },
 };
