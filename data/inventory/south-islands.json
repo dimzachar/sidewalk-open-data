@@ -471,8 +471,23 @@
   "municipality_el": "Κόρινθος",
   "regional_unit": "Corinthia",
   "population_2021": 56437,
-  "status": "planned only",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Traffic study of the city of Corinth, phase A, drawing Α-2, geometric characteristics of the main road network (DENCO, May 2024)",
+    "url": "https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_",
+    "page": null,
+    "kind": "other study",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2024-05",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "251 cross-sections in metres on the main streets, each sidewalk apart. The folder is closed to programs: the drawing was downloaded by hand on 2026-12-31. The page of terms on korinthos.gr is empty."
+   },
    {
     "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
     "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
@@ -523,7 +538,7 @@
    "www.korinthos.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-28"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Chios",

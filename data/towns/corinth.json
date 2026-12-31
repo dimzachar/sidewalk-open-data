@@ -1,8 +1,8 @@
 {
  "described": {
-  "in": "planned",
+  "in": "part",
   "en": "Corinth",
-  "el": "την Κόρινθο"
+  "el": "της Κορίνθου"
  },
  "map": {
   "file": "corinth",
@@ -24,12 +24,18 @@
    ]
   ],
   "views": [
+   "walk",
+   "road",
    "plan"
   ],
   "tools": [],
   "about": "corinth",
-  "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
-  "download": "corinth"
+  "download": "corinth",
+  "plan_alone": true,
+  "plan_source": "corinth_plan",
+  "walk_classes": "exact",
+  "source": "corinth",
+  "surveyed": "2024"
  },
  "text": {
   "area.corinth": {
@@ -37,51 +43,74 @@
    "el": "Κόρινθος"
   },
   "headline.corinth": {
-   "en": "For Corinth, only planned street widths were found",
-   "el": "Για την Κόρινθο βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+   "en": "In Corinth, {n}% of measured sidewalks are under 1.5 m wide",
+   "el": "Στην Κόρινθο, το {n}% των πεζοδρομίων που μετρήθηκαν έχει πλάτος κάτω από 1,5 μ."
   },
   "lead.corinth": {
-   "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. How wide roads and sidewalks are today is not shown.",
-   "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Το σημερινό πλάτος σε οδοστρώματα και πεζοδρόμια δεν εμφανίζεται."
+   "en": "The widths come from a drawing in the municipality’s traffic study, dated May 2024. It gives metres for the road and the sidewalks of the main streets. The other streets have only the width that the city plan sets.",
+   "el": "Τα πλάτη προέρχονται από σχέδιο της κυκλοφοριακής μελέτης του δήμου, με ημερομηνία Μάιος 2024. Δίνει μέτρα για το οδόστρωμα και τα πεζοδρόμια των κύριων δρόμων. Οι άλλοι δρόμοι έχουν μόνο το πλάτος που ορίζει το σχέδιο πόλης."
   },
   "from.corinth": {
-   "en": "<b><a href=\"https://sdigmap.tee.gov.gr/sdmquery/public/\">City blocks, national planning map of the Technical Chamber of Greece</a>.</b> The planned width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The Technical Chamber drew the blocks from the plans in the Government Gazette. Some plans are very old, so a width can be off by about a metre, and plans that a court annulled are not marked. No reuse terms are stated, so the source is credited and only the widths are used.",
-   "el": "<b><a href=\"https://sdigmap.tee.gov.gr/sdmquery/public/\">Οικοδομικά τετράγωνα, Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας</a>.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Το Τεχνικό Επιμελητήριο σχεδίασε τα τετράγωνα από τα σχέδια στα ΦΕΚ. Μερικά σχέδια είναι πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο, και σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+   "en": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Traffic study of the city of Corinth, Municipality of Corinth</a>, phase A, drawing Α-2, May 2024.</b> The width of the road for 23 km of main streets, and of at least one sidewalk for 16 km. By DENCO for the municipality. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων</a>, Α΄ φάση, σχέδιο Α-2, Μάιος 2024.</b> Το πλάτος του οδοστρώματος για 23 χλμ. κύριων δρόμων, και τουλάχιστον ενός πεζοδρομίου για 16 χλμ. Από την DENCO για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
   },
   "take.credits.corinth": {
-   "en": "Planned widths: measured from the city blocks of the national planning map of the Technical Chamber of Greece. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Ενιαίου Ψηφιακού Χάρτη του Τεχνικού Επιμελητηρίου Ελλάδας. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the national planning map of the Technical Chamber of Greece. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Κορινθίων, κυκλοφοριακή μελέτη, σχέδιο Α-2, Μάιος 2024, από την DENCO. Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Ενιαίου Ψηφιακού Χάρτη του Τεχνικού Επιμελητηρίου Ελλάδας. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  },
+  "from.corinth_plan": {
+   "en": "<b><a href=\"https://sdigmap.tee.gov.gr/sdmquery/public/\">City blocks, national planning map of the Technical Chamber of Greece</a>.</b> The planned width of the whole street, for 68 km, is the distance between the blocks on its two sides, measured for this map every 4 m. Some plans are very old, so a width can be off by about a metre, and plans that a court annulled are not marked. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://sdigmap.tee.gov.gr/sdmquery/public/\">Οικοδομικά τετράγωνα, Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας</a>.</b> Το προβλεπόμενο πλάτος όλου του δρόμου, για 68 χλμ., είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Μερικά σχέδια είναι πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο, και σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+  },
+  "read.corinth_sections": {
+   "en": "<b>Each width was taken at one place.</b> The drawing has a cross-section at about 250 places. Its widths are shown for the street from the junction before to the junction after, up to 100 m away. In between, the sidewalk can be wider or narrower.",
+   "el": "<b>Κάθε πλάτος αφορά ένα σημείο.</b> Το σχέδιο έχει διατομή σε περίπου 250 σημεία. Τα πλάτη της εμφανίζονται στον δρόμο από την προηγούμενη έως την επόμενη διασταύρωση, έως 100 μ. μακριά. Ενδιάμεσα το πεζοδρόμιο μπορεί να είναι φαρδύτερο ή στενότερο."
+  },
+  "read.corinth_blank": {
+   "en": "<b>Where the drawing gives only the road, the sidewalks are unknown.</b> It does not say whether there are any. On streets with an island, only the outer sidewalk of each road is known.",
+   "el": "<b>Όπου το σχέδιο δίνει μόνο το οδόστρωμα, τα πεζοδρόμια είναι άγνωστα.</b> Δεν λέει αν υπάρχουν. Σε δρόμους με νησίδα είναι γνωστό μόνο το εξωτερικό πεζοδρόμιο κάθε οδοστρώματος."
+  },
+  "read.corinth_missing": {
+   "en": "<b>Not on the map yet for Corinth:</b> the ramps and the guide paths for blind people, which the same drawing marks.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Κόρινθο:</b> οι ράμπες και οι οδεύσεις τυφλών, που σημειώνει το ίδιο σχέδιο."
   }
  },
  "about": {
   "from": [
    "from.corinth",
-   "from.heraklion_streets"
+   "from.corinth_plan",
+   "from.osm_streets"
   ],
   "read": [
    "read.clear",
+   "read.corinth_sections",
+   "read.corinth_blank",
    "read.heraklion_plan",
-   "read.heraklion_blank"
+   "read.corinth_missing"
   ]
  },
- "access_plan_about": {"state": "preparation", "source": "municipality", "read": "page"},
+ "access_plan_about": {
+  "state": "preparation",
+  "source": "municipality",
+  "read": "page"
+ },
  "open_data": {
   "town": {
    "coverage": {
-    "en": "Planned street widths only. No width of a road or sidewalk as it is today.",
-    "el": "Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+    "en": "Road widths for 23 km of main streets, with at least one sidewalk for 16 km. Planned widths of the whole street for 68 km.",
+    "el": "Πλάτη οδοστρώματος για 23 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 16 χλμ. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
    },
    "licence": null,
    "terms_url": null,
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The national planning map states no reuse terms. Only the widths are used, with credit.",
-    "el": "Ο Ενιαίος Ψηφιακός Χάρτης δεν αναφέρει όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+    "en": "The municipality’s page of terms is empty, and neither the study nor the national planning map states reuse terms. Only the widths are used, with credit.",
+    "el": "Η σελίδα όρων χρήσης του δήμου είναι κενή, και ούτε η μελέτη ούτε ο Ενιαίος Ψηφιακός Χάρτης αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths: measured from the city blocks of the Technical Chamber of Greece, national planning map. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Τεχνικού Επιμελητηρίου Ελλάδας, Ενιαίος Ψηφιακός Χάρτης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the Technical Chamber of Greece, national planning map. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Κορινθίων, κυκλοφοριακή μελέτη, σχέδιο Α-2, Μάιος 2024, από την DENCO. Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Τεχνικού Επιμελητηρίου Ελλάδας, Ενιαίος Ψηφιακός Χάρτης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",
@@ -89,18 +118,23 @@
    ],
    "in_combined_file": true,
    "sources": {
+    "survey": "corinth-survey",
     "city_plan": "corinth-city-plan"
    }
   },
   "sources": {
    "corinth-city-plan": {
-    "title": "City blocks, national planning map of the Technical Chamber of Greece",
-    "title_el": "Οικοδομικά τετράγωνα, Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας",
-    "url": "https://sdigmap.tee.gov.gr/sdmquery/public/",
-    "published": null,
+    "from": "corinth_plan",
     "method": {
      "en": "Distance between the city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way. The blocks were drawn by the Technical Chamber from plans in the Government Gazette, some of them very old, so a width can be off by about a metre. Plans that a court annulled are not marked.",
      "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι. Τα τετράγωνα τα σχεδίασε το Τεχνικό Επιμελητήριο από σχέδια σε ΦΕΚ, μερικά πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο. Σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται."
+    }
+   },
+   "corinth-survey": {
+    "from": "corinth",
+    "method": {
+     "en": "Metres written on the cross-sections of the drawing, read by program from its lines and laid on OpenStreetMap streets. Each was taken at one place and is given here to the street between the junctions around it, up to 100 m away. The drawing does not say how they were measured.",
+     "el": "Μέτρα γραμμένα στις διατομές του σχεδίου, που διαβάστηκαν με πρόγραμμα από τις γραμμές του και τοποθετήθηκαν στους δρόμους του OpenStreetMap. Κάθε διατομή αφορά ένα σημείο και εδώ δίνεται στον δρόμο ανάμεσα στις γύρω διασταυρώσεις, έως 100 μ. μακριά. Το σχέδιο δεν λέει πώς μετρήθηκαν."
     }
    }
   }
@@ -119,5 +153,22 @@
   "el": "Με την απόφαση 57/776/2022 ο δήμος όρισε την επιτροπή που αξιολογεί τις προσφορές για το Σχέδιο Αστικής Προσβασιμότητάς του.",
   "url": "https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-57-776-2022-%CF%83%CF%85%CE%B3%CE%BA%CF%81%CF%8C%CF%84%CE%B7%CF%83%CE%B7-%CE%B5%CF%80%CE%B9%CF%84%CF%81/",
   "seen": "2026-12-29"
+ },
+ "lacks": {
+  "routes": "only the main streets are measured, so most of a walk would be unknown"
+ },
+ "sources": {
+  "corinth": {
+   "title": "Traffic study of the city of Corinth, Municipality of Corinth, phase A, drawing Α-2, geometric characteristics of the main road network",
+   "title_el": "Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων, Α΄ φάση, σχέδιο Α-2, γεωμετρικά χαρακτηριστικά κύριου οδικού δικτύου",
+   "url": "https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_",
+   "published": "2024-05"
+  },
+  "corinth_plan": {
+   "title": "City blocks, national planning map of the Technical Chamber of Greece, as served on 31 December 2026",
+   "title_el": "Οικοδομικά τετράγωνα, Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας, όπως ήταν στις 31 Δεκεμβρίου 2026",
+   "url": "https://sdigmap.tee.gov.gr/sdmquery/public/",
+   "published": "2026-12-31"
+  }
  }
 }
