@@ -20,9 +20,12 @@ const Question = {
       ${document.documentElement.lang === 'en' ? `<details><summary>${T('question.in_english')}</summary><p class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(text.en.join('\n\n'))}</p></details>` : ''}`;
     if (!text.el) return;
     const area = box.querySelector('textarea'), say = key => (box.querySelector('[role=status]').textContent = T(key));
+    let below = ''; // what a browser that refused to copy made us put under the letter
     box.querySelector('.own button').onclick = async () => {
-      const letter = box.querySelector('.own textarea'), line = box.querySelector('.own [role=status]');
-      try { await navigator.clipboard.writeText(`${letter.value}\n\n${part ? area.value : area.value.replace(text.el.at(-1), '').trimEnd()}`); line.textContent = T('question.copied'); } catch { letter.focus(); letter.select(); line.textContent = T('question.by_hand'); }
+      const letter = box.querySelector('.own textarea'), line = box.querySelector('.own [role=status]'), first = below && letter.value.endsWith(below) ? letter.value.slice(0, -below.length) : letter.value;
+      const more = `\n\n${part ? area.value : area.value.replace(text.el.at(-1), '').trimEnd()}`;
+      // the visitor copies by hand what is selected, so the question has to be in it
+      try { await navigator.clipboard.writeText(first + more); line.textContent = T('question.copied'); } catch { letter.value = first + (below = more); letter.focus(); letter.select(); line.textContent = T('question.by_hand'); }
     };
     box.querySelector('button').onclick = async () => {
       try { await navigator.clipboard.writeText(area.value); say('question.copied'); } catch { area.focus(); area.select(); say('question.by_hand'); }

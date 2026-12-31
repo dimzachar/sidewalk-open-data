@@ -67,6 +67,15 @@ def test_a_resident_can_propose_it_with_the_conditions_of_the_law(visit, locale)
     assert kept == TEXT['question.part.own_letter']['el'].replace('{n}', '3') + '\n\n' + '\n\n'.join(read('3')['el']) + '!' and (TEXT['question.part.own_letter']['en'].replace('{n}', '3') in own.text_content()) == (lang == 'en')
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
 
+@pytest.mark.parametrize('town', ['athens-3', 'rafina'])
+def test_a_browser_that_refuses_to_copy_selects_the_letter_with_the_question(visit, town):
+    page = ready(visit(390, 844, town=town)); page.click('#sum > summary'); own = page.locator('#sum-ask .own'); own.locator('summary').click(); field = own.locator('textarea'); first = field.input_value() + '!'; field.fill(first)
+    page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; throw Error('no'); } }, configurable: true }); }")
+    for _ in range(2):      # once more adds nothing
+        page.evaluate("() => { window.kept = ''; getSelection().removeAllRanges(); }"); own.locator('button').click(); page.wait_for_function("e => document.activeElement === e && e.selectionEnd === e.value.length && e.selectionStart === 0 && e.value === window.kept", arg=field.element_handle())
+        text = field.input_value(); assert text.startswith(first + '\n\n') and len(text) > len(first) + 300 and text.count(page.input_value('#sum-ask > textarea')[:60]) == 1      # the letter alone before, and it ends with "The question:"
+    assert not page.problems
+
 @pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
 @pytest.mark.parametrize('town', ['rafina', 'volos', 'trikala'])      # with an address for email, with a contact page, with neither
 def test_a_resident_of_any_town_can_propose_the_question_to_the_municipal_council(visit, town, locale):
