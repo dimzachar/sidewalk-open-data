@@ -58,7 +58,7 @@ const Priority = (() => {
     const all = (places?.places || []).map((o) => { const line = (o.outline || [o.xy]).map(m); return { o, line, box: box(line), used: false }; });
     let judged = 0;
     for (const p of rows) {
-      const foot = onFoot(p) || ['pedestrian', 'steps'].includes(p.road_class), n = foot ? null : need(sides(p));
+      const foot = onFoot(p) || ['pedestrian', 'steps'].includes(p.road_class), n = foot || p.rebuilt ? null : need(sides(p)); // rebuilt after the recording: what it needs today is unknown
       p.need_state = foot ? 'not applicable' : n === null ? 'unknown' : 'ranked';
       if (n !== null) { p.need_level = n; judged += p.length_m; }
       p.main_road = MAIN.includes(p.road_class);

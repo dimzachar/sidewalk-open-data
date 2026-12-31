@@ -84,6 +84,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('way.',)      # test_in_the_way.py and test_spots.py look after these
     starts += ('worst.', 'tabs.')      # test_worst.py and test_place_pick.py look after these
     starts += ('ask-town.side.', 'ask-town.path_')      # test_ask_town.py looks after these
+    starts += ('rebuilt.',)      # test_rebuilt.py looks after these
     starts += ('proposed.',)      # test_proposed.py looks after these
     starts += ('city-check.',)      # test_city_check.py looks after these
     starts += ('plan-works.',)      # test_plan_works.py looks after these

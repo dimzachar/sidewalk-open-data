@@ -37,10 +37,10 @@ def test_only_athens_names_things_that_can_be_moved():
 
 @pytest.mark.parametrize('part', list('1234567'))
 def test_the_letter_about_a_street_asks_to_clear_them_first(visit, part):
-    on, first = defaultdict(list), {}
+    on, first = defaultdict(list), {}; rebuilt = town_files.rebuilt(ROOT / 'data')      # no letter is offered for those
     for (_, _), (p, kinds) in LOOSE.items():
-        if str(p['district']) == part and p['street_name']: on[p['street_name']].append((p['length_m'], kinds)); first.setdefault(p['street_name'], p['id'])
-    others = sorted({p['street_name'] for p in ROWS if str(p['district']) == part and p['street_name']} - set(on))[:15]
+        if str(p['district']) == part and p['street_name'] and p['id'] not in rebuilt: on[p['street_name']].append((p['length_m'], kinds)); first.setdefault(p['street_name'], p['id'])
+    others = sorted({p['street_name'] for p in ROWS if str(p['district']) == part and p['street_name'] and p['id'] not in rebuilt} - set(on))[:15]
     page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript')); page.goto('about:blank'); page.goto(f'{page.site}#athens-{part}'); ready(page)
     ask_once(page); letters = many(page, EVERY, [part, [*first.values(), *(next(p['id'] for p in ROWS if p['street_name'] == n and str(p['district']) == part) for n in others)]]); assert set(on) <= set(letters) and not page.problems

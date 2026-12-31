@@ -25,7 +25,8 @@
                  rows() gives {name, p, html} for each street: the stretch to link to, and its row as the list shows it.
                  A fifth argument says that the list is of the whole town and not of the open part (city.js)
      town, part  what is open. part is null for a town without parts
-     rows        the stretches of the town, or of its open part, as in the dataset. For town(), problem() and map() without those that lie in the next municipality
+     rows        the stretches of the town, or of its open part, as in the dataset. For town(), problem() and map() without those that lie in the next municipality,
+                 and for problem() without those that were rebuilt after the recording
      every       the same with those, for what colours the map
      street      the stretch that the visitor chose, for street()
      place       the neighbourhood, for area(): {name} as HTML, {at} its point as [lon, lat], and {near} the districts of the town that lie around it
@@ -56,11 +57,11 @@ const Features = (() => {
   function panel({ map, towns, ...page }) {
     const tools = { ...page, tight }, { T, get, fault, sides, onFoot } = tools, folds = [];
     const called = p => !!(p.street_name || p.block); // a street without a name counts once nameless.js knows where it is
-    const narrow = p => called(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
+    const narrow = p => !p.rebuilt && called(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
     // whether a source that also rates the sidewalks says more than "good" of one, counted vehicles parked illegally there, or found no proper ramps or guide path
     const told = p => !!towns[p.settlement]?.state && ['left', 'right', 'narrower', 'wider'].some(d => ![undefined, null, 'good'].includes(p[`survey_sidewalk_${d}_condition`]) || p[`survey_illegal_parking_${d}`] || Fit.lacks(p, d));
     const poor = p => ['left', 'right'].some(d => p[`survey_sidewalk_${d}_condition`] === 'poor');
-    const doubt = p => narrow(p) || (called(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right, p.survey_parked_on_sidewalk_left, p.survey_parked_on_sidewalk_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d)) || Fit.cramped(p, d) || p[`visit_obstacles_${d}`] === 'unmeasured' || p[`visit_at_obstacles_${d}_m`] < 0.9) || poor(p) || told(p)));
+    const doubt = p => narrow(p) || (!p.rebuilt && called(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right, p.survey_parked_on_sidewalk_left, p.survey_parked_on_sidewalk_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d)) || Fit.cramped(p, d) || p[`visit_obstacles_${d}`] === 'unmeasured' || p[`visit_at_obstacles_${d}_m`] < 0.9) || poor(p) || told(p)));
     // whether today's width of the road and of both sidewalks is known
     const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p);
     let now = {};
@@ -127,7 +128,7 @@ const Features = (() => {
       counters, area,
       // the file of a feature with the page's tools, for what the page itself asks of it, or null in a town that the feature is not for. Its texts are there too
       async use(name, town) { const { only, view } = all[name]; if ((only && !towns[town].only?.includes(name)) || (view && !towns[town].views.includes(view))) return null; const file = await load(name, get); return { file, tools }; },
-      town(at) { for (const on of ['problem', 'map', 'town']) open(on, at); if (chosen?.settlement === at.town) street(chosen); },
+      town(at) { for (const on of ['problem', 'map', 'town']) open(on, on === 'problem' ? { ...at, rows: at.rows.filter(p => !p.rebuilt) } : at); if (chosen?.settlement === at.town) street(chosen); },
       street(p) { chosen = p; if (p) early(p); street(p); },
       relabel: () => folds.forEach(fill),
     };

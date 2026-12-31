@@ -48,7 +48,7 @@ access_plan_about  the same for the open dataset, for every town: "state", the f
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
-import functools, json, os, re, sys
+import functools, html, json, os, re, sys
 
 def _json(path):
     def once(pairs):
@@ -155,6 +155,8 @@ def with_entries(data, about, only, texts):
         x['towns'] = {n: {**T[n], **({'only': own} if (own := [f for f, towns_of in only.items() if n in towns_of]) else {}), **({'beside': beside[n]} if n in beside else {})} for n in here}
         if set(here) & set(beside): x['text'].update({k: v for k, v in texts.items() if k.startswith('lies.')})
         x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
+        x['text'].update({f"rebuilt.{w['town']}.{w['n']}": {l: finished(w, texts, l) for l in ('en', 'el')} for w in rebuilt(data).values() if w['town'] in here})
+        if any(w['town'] in here for w in rebuilt(data).values()): x['text']['rebuilt.unknown'] = texts['rebuilt.unknown']
         x['sources'] = {k: v for n in here for k, v in _sources(n, F[n]).items()}
         if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
         lost = [n for n in here for k in ('source', 'road_source', 'plan_source') if k in T[n] and T[n][k] not in x['sources']]
@@ -189,6 +191,25 @@ def inside(data, rows):
 
 @functools.cache
 def _outside(data): return {i for i, (kind, _) in across(data)[0].items() if kind == 'next_town'}
+
+@functools.cache
+def rebuilt(data):
+    """The stretches where a dated source says that works on the sidewalks ended after the town's widths were recorded (data/rebuilt/<town>.json, see README, "Rebuilt since"): {stretch: its work}.
+    Their widths stay as they were recorded, and no list of what to fix first, no ranking of the worst and no letter counts them. "n" is the number of the work in its town, from 1, and "town" its file."""
+    out = {}
+    for name in sorted(os.listdir(f'{data}/rebuilt')) if os.path.isdir(f'{data}/rebuilt') else ():
+        for n, work in enumerate(_json(f'{data}/rebuilt/{name}')['works'], 1):
+            for i in work['ids']:
+                if i in out: sys.exit(f'data/rebuilt/{name} has the stretch {i} twice.')
+                out[i] = {**work, 'town': name[:-5], 'n': n}
+    return out
+
+def finished(work, texts, lang):
+    """The sentence about a work for the card of a street, with a link to its source."""
+    year, month = work['done'].split('-')
+    link = lambda url, name: f'<a href="{html.escape(url)}">{html.escape(name)}</a>'; named = work.get('named')
+    return (texts['rebuilt.' + ('part' if work['part'] else 'here')][lang].replace('{when}', f"{texts['rebuilt.month.' + month][lang]} {year}").replace('{source}', link(work['url'], work['source'][lang]))
+            + (' ' + texts['rebuilt.named'][lang].replace('{source}', link(named['url'], named[lang])) if named else ''))
 
 def letters(data):
     """Where the letter to the municipality goes, for each town that has it."""

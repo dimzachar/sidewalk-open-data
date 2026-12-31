@@ -6,6 +6,7 @@ from shapely.geometry import LineString, Point
 from conftest import choose, views
 from picture_town import ROOT, Town
 from test_map import colours, ready
+from test_ask_town import opened as letter
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_city_plan as plans, build_corinth as build, map_layer as ml
 
@@ -89,3 +90,8 @@ def test_a_visitor_opens_the_town(visit):
     assert {'walk', 'road', 'plan'} <= views(page) and colours(page) > 2 and 'cross-section' in page.inner_text('#about-corinth') and not page.problems
 
 def test_the_town_is_all_greek_on_a_phone(visit): TOWN.check_greek(visit, {'DENCO'})
+
+def test_what_was_rebuilt_since_the_drawing_is_said_in_the_letters(visit):
+    since = TOWN.file['text']['since.corinth']; streets = {p['street_name'] for p in ROWS if known(p)}; assert 'read.corinth_rebuilt' in TOWN.file['about']['read'] and {'Αποστόλου Παύλου', 'Αδειμάντου', 'Σίσυφου'} <= streets
+    page = ready(visit(town='corinth', locale='en-GB'), False); letter(page, 'Αποστόλου Παύλου')
+    assert since['el'] in page.input_value('#ask-body') and since['en'] in page.locator('#ask-english').text_content() and not page.problems

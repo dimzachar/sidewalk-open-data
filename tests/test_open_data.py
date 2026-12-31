@@ -105,13 +105,13 @@ def test_a_line_is_found_in_every_square_it_crosses():
 
 def test_v1_keeps_its_columns():
     """Other people's programs read these. Adding one is fine: add it here. Removing or renaming one needs /data/v2/."""
-    assert B.STRETCH_TABLE == 'town id street_name road_class on_foot length_m left_faces right_faces sidewalk_left sidewalk_right road planned lat lon lies_in lies_in_el'.split()
+    assert B.STRETCH_TABLE == 'town id street_name road_class on_foot length_m left_faces right_faces sidewalk_left sidewalk_right road planned lat lon lies_in lies_in_el rebuilt_by rebuilt_part rebuilt_source'.split()
     assert B.WIDTH_TABLE == 'town stretch_id street_name length_m part side side_faces state kind figure min_m max_m as_published date confidence source note note_el lat lon lies_in'.split()
     assert B.MARK_TABLE == INDEX['fields']['mark'] == 'town stretch_id street_name length_m side side_faces subject finding extent from_m to_m date source lat lon vehicles count_id lies_in'.split()
     assert B.FEATURE_TABLE == INDEX['fields']['feature'] == 'town feature_id feature streets stretch_ids setting ramps markings condition turning_space rating kerb step_count handrail step_ramp name date source source_id lat lon'.split()
     assert B.PLAN_TABLE == INDEX['fields']['accessibility_plan'] == 'town plan_state known known_el source_kind source_read url seen'.split()
     assert B.FINDING_TABLE == INDEX['fields']['finding'] == 'town statement statement_el counts counts_el plan plan_el page published published_from url'.split()
-    some = {'marks', 'lies_in', 'lies_in_el'}      # only on the stretches that have them
+    some = {'marks', 'lies_in', 'lies_in_el', *B.REBUILT}      # only on the stretches that have them
     assert all(set(INDEX['fields']['stretch']) - some == set(s) - some for s in ALL) and some <= set(INDEX['fields']['stretch']) and all(set(w) - {'note', 'note_el'} == set(B.WIDTH) for s in ALL for w in s['widths'])
 
 def test_every_column_and_word_is_explained_in_both_languages():

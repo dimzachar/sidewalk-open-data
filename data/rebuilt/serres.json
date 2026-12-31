@@ -1,0 +1,46 @@
+{
+ "works": [
+  {
+   "street": "Στρυμώνος",
+   "part": true,
+   "done": "2026-05",
+   "url": "https://www.serres.gr/o-dimos-serron-exasfalizei-tin-prosvasimotita-gia-oloys-toys-polites-vinteo/",
+   "source": {
+    "en": "Municipality of Serres",
+    "el": "Δήμος Σερρών"
+   },
+   "ids": [
+    "ser-63-27",
+    "ser-63-28"
+   ]
+  },
+  {
+   "street": "Νικομηδείας",
+   "part": true,
+   "done": "2026-05",
+   "url": "https://www.serres.gr/o-dimos-serron-exasfalizei-tin-prosvasimotita-gia-oloys-toys-polites-vinteo/",
+   "source": {
+    "en": "Municipality of Serres",
+    "el": "Δήμος Σερρών"
+   },
+   "ids": [
+    "ser-43-13"
+   ]
+  },
+  {
+   "street": "Ραιδεστού",
+   "part": true,
+   "done": "2026-05",
+   "url": "https://www.serres.gr/o-dimos-serron-exasfalizei-tin-prosvasimotita-gia-oloys-toys-polites-vinteo/",
+   "source": {
+    "en": "Municipality of Serres",
+    "el": "Δήμος Σερρών"
+   },
+   "ids": [
+    "ser-55-22",
+    "ser-55-23",
+    "ser-55-24"
+   ]
+  }
+ ]
+}

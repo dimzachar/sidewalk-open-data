@@ -21,7 +21,8 @@ STRETCH = ['town', 'id', 'street_name', 'road_class', 'on_foot', 'length_m', 'le
 WIDTH = ['part', 'side', 'state', 'kind', 'figure', 'min_m', 'max_m', 'as_published', 'date', 'confidence', 'source']
 RULES = ('unknown', 'planned', 'compare', 'passage', 'marks', 'share')      # what to know before quoting a figure
 LIES = ['lies_in', 'lies_in_el']      # the municipality that a stretch really lies in, only where it is not the town's own (data/streets_next_town.json)
-STRETCH_TABLE = STRETCH + ['lat', 'lon', *LIES]
+REBUILT = ['rebuilt_by', 'rebuilt_part', 'rebuilt_source']      # only where the sidewalks were rebuilt after the widths were recorded (data/rebuilt/)
+STRETCH_TABLE = STRETCH + ['lat', 'lon', *LIES, *REBUILT]
 MARK_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'side', 'side_faces', 'subject', 'finding', 'extent', 'from_m', 'to_m', 'date', 'source', 'lat', 'lon', 'vehicles', 'count_id', 'lies_in']
 FINDING_TABLE = ['town', 'statement', 'statement_el', 'counts', 'counts_el', 'plan', 'plan_el', 'page', 'published', 'published_from', 'url']
 PLAN_TABLE = ['town', 'plan_state', 'known', 'known_el', 'source_kind', 'source_read', 'url', 'seen']      # the accessibility plan of each town's municipality
@@ -318,7 +319,7 @@ def load(data, page):
     texts, towns, about, published = town_files.texts(data, page), town_files.towns(data), town_files.open_data(data), town_files.published(data)
     greek = {w['note']: w['note_el'] for w in published['widths'] if w.get('note')}
     public = {s['from']: name for name, s in about['sources'].items() if 'from' in s and not name.endswith('-city-plan')}
-    files, out, (beyond, called) = {}, {}, town_files.across(data)
+    files, out, (beyond, called), rebuilt = {}, {}, town_files.across(data), town_files.rebuilt(data)
     for town, t in towns.items():
         file = t.get('file', 'segments')
         a = about['towns'][town]
@@ -335,6 +336,7 @@ def load(data, page):
         for s in S:
             kind, n = beyond.get(s['id'], (None, None))
             if kind == 'next_town': s['lies_in'], s['lies_in_el'] = (called[town][n][k] for k in ('en', 'el'))
+            if work := rebuilt.get(s['id']): s['rebuilt_by'], s['rebuilt_part'], s['rebuilt_source'] = work['done'], 'not stated' if work['part'] else 'here', work['url']
         within = town_files.inside(data, S)
         drawn = t.get('access', 'access' if file == 'segments' else None)      # Agios Nikolaos and Elounda share access.geojson
         drawn = [drawn] * bool(drawn) + a.get('features_also', [])      # files of ramps and crossings that only the open dataset has
@@ -409,7 +411,7 @@ def begin(data, page, out):
                 e = streets.setdefault(name, {'tiles': {}, 'ids': []}); e['ids'].append(s['id'])
                 e['tiles'].update(dict.fromkeys(f'{x}/{y}' for x, y in touched))
         save(f'streets/{town}.json', compact({n: {'tiles': list(e['tiles']), 'ids': e['ids']} for n, e in sorted(streets.items())}))
-        save(f'narrowest/{town}.json', compact(build_narrowest.rank(t['inside'], t['names'], middle)))
+        save(f'narrowest/{town}.json', compact(build_narrowest.rank([s for s in t['inside'] if 'rebuilt_by' not in s], t['names'], middle)))
         listed[town] = {
             'name': t['name'], 'bounds': t['bounds'], 'coverage': t['coverage'], **totals(S), **next_door(t),
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
@@ -427,7 +429,7 @@ def begin(data, page, out):
         'version': VERSION, 'built_on': today, 'title': texts['open.title'], 'description': '/data', 'download': 'greece-street-widths.zip',
         'tiles': {'zoom': ZOOM, 'list': f'tiles/{ZOOM}/index.json', 'address': f'tiles/{ZOOM}/{{x}}/{{y}}.json'},
         'features': {'zoom': ZOOM, 'list': f'features/{ZOOM}/index.json', 'address': f'features/{ZOOM}/{{x}}/{{y}}.json'},
-        'fields': {'stretch': [*STRETCH, 'line', 'widths', 'marks', *LIES], 'width': [*WIDTH, 'note', 'note_el'], 'mark': MARK_TABLE, 'feature': FEATURE_TABLE, 'finding': FINDING_TABLE, 'accessibility_plan': PLAN_TABLE, 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
+        'fields': {'stretch': [*STRETCH, 'line', 'widths', 'marks', *LIES, *REBUILT], 'width': [*WIDTH, 'note', 'note_el'], 'mark': MARK_TABLE, 'feature': FEATURE_TABLE, 'finding': FINDING_TABLE, 'accessibility_plan': PLAN_TABLE, 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
         'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1))
     with open(f'{out}/_headers', 'w') as f: f.write(f'/data/{VERSION}/*\n  Access-Control-Allow-Origin: *\n')
 
@@ -454,7 +456,7 @@ def begin(data, page, out):
                 packed[f'{folder}TERMS.txt'] = '\n\n'.join(f"{t['name'][l]}. {t['terms'][l]}\n{t['credit'][l]}." for l in ('en', 'el')) + f"\n\n{t['terms_url']}\n"
                 if t['names']: packed[f'street-names-{town}.json'] = compact(t['names'])       # OpenStreetMap's, so not in that folder
             packed[f"{folder or 'lines/'}{town}.geojson"] = '{"type":"FeatureCollection","features":[\n' + ',\n'.join(
-                compact({'type': 'Feature', 'properties': {**{k: s[k] for k in STRETCH}, **{k: s.get(k) for k in LIES}}, 'geometry': {'type': 'LineString', 'coordinates': s['line']}}) for s in t['stretches']) + '\n]}'
+                compact({'type': 'Feature', 'properties': {**{k: s[k] for k in STRETCH}, **{k: s.get(k) for k in LIES + REBUILT}}, 'geometry': {'type': 'LineString', 'coordinates': s['line']}}) for s in t['stretches']) + '\n]}'
         body = io.BytesIO()
         with zipfile.ZipFile(body, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for name, text in packed.items(): z.writestr(zipfile.ZipInfo(f'greece-street-widths/{name}'), text, zipfile.ZIP_DEFLATED, 9)

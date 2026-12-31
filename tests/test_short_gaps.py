@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 import pytest
 from conftest import choose
-from test_ends import TOWNS, divided, load, side
+from test_ends import REBUILT, TOWNS, divided, load, side
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -14,7 +14,7 @@ def streets(town, district=None):
     out = defaultdict(list); t = TOWNS[town]
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']
-        if p['settlement'] != town or district and p['district'] != district or not p['street_name']: continue
+        if p['id'] in REBUILT or p['settlement'] != town or district and p['district'] != district or not p['street_name']: continue
         if p.get('survey_pedestrian_street') or p.get('survey_steps') or p['road_class'] in ('pedestrian', 'steps'): continue
         out[p['street_name']].append({'m': p['length_m'], 'line': f['geometry']['coordinates'], 'left': side(p, 'left'), 'right': side(p, 'right')})
     return out
