@@ -54,8 +54,20 @@
    "el": "Στους κύριους δρόμους της Παιονίας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
   },
   "lead.paionia": {
-   "en": "The widths come from three maps in the municipality’s accessibility plan of 2023, for Polykastro, Axioupoli and Goumenissa. They rate only the main streets that the plan examined, in classes, and give no road widths. The map opens in Polykastro. The other two towns lie to the west of it.",
-   "el": "Τα πλάτη προέρχονται από τρεις χάρτες του σχεδίου αστικής προσβασιμότητας του δήμου, 2023, για το Πολύκαστρο, την Αξιούπολη και τη Γουμένισσα. Βαθμολογούν μόνο τους κύριους δρόμους που εξέτασε το σχέδιο, σε κατηγορίες, και δεν δίνουν πλάτη οδοστρώματος. Ο χάρτης ανοίγει στο Πολύκαστρο. Οι άλλες δύο πόλεις είναι δυτικά του."
+   "en": "The widths come from three maps in the municipality’s accessibility plan of 2023, for Polykastro, Axioupoli and Goumenissa. They rate only the main streets that the plan examined, in classes, and give no road widths. The map opens in Polykastro. The other two towns lie to the west of it. Sidewalks have been built at the entrances of Polykastro and Axioupoli since the plan (<a href=\"https://paionia.gov.gr/news/proskliseis-apofaseis/pa_de/%ce%b1%cf%80%ce%bf%cf%86%ce%ac%cf%83%ce%b5%ce%b9%cf%82-%ce%b4%ce%b7%ce%bc%ce%bf%cf%84%ce%b9%ce%ba%ce%ae%cf%82-%ce%b5%cf%80%ce%b9%cf%84%cf%81%ce%bf%cf%80%ce%ae%cf%82-10-%ce%bd%ce%bf%ce%b5%ce%bc-2026\">decision 394/2026</a>). The <a href=\"https://www.eidisis.gr/aytodioikisi/dimopratisi-ergoy-kataskeyi-pezodromion-stis-eisodoys-ton-oikismon-polykastroy-aksioypolis.html\">tender of 2022</a> names Ethnikis Amynis in Polykastro, so its widths may have changed.",
+   "el": "Τα πλάτη προέρχονται από τρεις χάρτες του σχεδίου αστικής προσβασιμότητας του δήμου, 2023, για το Πολύκαστρο, την Αξιούπολη και τη Γουμένισσα. Βαθμολογούν μόνο τους κύριους δρόμους που εξέτασε το σχέδιο, σε κατηγορίες, και δεν δίνουν πλάτη οδοστρώματος. Ο χάρτης ανοίγει στο Πολύκαστρο. Οι άλλες δύο πόλεις είναι δυτικά του. Μετά το σχέδιο κατασκευάστηκαν πεζοδρόμια στις εισόδους του Πολυκάστρου και της Αξιούπολης (<a href=\"https://paionia.gov.gr/news/proskliseis-apofaseis/pa_de/%ce%b1%cf%80%ce%bf%cf%86%ce%ac%cf%83%ce%b5%ce%b9%cf%82-%ce%b4%ce%b7%ce%bc%ce%bf%cf%84%ce%b9%ce%ba%ce%ae%cf%82-%ce%b5%cf%80%ce%b9%cf%84%cf%81%ce%bf%cf%80%ce%ae%cf%82-10-%ce%bd%ce%bf%ce%b5%ce%bc-2026\">απόφαση 394/2026</a>). Η <a href=\"https://www.eidisis.gr/aytodioikisi/dimopratisi-ergoy-kataskeyi-pezodromion-stis-eisodoys-ton-oikismon-polykastroy-aksioypolis.html\">προκήρυξη του 2022</a> αναφέρει την Εθνικής Αμύνης στο Πολύκαστρο, οπότε τα πλάτη της μπορεί να έχουν αλλάξει."
+  },
+  "question.text.built.paionia": {
+   "en": "Sidewalks have been built at the entrances of Polykastro and Axioupoli since the plan (municipal committee, decision 394/2026).",
+   "el": "Μετά το σχέδιο κατασκευάστηκαν πεζοδρόμια στις εισόδους του Πολυκάστρου και της Αξιούπολης (Δημοτική Επιτροπή, απόφαση 394/2026)."
+  },
+  "question.text.built_source.paionia": {
+   "en": "The sidewalks at the entrances: https://paionia.gov.gr/news/proskliseis-apofaseis/pa_de/%ce%b1%cf%80%ce%bf%cf%86%ce%ac%cf%83%ce%b5%ce%b9%cf%82-%ce%b4%ce%b7%ce%bc%ce%bf%cf%84%ce%b9%ce%ba%ce%ae%cf%82-%ce%b5%cf%80%ce%b9%cf%84%cf%81%ce%bf%cf%80%ce%ae%cf%82-10-%ce%bd%ce%bf%ce%b5%ce%bc-2026\nTheir tender of 2022: https://www.eidisis.gr/aytodioikisi/dimopratisi-ergoy-kataskeyi-pezodromion-stis-eisodoys-ton-oikismon-polykastroy-aksioypolis.html",
+   "el": "Τα πεζοδρόμια στις εισόδους: https://paionia.gov.gr/news/proskliseis-apofaseis/pa_de/%ce%b1%cf%80%ce%bf%cf%86%ce%ac%cf%83%ce%b5%ce%b9%cf%82-%ce%b4%ce%b7%ce%bc%ce%bf%cf%84%ce%b9%ce%ba%ce%ae%cf%82-%ce%b5%cf%80%ce%b9%cf%84%cf%81%ce%bf%cf%80%ce%ae%cf%82-10-%ce%bd%ce%bf%ce%b5%ce%bc-2026\nΗ προκήρυξή τους του 2022: https://www.eidisis.gr/aytodioikisi/dimopratisi-ergoy-kataskeyi-pezodromion-stis-eisodoys-ton-oikismon-polykastroy-aksioypolis.html"
+  },
+  "since.paionia": {
+   "en": "The plan is of February 2023. Sidewalks have been built at the entrances of Polykastro and Axioupoli since then (municipal committee, decision 394/2026). The tender of 2022 names Ethnikis Amynis up to Megalou Alexandrou in Polykastro, and Thessalonikis and the road to Skra in Axioupoli. The widths there may have changed.",
+   "el": "Το σχέδιο είναι του Φεβρουαρίου 2023. Από τότε κατασκευάστηκαν πεζοδρόμια στις εισόδους του Πολυκάστρου και της Αξιούπολης (Δημοτική Επιτροπή, απόφαση 394/2026). Η προκήρυξη του 2022 αναφέρει την Εθνικής Αμύνης έως τη Μεγάλου Αλεξάνδρου στο Πολύκαστρο, και τη Θεσσαλονίκης και τον δρόμο προς Σκρα στην Αξιούπολη. Τα πλάτη εκεί μπορεί να έχουν αλλάξει."
   },
   "from.paionia": {
    "en": "<b><a href=\"https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap\">Accessibility plan, Municipality of Paionia</a>, part 1, February 2023.</b> <a href=\"https://paionia.gov.gr/wp-content/uploads/2025/01/xartes_p1.zip\">Maps Π.1.4.Α, Β and Γ</a> show the width class of the sidewalk on each side of the examined streets, and the <a href=\"https://paionia.gov.gr/wp-content/uploads/2025/01/tefxos_p1.pdf\">report</a> describes the streets on pages 70 to 82. By Eleni Andreou for the municipality. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
@@ -160,8 +172,8 @@
   "en": "The municipality’s own accessibility plan (part 1, February 2023, page 74) finds a complete lack of accessibility on 25% of the walking routes in Polykastro.",
   "el": "Το Σχέδιο Αστικής Προσβασιμότητας του ίδιου του δήμου (παραδοτέο Π1, Φεβρουάριος 2023, σελίδα 74) βρίσκει πλήρη έλλειψη προσβασιμότητας στο 25% των διαδρομών πεζής μετακίνησης στο Πολύκαστρο.",
   "why": {
-   "en": "The share above counts widths only, in all three towns.",
-   "el": "Το ποσοστό πιο πάνω μετρά μόνο τα πλάτη, και στις τρεις πόλεις."
+   "en": "The share above counts widths only, in all three towns. Sidewalks have been built at the entrances of Polykastro and Axioupoli since the plan (municipal committee, decision 394/2026). The tender of 2022 names Ethnikis Amynis up to Megalou Alexandrou in Polykastro, and Thessalonikis and the road to Skra in Axioupoli. The widths there may have changed.",
+   "el": "Το ποσοστό πιο πάνω μετρά μόνο τα πλάτη, και στις τρεις πόλεις. Μετά το σχέδιο κατασκευάστηκαν πεζοδρόμια στις εισόδους του Πολυκάστρου και της Αξιούπολης (Δημοτική Επιτροπή, απόφαση 394/2026). Η προκήρυξη του 2022 αναφέρει την Εθνικής Αμύνης έως τη Μεγάλου Αλεξάνδρου στο Πολύκαστρο, και τη Θεσσαλονίκης και τον δρόμο προς Σκρα στην Αξιούπολη. Τα πλάτη εκεί μπορεί να έχουν αλλάξει."
   },
   "url": "https://paionia.gov.gr/wp-content/uploads/2025/01/tefxos_p1.pdf#page=74"
  },

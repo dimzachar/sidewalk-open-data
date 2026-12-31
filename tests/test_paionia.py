@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
 from picture_town import ROOT, WALKS, Town
+from test_ask_town import opened as letter
 from test_map import ready
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_paionia as build, read_sides
@@ -66,3 +67,9 @@ def test_each_of_the_three_towns_is_found_by_its_name(visit):
         page.fill('#town', name); page.locator('#a-paionia').wait_for()
 
 def test_the_town_is_all_greek_on_a_phone(visit): TOWN.check_greek(visit)
+
+def test_what_was_built_since_the_plan_is_said_everywhere(visit):
+    texts = {k: TOWN.file['text'][f'{k}.paionia'] for k in ('lead', 'since', 'question.text.built')}
+    for lang in ('el', 'en'): assert all('394/2026' in x for x in [*(v[lang] for v in texts.values()), TOWN.file['finding']['why'][lang]])
+    page = ready(visit(town='paionia', locale='en-GB'), False); letter(page, 'Κύπρου')
+    assert texts['since']['el'] in page.input_value('#ask-body') and texts['since']['en'] in page.locator('#ask-english').text_content() and not page.problems

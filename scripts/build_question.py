@@ -105,14 +105,15 @@ def at_obstacles(data, texts, town, t, told, about):
 def about_finding(texts, town, t, blocked=None):
     """{el, en} for a town without a list and without a promise: what its own plan finds, with the page and the date, and what has been done since. {} without such a finding.
     A town whose finding is not about narrow sidewalks has its own words for what is planned: question.text.finding.plan.<town> in data/towns/<town>.json, and finding.others.<town> where the last question would not fit either.
+    What was built since the plan stands under the finding: question.text.built.<town>, with its addresses in built_source.<town> (Paionia).
     blocked: as in text()."""
     if 'finding' not in t: return {}
     own, about, out = t['finding'], t['finding_about'], {}
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); own_words = lambda k: f'{k}.{town}' if f'question.text.{k}.{town}' in texts else k
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *mapped(texts, lang, town, blocked), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else []), *([own['town_hall'][lang]] if 'town_hall' in own else [])]),
-                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', own_words('finding.plan'), own_words('finding.others'), *([put_right(texts, town, blocked)] if blocked else []))), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *([W(f'clear_source.{town}')] if blocked else []), *address]), W('sign')]
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *mapped(texts, lang, town, blocked), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else []), *([own['town_hall'][lang]] if 'town_hall' in own else []), *([W(f'built.{town}')] if f'question.text.built.{town}' in texts else [])]),
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', own_words('finding.plan'), own_words('finding.others'), *([put_right(texts, town, blocked)] if blocked else []))), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *([W(f'clear_source.{town}')] if blocked else []), *([W(f'built_source.{town}')] if f'question.text.built.{town}' in texts else []), *address]), W('sign')]
     return out
 
 def of_the_town(texts, town, t, told, rows, lang):

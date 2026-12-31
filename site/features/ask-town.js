@@ -26,6 +26,7 @@
    - It names the source, its date or that it has none, and says when the widths were worked out from a drawing.
    - Where a plan promised this street a wider sidewalk and it is still too narrow (site/features/promised.js), the text says so, with the page of the plan and what was said since.
      scripts/build_promised.py writes that part.
+   - Where sidewalks were built after the survey and their widths are not known (since.<town> in data/towns/<town>.json, Paionia), the text says so.
    - Where the municipality's own plan has a finding about its sidewalks (finding in data/towns/<town>.json), the text quotes it with its page, only where it fits without leaving anything out.
    - Where the city checked this street itself for the draft of its plan (Athens, city-check.js), the text says that instead, on how many of the checked sides, also where other details have to go for it.
    - A street without a name is called by where it is, with its point on the map (nameless.js).
@@ -85,6 +86,7 @@ function origin(l, stretches, town, sources) {
   if (visits.some(p => SIDES.some(d => p[`visit_sidewalk_${d}_min_m`] < p[`visit_sidewalk_${d}_max_m`]))) lines.push(t('visits.range'));
   if (has((p, d) => ['existing', 'survey'].some(k => p[`${k}_sidewalk_${d}_min_m`] < p[`${k}_sidewalk_${d}_max_m`]))) lines.push(t('ask-town.narrowest'));
   if (stretches.some(p => ['unchecked', 'contradicted'].includes(p.side_check))) lines.push(t('ask-town.swapped'));
+  if (TEXT['since.'+town]) lines.push(t('since.' + town));
   return [...lines, t('ask-town.total')];
 }
 
@@ -379,6 +381,7 @@ function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, s
     ...(access?.known ? [`${access.known[l]} ${t('ask-town.marked_source', { source: access.known.url })}`, ''] : []),
     ...(access?.works ? [access.works[l], ''] : []),
     ...(pressed[l] ? [pressed[l], ''] : []),
+    ...(TEXT['since.'+p.settlement] ? [t('since.' + p.settlement), ''] : []),
     ...(own ? [OWN, ''] : []),
     t('ask-town.map', { url }), '', t('ask-town.bye'),
   ];
