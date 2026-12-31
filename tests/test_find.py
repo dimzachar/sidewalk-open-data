@@ -242,3 +242,10 @@ def test_the_keyboard_stays_on_the_button_when_no_street_is_found(visit):
     page = ready(visit()); page.focus('#near-go'); page.keyboard.press('Enter'); said = "t => document.getElementById('near-msg').textContent.includes(t) && document.getElementById('near-go').ariaDisabled === 'false'"
     page.wait_for_function(said, arg=TEXT['near.refused']['en']); assert page.evaluate('document.activeElement.id') == 'near-go'
     stand(page, (40.301, 21.789)); page.keyboard.press('Enter'); page.wait_for_function(said, arg='150'); assert page.evaluate('document.activeElement.id') == 'near-go' and not page.problems
+
+def test_a_letter_of_a_name_that_was_not_found_can_be_corrected(visit):
+    """A press on it marked the whole name, and the next key deleted it."""
+    page = ready(visit(town='lamia'), False); page.click('#town'); page.keyboard.type('qqqqqqqqqq'); page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['town.none']['en'])
+    at = page.locator('#town').bounding_box(); page.mouse.click(at['x'] + 50, at['y'] + at['height'] / 2); a, b = page.evaluate("[document.getElementById('town').selectionStart, document.getElementById('town').selectionEnd]"); assert 0 < a == b < 10
+    page.keyboard.press('Backspace'); assert page.input_value('#town') == 'q' * 9 and page.locator('#town-list').is_hidden()
+    page.evaluate('document.activeElement.blur()'); page.click('#town'); page.locator('#town-list li').first.wait_for(); page.keyboard.type('Ermou'); assert page.input_value('#town') == 'Ermou' and not page.problems      # the name of the town is still replaced
