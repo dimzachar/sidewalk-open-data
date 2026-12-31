@@ -207,7 +207,7 @@ const Find = (() => {
     }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
-    return { load, search, near, among, spelled, around, missing, stock, hear, size: town => sizes[town], ready: () => !!index };
+    return { load, search, near, among, spelled, around, missing, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index };
   }
 
   /** A distance in words, such as "770 m" or "2.6 km". */

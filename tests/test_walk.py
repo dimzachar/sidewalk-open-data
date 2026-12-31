@@ -10,6 +10,7 @@ from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 WITH = [n for n, t in TOWNS.items() if 'routes' in t['tools'] and 'file' in t]
 rows = lambda name: json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']
 walk = lambda name: json.loads((ROOT / f'_site/{name}-walk.json').read_text(encoding='utf8'))
@@ -154,9 +155,15 @@ def test_routes_in_athens_are_the_shortest_and_the_choices_do_what_they_say(visi
     assert sum(R[i]['over'].get('level', 0) for R in (short, more, ramps) for i in found) > 0
     assert all(more[i]['m'] >= short[i]['m'] - .01 for i in found) and not any('steps' in r['by'] for r in flat if r)
 
+def take(page, box, name):
+    """Types the name of a street. Where a station has the same name, as in Chalandri, the page asks which one is meant."""
+    page.fill(box, name); page.press(box, 'Enter'); n = box.replace('#wk-', '')
+    page.wait_for_function("n => document.querySelector(`#wk-ask-${n} button`) || (n === 'from' ? !document.getElementById('wk-clear').hidden : !document.getElementById('wk-out').hidden)", arg=n)
+    if page.locator(f'#wk-ask-{n} button').count(): page.locator(f'#wk-ask-{n} button', has_text=TEXT['route.street']['en']).first.click()
+
 def ask(page, a, b):
     page.click('#walk summary')
-    for box, name in (('#wk-from', a), ('#wk-to', b)): page.fill(box, name); page.press(box, 'Enter')
+    for box, name in (('#wk-from', a), ('#wk-to', b)): take(page, box, name)
     page.locator('#wk-out').wait_for(); page.evaluate("document.querySelectorAll('#wk-opts, #wk-method, #wk-streets').forEach(e => e.open = true)")      # the choices, and how the routes are chosen
 
 def test_every_level_crossing_of_athens_near_a_junction_is_known_to_the_routes():

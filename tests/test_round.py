@@ -81,7 +81,8 @@ def test_it_starts_from_the_street_or_the_neighbourhood_that_is_open(visit):
     page = ready(visit()); choose(page, 'thessaloniki'); page.wait_for_function("document.getElementById('town').dataset.town === 'thessaloniki'")
     find(page, 'Τσιμισκή'); walk(page); page.locator('#wk-out').wait_for(); assert page.input_value('#wk-from') == 'Ioanni Tsimiski'
     page.click('#wk-clear'); page.fill('#wk-from', 'Τούμπα'); page.press('#wk-from', 'Enter')
-    page.wait_for_function("document.getElementById('wk-from').value && !document.getElementById('wk-out').hidden"); assert 'oumpa' in page.input_value('#wk-from') and not page.problems
+    asked = page.locator('#wk-ask-from button', has_text=TEXT['hood.area']['en']); asked.first.wait_for(); assert asked.count() == 2; asked.first.click()       # Άνω or Κάτω Τούμπα
+    page.wait_for_function("document.getElementById('wk-from').value && !document.getElementById('wk-out').hidden"); assert 'Toumba' in page.input_value('#wk-from') and not page.problems
 
 def test_where_no_walk_is_good_the_page_says_so(visit):
     page = ready(visit()); choose(page, 'elounda'); page.wait_for_function("document.getElementById('town').dataset.town === 'elounda'"); page.click('#walk > summary'); page.wait_for_function("document.querySelector('#wk-names option')")

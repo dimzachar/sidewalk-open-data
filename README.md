@@ -644,6 +644,13 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 
 **A route through several districts.** Athens is loaded one district at a time. When a route leaves the open one, the page also fetches and draws the streets of the districts that the two routes go through, at most 105 KB each, and no others. The headline, the lists and the colour key still count only the open district. Pressing a street of another one opens that district. The site learns from the file names which districts a route goes through, as when a visitor opens them, and nothing else about it. In `site/index.html`, `segs` holds the open district and `drawn` everything on the map.
 
+**What can be typed under "from" and "to".** The name of a street of the routes is taken at once. For everything else `site/route-places.js` asks the code of the search box (`site/find.js`, `site/landmarks.js`, `site/guess.js`), so both find the same.
+
+- One place is taken by itself only when no other fits as well. Otherwise the visitor chooses from a list under the field, and always after a spelling mistake that changes the sound. A station or square never hides a hospital of the same name.
+- No source says where the entrance of a school, a hospital or a station is. The route ends on the nearest street that it can reach, and the page says so. A place far inside its grounds is reached from the street beside it.
+- A hospital outside the mapped streets, and a place in another town, are named with the reason why no route leads there.
+- `place` in the `with` of a link means that an end is such a place, and the page then looks up its name again.
+
 **A walk to a school.** The routes also offer the 12 schools nearest to the start, in a straight line, that the mapped streets lead to. `scripts/build_to_school.py` writes them with every build to `<town>-schools.json`, from the same places as `/schools`, so a new town needs nothing for it.
 
 - Nobody recorded where a school's gate is. The route ends on the nearest street that it can reach, and the page says so.

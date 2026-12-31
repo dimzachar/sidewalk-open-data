@@ -37,6 +37,12 @@ def test_enter_takes_a_name_that_is_in_the_list(phone, locale):
         page.click(box); page.keyboard.type(name if locale == 'el-GR' else page.evaluate('n => latin(n)', name)); page.keyboard.press('Enter')
     page.locator('#wk-tab tr').first.wait_for(); assert not page.problems
 
+def test_a_route_leads_to_a_hospital(phone):
+    page = ready(phone('#athens-1'), False); page.click('#walk > summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    page.click('#wk-from'); page.keyboard.type('Σόλωνος'); page.keyboard.press('Enter'); page.wait_for_function("!document.getElementById('wk-clear').hidden")
+    page.click('#wk-to'); page.keyboard.type('Ευαγγελισμός'); page.keyboard.press('Enter'); page.locator('#wk-ask-to button', has_text='Νοσοκομείο').first.click()
+    page.locator('#wk-tab tr').first.wait_for(); assert 'είσοδος' in page.inner_text('#wk-note') and not page.problems
+
 @pytest.mark.parametrize('path, box', [('#lamia', '#town'), ('homes', '#home-a')])
 def test_what_is_typed_replaces_the_name_in_the_search_box(phone, path, box):
     """At the end of a press WebKit takes the mark off the text again, and a street typed with a town open was added to its name."""
