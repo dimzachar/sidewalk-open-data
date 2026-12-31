@@ -11,7 +11,7 @@
 
 ## Condition of the paving
 
-`python scripts/read_quality.py <cache_dir> data elliniko-argyroupoli` reads the map on PDF page 43. `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `paving_good` (3.7 km of street sides), `paving_fair` (13.4 km) or `paving_poor` (13.6 km). The plan says that 13% are good. Here it is 12% of the length read. It is on the card of a street, in the letter about it, and as a total in the question for the council and the report of the town (`"state": "quality"`, `on_the_map()` in `scripts/in_the_way.py`): no list, grade or shared table reads it.
+`python scripts/read_quality.py <cache_dir> data elliniko-argyroupoli` reads the map on PDF page 43. `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `paving_good` (3.7 km of street sides), `paving_fair` (13.4 km) or `paving_poor` (13.6 km). The plan says that 13% are good. Here it is 12% of the length read. It is on the card of a street, in the letter about it, and as a total in the question for the council and the report of the town (`"state": "quality"`, `on_the_map()` in `scripts/in_the_way.py`): no list or grade reads it. The open dataset has it too.
 
 - **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. None of 448 had the colour of another street.
 - It rates the paving and not obstacles, so it changes nothing in "Wheelchair, pram". The plan counts obstacles for the whole town only.

@@ -126,8 +126,8 @@
     "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και ο χαρακτηρισμός της κατάστασης, με αναφορά του δήμου."
    },
    "credit": {
-    "en": "Widths: Municipality of Elliniko-Argyroupoli, accessibility plan. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Ελληνικού-Αργυρούπολης, σχέδιο αστικής προσβασιμότητας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and condition of the sidewalks: Municipality of Elliniko-Argyroupoli, accessibility plan. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και κατάσταση πεζοδρομίων: Δήμος Ελληνικού-Αργυρούπολης, σχέδιο αστικής προσβασιμότητας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",

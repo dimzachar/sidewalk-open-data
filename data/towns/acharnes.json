@@ -111,8 +111,8 @@
     "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και ο χαρακτηρισμός της κατάστασης, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Αχαρνών, ΣΒΑΚ, παραδοτέο Β, 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and condition of the sidewalks: Municipality of Acharnes, mobility plan, deliverable B, 2022. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και κατάσταση πεζοδρομίων: Δήμος Αχαρνών, ΣΒΑΚ, παραδοτέο Β, 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": ["lines", "names"],
    "marks": {"condition": "acharnes-marks"},

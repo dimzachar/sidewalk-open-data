@@ -159,12 +159,12 @@
    "commercial_use": "yes",
    "changes_allowed": "yes",
    "terms": {
-    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths were changed: they were read from a map and joined to streets.",
-    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
+    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths and the obstacles were changed: they were read from a map and joined to streets.",
+    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη και τα εμπόδια άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
    },
    "credit": {
-    "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, κεφάλαιο 8, Σεπτέμβριος 2021, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and obstacles on the sidewalks: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και εμπόδια πεζοδρομίων: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, κεφάλαιο 8, Σεπτέμβριος 2021, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": ["lines", "names"],
    "marks": {"in_the_way": "rafina-marks"},

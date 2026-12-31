@@ -125,12 +125,12 @@
    "commercial_use": "yes",
    "changes_allowed": "yes",
    "terms": {
-    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths were changed: they were read from a map and joined to streets.",
-    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
+    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths and the condition were changed: they were read from a map and joined to streets.",
+    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη και η κατάσταση άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
    },
    "credit": {
-    "en": "Widths: Municipality of Chaidari, mobility plan, stage 2, by LEVER Development Consultants. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Χαϊδαρίου, ΣΒΑΚ, στάδιο 2, από τη Lever Σύμβουλοι Ανάπτυξης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and condition of the sidewalks: Municipality of Chaidari, mobility plan, stage 2, by LEVER Development Consultants. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και κατάσταση πεζοδρομίων: Δήμος Χαϊδαρίου, ΣΒΑΚ, στάδιο 2, από τη Lever Σύμβουλοι Ανάπτυξης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",
