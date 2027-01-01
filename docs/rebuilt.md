@@ -37,6 +37,7 @@ One rule: **what is said of one street** takes its sidewalks for unknown or says
 - Chania, Plateia 1866: the municipality wrote on 28 July 2025 that the works on the square and around it had ended, and took them over in April 2026. The notice of December 2022 says that the streets around the square become level with it.
 - Chalkida, Kriezotou, Gazepi and Neofytou: a notice of each says that it is rebuilt with new sidewalks within the project "Open Mall" (from April 2024, in February and from March 2025). On 7 July 2025 the municipality wrote that this project, "with the upgrade of streets", was finished. Kriezotou has no ends in its notice. Gazepi was rebuilt from Balalaion to Kriezotou, Neofytou from Eleftheriou Venizelou to Papadimitriou.
 - Chalkida, Papadimitriou and Papanastasiou: the notice of 6 November 2024 says "finished" and gives no ends.
+- Chalkida, the parts of Kriezotou and Papadimitriou that are pedestrian streets are left out: both notices speak of asphalt and sidewalks.
 - Chalkida, Karamourtzouni: the notice of July 2026 says "finished", that of June 2025 gives the part, from Ermou to Lykofronos. The data spells the street in two ways.
 - Chalkida, Arethousis: the works went from the Darigk junction to the museum "Arethousa", beyond the last stretch of the map. From there to Agios Stefanos they were only contracted in July 2026.
 - Elliniko, Iasonidou: the municipality wrote on 24 November 2025 that it was finished, and a year before that all its sidewalks were being rebuilt.
