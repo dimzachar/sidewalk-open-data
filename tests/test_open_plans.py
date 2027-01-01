@@ -11,7 +11,7 @@ RAW, TOWNS = (V1 / 'accessibility-plans.csv').read_bytes(), town_files.files(ROO
 ROWS = {r['town']: r for r in csv.DictReader(io.StringIO(RAW.decode('utf-8-sig'), newline=''))}
 NO_SOURCE = {'nothing_found', 'unconfirmed'}
 # what the sentence must say for each state, so that a corrected sentence cannot leave its old state behind
-SAYS = {'approved': r'approved the accessibility plan', 'drafted': r'complete|presented|published|is dated|approval of the accessibility plan was on the agenda', 'consultation': r'public consultation|asked residents',
+SAYS = {'approved': r'approved the accessibility plan', 'drafted': r'complete|presented|published|is dated|approval of the accessibility plan was on the agenda|took delivery of its accessibility plan', 'consultation': r'public consultation|asked residents',
         'preparation': r'tender|offers|drawing up|start of|receives|extended the contract', 'funding': r'Green Fund'}
 
 def test_every_town_has_one_row_and_the_index_says_the_same():

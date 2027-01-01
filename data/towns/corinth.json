@@ -112,11 +112,7 @@
    "read.corinth_marks"
   ]
  },
- "access_plan_about": {
-  "state": "preparation",
-  "source": "municipality",
-  "read": "page"
- },
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -188,11 +184,11 @@
   "seen": "2026-12-28"
  },
  "access_plan": {
-  "approved": false,
-  "en": "With decision 57/776/2022 the municipality set up the committee that judges the offers for its accessibility plan.",
-  "el": "Με την απόφαση 57/776/2022 ο δήμος όρισε την επιτροπή που αξιολογεί τις προσφορές για το Σχέδιο Αστικής Προσβασιμότητάς του.",
-  "url": "https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-57-776-2022-%CF%83%CF%85%CE%B3%CE%BA%CF%81%CF%8C%CF%84%CE%B7%CF%83%CE%B7-%CE%B5%CF%80%CE%B9%CF%84%CF%81/",
-  "seen": "2026-12-29"
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan on 3 June 2024 (decision 340/2024).",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή στις 3 Ιουνίου 2024 (απόφαση 340/2024).",
+  "url": "https://korinthos.gr/%ce%b1%cf%80%cf%8c%cf%86%ce%b1%cf%83%ce%b7-%ce%b4%ce%b7%ce%bc%ce%bf%cf%84%ce%b9%ce%ba%ce%ae%cf%82-%ce%b5%cf%80%ce%b9%cf%84%cf%81%ce%bf%cf%80%ce%ae%cf%82-%cf%85%cf%80%ce%b1%cf%81%ce%b9%ce%b8-156/",
+  "seen": "2027-01-01"
  },
  "sources": {
   "corinth": {

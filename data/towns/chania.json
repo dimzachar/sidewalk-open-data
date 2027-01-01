@@ -262,7 +262,7 @@
    "published": "2026-05-21"
   }
  },
- "access_plan_about": {"state": "preparation", "source": "municipality", "read": "page"},
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -358,9 +358,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "On 4 November 2024 the agenda of the Municipal Committee had the committee that receives the accessibility plan.",
-  "el": "Στις 4 Νοεμβρίου 2024 η Δημοτική Επιτροπή είχε στην ημερήσια διάταξη την επιτροπή παραλαβής του Σχεδίου Αστικής Προσβασιμότητας.",
-  "url": "https://www.chania.gr/enimerosi/municipality-press-releases/dimotiki04112024.html",
-  "seen": "2026-12-29"
+  "en": "The approval of the accessibility plan was on the agenda of the Municipal Committee on 10 June 2025.",
+  "el": "Η έγκριση του Σχεδίου Αστικής Προσβασιμότητας ήταν στην ημερήσια διάταξη της Δημοτικής Επιτροπής στις 10 Ιουνίου 2025.",
+  "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki10062025/",
+  "seen": "2027-01-01"
  }
 }

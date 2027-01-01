@@ -68,7 +68,7 @@
    "read.voula_blank"
   ]
  },
- "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -120,9 +120,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "The Municipality of Vari-Voula-Vouliagmeni put its accessibility plan to public consultation, until 6 December 2023.",
-  "el": "Ο Δήμος Βάρης-Βούλας-Βουλιαγμένης έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 6 Δεκεμβρίου 2023.",
-  "url": "https://vvv.gov.gr/sap/",
-  "seen": "2026-12-29"
+  "en": "The Municipality of Vari-Voula-Vouliagmeni announced on 27 June 2024 that its accessibility plan was complete.",
+  "el": "Ο Δήμος Βάρης-Βούλας-Βουλιαγμένης ανακοίνωσε στις 27 Ιουνίου 2024 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://vvv.gov.gr/2024-06-27-05-37-38/",
+  "seen": "2027-01-01"
  }
 }

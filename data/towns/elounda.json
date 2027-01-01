@@ -50,7 +50,7 @@
    "el": "Τα πεζοδρόμια στην Ελούντα: τι είναι γνωστό"
   }
  },
- "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "features": {"steps": "openstreetmap-access"},
@@ -84,10 +84,10 @@
  },
  "letter": {"email": "info@dimosagn.gr", "page": "https://www.agiosnikolaos.gr/", "seen": "2026-12-27"},
  "access_plan": {
-  "approved": false,
-  "en": "The Municipality of Agios Nikolaos put its accessibility plan, which covers Elounda too, to public consultation, until 25 August 2023.",
-  "el": "Ο Δήμος Αγίου Νικολάου έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του, που αφορά και την Ελούντα, σε δημόσια διαβούλευση, έως τις 25 Αυγούστου 2023.",
-  "url": "https://www.agiosnikolaos.gr/2023/08/08/sxedio-astikhs-prosbasimothtas/",
-  "seen": "2026-12-29"
+  "approved": true,
+  "en": "The Quality of Life Committee of the Municipality of Agios Nikolaos approved the accessibility plan, which covers Elounda too, with decision 59/2023.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Επιτροπή Ποιότητας Ζωής του Δήμου Αγίου Νικολάου με την απόφαση 59/2023. Αφορά και την Ελούντα.",
+  "url": "https://www.agiosnikolaos.gr/2023/11/08/egkrish-sap-agiou-nikolaou/",
+  "seen": "2027-01-01"
  }
 }

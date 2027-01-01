@@ -175,7 +175,7 @@ def test_a_street_with_no_known_sidewalk_gets_a_text_that_claims_none(visit, tow
     assert not re.search(r'undefined|NaN|null|[{}<>]', text) and f'/{town}?street=' in text and T['ask-town.own_words']['en'] in page.inner_text(BOX) and not page.problems
 
 UNMEASURED = {t: x.get('access_plan') for t, x in town_files.files(ROOT / 'data').items() if not {'walk', 'obstacles'} & {*x['map']['views']}}
-@pytest.mark.parametrize('town, asked', [('kifisia', 'plan_approved'), ('trikala', 'plan_approved'), ('heraklion', 'plan_reported'), ('egaleo', 'plan_works'), ('karditsa', 'plan_any')])
+@pytest.mark.parametrize('town, asked', [('kifisia', 'plan_approved'), ('trikala', 'plan_approved'), ('tripoli', 'plan_reported'), ('heraklion', 'plan_works'), ('egaleo', 'plan_works'), ('karditsa', 'plan_any')])
 def test_without_widths_the_letter_says_what_is_known_of_the_accessibility_plan(visit, town, asked):
     """Its state and its source below the request, and never a word about a plan that nothing is known of."""
     known = UNMEASURED[town]; assert asked == ('plan_any' if not known else 'plan_approved' if not known['approved'] else 'plan_reported' if 'report' in known else 'plan_works')

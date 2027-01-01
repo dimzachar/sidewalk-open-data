@@ -64,7 +64,7 @@
    "read.heraklion_blank"
   ]
  },
- "access_plan_about": {"state": "consultation", "source": "municipality", "read": "title"},
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -115,9 +115,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "The municipality has put its accessibility plan to public consultation.",
-  "el": "Ο δήμος έχει θέσει το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση.",
-  "url": "https://www.veria.gr/new/index.php/news/deltia-tupou/3340-deltio-sxedio-prosvasimotitas-diavouleusi",
-  "seen": "2026-12-29"
+  "en": "The approval of the accessibility plan was on the agenda of the Municipal Committee on 25 November 2024.",
+  "el": "Η έγκριση του Σχεδίου Αστικής Προσβασιμότητας ήταν στην ημερήσια διάταξη της Δημοτικής Επιτροπής στις 25 Νοεμβρίου 2024.",
+  "url": "https://www.veria.gr/pros-de-27/",
+  "seen": "2027-01-01"
  }
 }

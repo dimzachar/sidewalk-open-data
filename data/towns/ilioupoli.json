@@ -121,7 +121,7 @@
    "published": "2020-05"
   }
  },
- "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -170,10 +170,10 @@
   "url": "https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view"
  },
  "access_plan": {
-  "approved": false,
-  "en": "The approval of the accessibility plan was on the agenda of the Municipal Committee on 11 June 2024.",
-  "el": "Η έγκριση του Σχεδίου Αστικής Προσβασιμότητας ήταν στην ημερήσια διάταξη της Δημοτικής Επιτροπής στις 11 Ιουνίου 2024.",
-  "url": "https://ilioupoli.gr/index.php/2024/06/07/prosklisi-synedriasis-tis-dimotikis-epitropis-stis-11-iouniou-2024-imera-triti-kai-ora-1000/",
-  "seen": "2026-12-29"
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan with decision 259/2024.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή με την απόφαση 259/2024.",
+  "url": "https://ilioupoli.gr/index.php/2024/06/28/oloklirothike-mesa-se-molis-6-mines-apo-ti-nea-dimotiki-archi-to-schedio-astikis-prosvasimotitas-sto-dimo-ilioupolis/",
+  "seen": "2027-01-01"
  }
 }
