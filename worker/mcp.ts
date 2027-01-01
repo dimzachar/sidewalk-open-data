@@ -216,10 +216,11 @@ type Sidewalks =
 	| "none on one side"
 	| "on both sides"
 	| "not fully known"
-	| "pedestrian street or steps";
+	| "pedestrian street"
+	| "steps";
 function sidewalks({ on_foot, sidewalk_left: left, sidewalk_right: right, rebuilt_by }: Stretch): Sidewalks {
 	if (on_foot || left === "not applicable" || right === "not applicable") {
-		return "pedestrian street or steps";
+		return on_foot === "steps" ? "steps" : "pedestrian street";
 	}
 	if (rebuilt_by !== undefined) {
 		return "rebuilt since the recording"; // its widths are from before the works

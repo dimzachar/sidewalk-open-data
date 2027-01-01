@@ -66,6 +66,7 @@ interface Answer {
 	sources: Record<string, { title: string; method: string }>;
 	stretches: Array<Told>;
 	metres_of_street_in_the_area: Record<string, number>;
+	metres_in_this_part: Record<string, number>;
 	features: Array<Feature & { distance_m: number; date?: string }>;
 	in_the_area: Record<string, Record<string, number>>;
 	how_to_read: string;
@@ -549,6 +550,16 @@ describe("the answers", () => {
 		expect(body.streets.every(({ map, ready_letter }) => map.includes("/el#athens-") && ready_letter === `${map}/write`)).toBe(true);
 		expect(body.limits.join(" ")).toContain("ελεύθερη ζώνη όδευσης");
 		expect(Object.keys(body.sources)).toEqual(["athens-survey"]);
+	});
+
+	it("tell steps from pedestrian streets, in each stretch and in the metres of a street", async () => {
+		const steps = (await ask("find_street", { town: "kastoria", name: "Δημ. Γιαννούση" })).body;
+		expect(steps.metres_in_this_part.steps).toBeGreaterThan(0);
+		expect(steps.metres_in_this_part["pedestrian street"]).toBeUndefined();
+		expect(steps.stretches.every(({ on_foot, sidewalks }) => on_foot !== "steps" || sidewalks === "steps")).toBe(true);
+		const ermou = (await ask("find_street", { town: "athens", name: "Ermou" })).body;
+		expect(ermou.metres_in_this_part["pedestrian street"]).toBeGreaterThan(0);
+		expect(ermou.metres_in_this_part.steps).toBeUndefined();
 	});
 
 	it("link to the question for the council of a town, with or without a list of worst streets", async () => {
