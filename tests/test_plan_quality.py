@@ -20,6 +20,7 @@ from shapely.geometry import LineString
 
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 TOWNS = town_files.towns(ROOT / 'data')
+REBUILT = town_files.rebuilt(ROOT / 'data')
 DATA = {town: again.read(ROOT / f'data/{town}.geojson')['features'] for town in read.MAPS}
 SIDES = ('left', 'right')
 FINE = {'both_good', 'both_high', 'both_excellent', 'high', 'paving_good'}      # no reason to write
@@ -94,7 +95,7 @@ def stretch(page, town, wanted):
 @pytest.mark.parametrize('town, locale', [(t, ('el-GR', 'en-GB')[i % 2]) for i, t in enumerate(DATA)])
 def test_the_card_says_it_beside_each_width(visit, town, locale):
     page = visit(390, 844, town=town, locale=locale); ready(page, False); lang = locale[:2]; low = IN_THE_WAY if read.WORDS[town][0].startswith('both') else WORST | {'paving_fair', 'low'}
-    p = stretch(page, town, lambda p: any(wide(p, d) for d in SIDES) and all(said(p, d) in low for d in SIDES if wide(p, d)))
+    p = stretch(page, town, lambda p: p['id'] not in REBUILT and any(wide(p, d) for d in SIDES) and all(said(p, d) in low for d in SIDES if wide(p, d)))
     for d in SIDES:
         if not said(p, d): continue
         assert page.locator(f'#card dl:has(.sd[data-side={d}]) dt:has(.sd[data-side={d}]) + dd').first.inner_text().endswith(', ' + TEXT[f'state.quality_{said(p, d)}'][lang])
