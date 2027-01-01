@@ -17,7 +17,7 @@ The widths on the map are from the day of a survey or a plan. Where a street's s
 
 ## What each place does with them
 
-One rule: **what is said of one street** takes its sidewalks for unknown or says when they were rebuilt, and **a share of a whole town or neighbourhood** still counts the recorded widths and says so beside it. Without them the share of a town could rise because it rebuilt streets: Chalkida's 80% would become 83%.
+One rule: **what is said of one street** takes its sidewalks for unknown or says when they were rebuilt, and **a share of a whole town or neighbourhood** still counts the recorded widths and says so beside it. Without them the share of a town could rise because it rebuilt streets: Chalkida's 80% would become 84%.
 
 - The card shows the recorded widths with the note. The map's colours, the downloads and `/data/v1/` keep them too, the downloads and the dataset with `rebuilt_by`.
 - Left out: "Fix first", every list of problems, `/worst`, the narrowest streets, `/stops`, `/schools`, `/health`, all letters, "Wide sidewalk on both sides", "A wider sidewalk close by", "See it with proper sidewalks".
@@ -38,6 +38,12 @@ One rule: **what is said of one street** takes its sidewalks for unknown or says
 - Chania, Plateia Agoras: from Plastira to Giannari both sidewalks are in the drawing. East of Plastira only the first metres are, so those stretches (`cha-58`, `cha-59`) and Tzanakaki keep their widths.
 - Chania, Peiraios: the rest of it, from Meletiou Piga to the sea, keeps its widths. Monis Gonias was rebuilt from Selinou to Kissamou, about 384 m in the technical report, and the widths cover the same 397 m. Skalidi has two names in the data.
 - Chania, Plateia 1866: the municipality wrote on 28 July 2025 that the works on the square and around it had ended, and took them over in April 2026. The notice of December 2022 says that the streets around the square become level with it.
+- Chalkida, Kriezotou, Gazepi and Neofytou: a notice of each says that it is rebuilt with new sidewalks within the project "Open Mall" (from April 2024, in February and from March 2025). On 7 July 2025 the municipality wrote that this project, "with the upgrade of streets", was finished. Kriezotou has no ends in its notice. Gazepi was rebuilt from Balalaion to Kriezotou, Neofytou from Eleftheriou Venizelou to Papadimitriou.
+- Chalkida, Papadimitriou and Papanastasiou: the notice of 6 November 2024 says "finished" and gives no ends.
+- Chalkida, the parts of Kriezotou and Papadimitriou that are pedestrian streets are left out: both notices speak of asphalt and sidewalks.
+- Chalkida, Karamourtzouni: the notice of July 2026 says "finished", that of June 2025 gives the part, from Ermou to Lykofronos. The data spells the street in two ways.
+- Chalkida, Arethousis: the works went from the Darigk junction to the museum "Arethousa", beyond the last stretch of the map. From there to Agios Stefanos they were only contracted in July 2026.
+- Elliniko, Iasonidou: the municipality wrote on 24 November 2025 that it was finished, and a year before that all its sidewalks were being rebuilt.
 - Athens, Faidrou: the notice says 249 m² and not where.
 
 ## Looked at and left out
@@ -52,6 +58,14 @@ Searched on 2026-12-31 unless another day is given. No dated source says that th
   - Apokoronou, by the school of Koumpes: the works around the school were finished in summer 2024, in streets without widths here. Those on Apokoronou itself are called recent, without the part.
   - Deligiannaki: called restored in September 2023 and "being finished" in February 2024.
   - Kydonias, from Kissamou to Zymvrakakidon: the sidewalks were begun in November 2025 and the road was paved in June 2026, but nothing says that the sidewalks are finished.
+- Chalkida, looked at again on 2027-01-01 in the full texts:
+  - Varatasi, Salonikiou, Filonos, Karyda, Farmakidou and Balalaion were in the contract of July 2023 for the "Open Mall", but no notice speaks of works on their sidewalks (Farmakidou got new cobbles on the road in August 2023), and Karamourtzouni of the same list was built later in a contract of its own.
+  - Ioannidou: "being completed" in April 2023, and nothing after that.
+- Corinth, looked at again on 2027-01-01: the contract for the sidewalks of the city had its deadline extended in May 2026. The protocol approved in February 2026 is for Assos and Lechaio, which are not on the map.
+- Elliniko, looked at again on 2027-01-01: all sidewalks around Plateia Margaritas were finished in June 2026, but the only street that is named, Margaritas, has no widths here. Leoforos Argyroupoleos was begun in December 2026.
+- Ilioupoli, looked at on 2027-01-01: protocols for finished works on sidewalks were approved in 2025 and 2026, and none names a street.
+- Paionia, looked at again on 2027-01-01: the works at the entrances of Polykastro were taken over in November 2026. Only the tender of 2022 names streets, before the contract, so nothing shows what was built on Ethnikis Amynis and Megalou Alexandrou (`docs/towns/paionia.md`).
+- Serres, Rafina, Dafni-Ymittos and Orestiada, looked at again on 2027-01-01 in the full texts: nothing more.
 - Elefsina, the streets of the centre: in progress in September 2024.
 - Florina, the road along the river: finished, but its stretches could not be told apart on the map.
 - Lamia, Leonidou: in works in December 2026.
