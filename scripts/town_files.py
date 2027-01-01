@@ -159,6 +159,7 @@ def with_entries(data, about, only, texts):
         x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
         x['text'].update({f"rebuilt.{w['town']}.{w['n']}": {l: finished(w, texts, l) for l in ('en', 'el')} for w in rebuilt(data).values() if w['town'] in here})
         if any(w['town'] in here for w in rebuilt(data).values()): x['text'].update({k: texts[k] for k in ('rebuilt.unknown', 'rebuilt.counted', 'rebuilt.counted_one')})
+        x['text'].update({f'changed.{what}': texts[f'changed.{what}'] for town, what in changed(data).values() if town in here})
         x['sources'] = {k: v for n in here for k, v in _sources(n, F[n]).items()}
         if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
         lost = [n for n in here for k in ('source', 'road_source', 'plan_source') if k in T[n] and T[n][k] not in x['sources']]
@@ -204,6 +205,18 @@ def rebuilt(data):
             for i in work['ids']:
                 if i in out: sys.exit(f'data/rebuilt/{name} has the stretch {i} twice.')
                 out[i] = {**work, 'town': name[:-5], 'n': n}
+    return out
+
+@functools.cache
+def changed(data):
+    """The stretches where works began or the traffic changed after the widths were recorded, and no source says that new sidewalks are finished (data/changed/<town>.json): {stretch: (town, what)}.
+    The card says what changed, in the text changed.<what>. Unlike rebuilt(), this takes the stretch out of no list and changes no width."""
+    out = {}
+    for name in sorted(os.listdir(f'{data}/changed')):
+        for what, ids in _json(f'{data}/changed/{name}').items():
+            for i in ids:
+                if i in out: sys.exit(f'data/changed/{name} has the stretch {i} twice.')
+                out[i] = (name[:-5], what)
     return out
 
 def before_works(record, rebuilt):
