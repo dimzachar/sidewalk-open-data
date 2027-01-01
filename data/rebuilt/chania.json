@@ -1,0 +1,144 @@
+{
+ "works": [
+  {
+   "street": "Γιάνναρη Χατζημιχάλη",
+   "from": "Ανδρέα Παπανδρέου",
+   "to": "Χάληδων",
+   "part": false,
+   "done": "2025-12",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki08122025/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
+    "en": "notice of March 2024",
+    "el": "ανακοίνωση Μαρτίου 2024"
+   },
+   "ids": [
+    "cha-566",
+    "cha-565",
+    "cha-56",
+    "cha-55",
+    "cha-567",
+    "cha-568"
+   ]
+  },
+  {
+   "street": "Σκαλίδη Ι.",
+   "from": "Χάληδων",
+   "to": "Μαργουνίου",
+   "part": false,
+   "done": "2025-12",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki08122025/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
+    "en": "notice of March 2024",
+    "el": "ανακοίνωση Μαρτίου 2024"
+   },
+   "ids": [
+    "cha-54",
+    "cha-559",
+    "cha-51",
+    "cha-569"
+   ]
+  },
+  {
+   "street": "Σκαλίδη",
+   "from": "Κελαϊδή Παρθενίου",
+   "to": "Μανουσογιαννάκηδων",
+   "part": false,
+   "done": "2025-12",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki08122025/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
+    "en": "notice of March 2024",
+    "el": "ανακοίνωση Μαρτίου 2024"
+   },
+   "ids": [
+    "cha-53",
+    "cha-52"
+   ]
+  },
+  {
+   "street": "Πειραιώς",
+   "from": "Σκαλίδη",
+   "to": "Πηγά Μελετίου",
+   "part": false,
+   "done": "2025-12",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki08122025/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
+    "en": "notice of March 2024",
+    "el": "ανακοίνωση Μαρτίου 2024"
+   },
+   "ids": [
+    "cha-4",
+    "cha-600",
+    "cha-5"
+   ]
+  },
+  {
+   "street": "Μονής Γωνιάς",
+   "from": "Σελίνου",
+   "to": "Κισσάμου",
+   "part": false,
+   "done": "2025-09",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki29092025/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2023/17022023ergamgonias/",
+    "en": "notice of February 2023",
+    "el": "ανακοίνωση Φεβρουαρίου 2023"
+   },
+   "ids": [
+    "cha-156",
+    "cha-155",
+    "cha-157",
+    "cha-158",
+    "cha-601",
+    "cha-249"
+   ]
+  },
+  {
+   "street": "Πλατεία 1866",
+   "from": "Γιάνναρη Χατζημιχάλη",
+   "to": "Κυδωνίας",
+   "part": false,
+   "done": "2025-07",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/28072025valitsa/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2022/ake14122022/",
+    "en": "notice of December 2022",
+    "el": "ανακοίνωση Δεκεμβρίου 2022"
+   },
+   "ids": [
+    "cha-327",
+    "cha-328",
+    "cha-358",
+    "cha-359",
+    "cha-360"
+   ]
+  }
+ ]
+}

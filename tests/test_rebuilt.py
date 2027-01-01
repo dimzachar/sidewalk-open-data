@@ -14,7 +14,7 @@ DATA, OUT = str(ROOT / 'data'), str(ROOT / '_site')
 WORKS = {t[:-5]: json.load(open(f'{DATA}/rebuilt/{t}', encoding='utf8'))['works'] for t in sorted(os.listdir(f'{DATA}/rebuilt'))}
 REBUILT = town_files.rebuilt(DATA)
 # the month in which the town's widths were recorded, or the last one of the year where only that is known (docs/towns/)
-RECORDED = {'athens': '2022-12', 'chalandri': '2024-01', 'chalkida': '2022-06', 'elliniko-argyroupoli': '2023-11', 'lykovrysi-pefki': '2022-11', 'rafina': '2021-09', 'serres': '2023-12'}
+RECORDED = {'athens': '2022-12', 'chalandri': '2024-01', 'chalkida': '2022-06', 'chania': '2019-12', 'elliniko-argyroupoli': '2023-11', 'lykovrysi-pefki': '2022-11', 'rafina': '2021-09', 'serres': '2023-12'}
 
 
 def v1(path): return json.load(open(f'{OUT}/data/v1/{path}', encoding='utf8'))
