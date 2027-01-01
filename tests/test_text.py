@@ -90,6 +90,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('city-check.',)      # test_city_check.py looks after these
     starts += ('ramps-drawn.',)      # test_ramps_drawn.py looks after these
     starts += ('plan-works.',)      # test_plan_works.py looks after these
+    starts += ('street-works.',)      # test_street_works.py looks after these
     starts += ('state.ramps_', 'state.path_', 'state.obstacles_', 'state.quality_', 'ask-town.state_quality.')      # test_orestiada.py, test_plan_obstacles.py and test_plan_quality.py look after these
     starts += ('obstacles.',)      # test_plan_obstacles.py and test_plan_quality.py look after these
     starts += ('question.text.',)      # test_question.py looks after these
