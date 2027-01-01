@@ -9,8 +9,20 @@ Planned street widths only, made and shown as [towns with planned widths only](.
 - 15 blocks are only proposed ("Πρόταση" in `type_ot`) and 4 more are not established ("μη θεσμοθετημένη"). Streets beside them are blank. 35 traffic islands are left out: a street goes on past an island.
 - The layer draws strips of green as blocks, most of them in Papagou between a street and the buildings. Beside a strip under 8 m wide it is not clear what the whole street is, so the street is blank (`STRIPS` in the script). This took out 9.8 km.
 - Mesogeion Avenue and the other edges of the municipality are blank, because the blocks on their far side belong to other municipalities.
-- The server has 146 layers. None is named as the width of a road or a sidewalk. Two hold the proposals of the accessibility plan, by street. They are not used.
+- The server has 146 layers. None is named as the width of a road or a sidewalk. Two hold the proposals of the accessibility plan: the one by street is under [Proposed works](#proposed-works).
+
+## Proposed works
+
+"Street works that the town's plan proposes", under "More" (`site/features/street-works.js`), draws the layer [`papxol_vec:sap_desirelines`](https://data.europa.eu/data/datasets/gis-papagou-cholargou-wms-papxol_vec-sap_desirelines) ("ΣΑΠ - Προτεινόμενες Γραμμικές Παρεμβάσεις"), saved on 31 December 2026: 38 parts of streets, 17.9 km. `scripts/read_papagou_works.py` reads it into `data/works/papagou-cholargos.json`.
+
+- They are proposals. No source found says what was carried out, so nothing here says "built" or "not built". The layer has no date for the works: its fields `type` and `year` are not explained, and are left out.
+- The lines lie where the layer has them, one for a street and not for each side. The street under each was found by place, and every one agrees with the name that the layer gives.
+- A line with several works has one colour, the first of: wider sidewalk, renewed sidewalk, obstacles or trees out of the way, pedestrian street, only ramps or a guide path. Its row names all of them.
+- The plan's works at 39 schools, squares and public buildings (`sap_desirepoints`) are not shown.
+- They are in no letter, council question or file of the open dataset.
 
 ## Terms
 
 Papagou-Cholargos planned widths: the municipality's city blocks, linked above, which the national catalogue lists under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
+
+Proposed works: Municipality of Papagou-Cholargos, accessibility plan, the layer linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: the descriptions are shortened and translated.

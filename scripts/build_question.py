@@ -72,6 +72,7 @@ def about_works(data, texts, lang, town):
     """What the final proposal of the municipality's accessibility plan would build (data/works/<town>.json, Irakleio), with the question what became of it, as one line for the list of questions: [line], or [] in every other town."""
     if not os.path.exists(at := f'{data}/works/{town}.json'): return []
     with open(at, encoding='utf8') as f: d = json.load(f)
+    if 'points' not in d: return []      # Papagou-Cholargos: the map shows its works, and the question says nothing of them
     return [words(texts, lang, f'works.{town}', **d['plan']['metres'], ramps=len(d['points']['ramp']))]
 
 def works_done(data, texts, town, listed):
