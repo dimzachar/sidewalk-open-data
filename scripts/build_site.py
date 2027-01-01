@@ -25,6 +25,7 @@ def packed(x):
     xy=x['geometry']['coordinates'];p['xy']=xy
     if x['properties']['id'] in ACROSS:k,n=ACROSS[x['properties']['id']];p[k]=n      # the municipality next door, where the stretch lies in it or along the boundary
     if x['properties']['id'] in REBUILT:p['rebuilt'],p['rebuilt_part']=REBUILT[x['properties']['id']]['n'],int(REBUILT[x['properties']['id']]['part'])      # its sidewalks were rebuilt after the recording: the number of the sentence about it
+    if x['properties']['id'] in CHANGED:p['changed']=CHANGED[x['properties']['id']][1]      # works or new rules since the recording that no source calls finished: the text about it
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
         if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'basemap_sidewalk_{k}_m') or p.get(f'visit_sidewalk_{k}_min_m') is not None or p.get('survey_sidewalk_wider_m'):
@@ -39,7 +40,7 @@ def spot(x):
     """Where the page marks it. A ramp drawn as a line round a corner gets one mark, at the middle of the line."""
     xy=x['geometry']['coordinates'];return xy[len(xy)//2] if x['properties']['kind']=='ramp' and x['geometry']['type']=='LineString' else xy
 
-towns=town_files.towns(DATA);ACROSS=town_files.across(DATA)[0];REBUILT=town_files.rebuilt(DATA)
+towns=town_files.towns(DATA);ACROSS=town_files.across(DATA)[0];REBUILT=town_files.rebuilt(DATA);CHANGED=town_files.changed(DATA)
 def write_towns():
     """The streets of each town as the page reads them, with the search. A town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts."""
     S=load('segments');save('segments.json',pack.rows([packed(x) for x in S]));known=[x['properties']['id'] for x in S];search=build_search.Search()
@@ -133,6 +134,7 @@ for n in only:features[n][0]['only']=1
 entries={**about,'crete':fetched['about-crete']};town_files.with_entries(DATA,entries,only,T)
 for n,x in entries.items():save(f'about-{n}.json',x)
 own|={k for k in T if k.startswith('rebuilt.')}       # these come with the towns that have such streets, see town_files.finished()
+own|={k for k in T if k.startswith('changed.')}       # these come with the towns that have such streets, or with their notes
 own|={k for k in T if k.startswith('lies.')}       # these come with the towns that have such streets
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.')}       # these are only on the page /health

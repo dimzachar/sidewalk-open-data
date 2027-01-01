@@ -409,7 +409,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  +(p.next_town||p.edge_town?`<p id="lies" class="s">${T(p.next_town?'lies.in':'lies.edge',{town:esc(town(p.settlement).beside[p.next_town||p.edge_town][lang])})}</p>`:'')
  +(ways&&!p.survey_steps&&(p.road_class=='steps'||!p.survey_pedestrian_street)?`<p id="on-foot">${T(ways,{way:esc(p.osm_way)})}</p>`:'') // a survey that says so itself is quoted below, with its widths. One that calls steps a pedestrian street has not said it
  +(p.best_evidence=='unknown'?`<div class="un">${(town(p.settlement).partly?T('card.not_held'):T('card.nothing'))}</div>`:'')
- +(p.rebuilt?`<div class="un" id="rebuilt">${T(`rebuilt.${p.settlement}.${p.rebuilt}`)}</div>`:'')+why(p)+found(p)+first
+ +(p.rebuilt?`<div class="un" id="rebuilt">${T(`rebuilt.${p.settlement}.${p.rebuilt}`)}</div>`:'')+(p.changed?`<div class="un" id="changed">${T('changed.'+p.changed)}</div>`:'')+why(p)+found(p)+first
  +group('street-act','panel.act',Share.button(T)+report(p))+group('street-more','panel.details',rest);
  // the features keep their fold-outs from street to street, so they are moved and not written again
  $('street-act').lastChild.prepend(acts);$('street-more').lastChild.prepend(mores);if($('card').contains(at))at.focus({preventScroll:true});

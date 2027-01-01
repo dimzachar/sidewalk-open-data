@@ -15,6 +15,10 @@ The widths on the map are from the day of a survey or a plan. Where a street's s
 - The question for the municipal council names the newest of them (`works_done()` in `scripts/build_question.py`). It says that works on sidewalks of the street were finished, and not how much was built.
 - **No width is ever changed here.** New widths, such as those in the drawings of the works, are a new source and need a yes first.
 
+## Changed, but not known to be finished
+
+`data/changed/<town>.json` holds the stretches where works began or the traffic changed after the recording, and no source says that new sidewalks are finished: `{"<what>": ["<stretch>"]}`. Their card shows the text `changed.<what>` of `site/text/changed.json`, which says what changed and links to the source. Nothing else follows from it: the widths stay, and the stretch stays in every list, letter and route. When a source says that the works are finished, the stretches move to `data/rebuilt/`. Only Agios Nikolaos has such a file ([towns/agios-nikolaos.md](towns/agios-nikolaos.md)).
+
 ## What each place does with them
 
 One rule: **what is said of one street** takes its sidewalks for unknown or says when they were rebuilt, and **a share of a whole town or neighbourhood** still counts the recorded widths and says so beside it. Without them the share of a town could rise because it rebuilt streets: Chalkida's 80% would become 84%.
