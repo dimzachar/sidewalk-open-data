@@ -26,7 +26,7 @@ The pages of the municipalities were read again, because several plans had moved
 
 | Town | Now | What says so |
 | --- | --- | --- |
-| Agios Nikolaos, Elounda | approved | [notice](https://www.agiosnikolaos.gr/2023/11/08/egkrish-sap-agiou-nikolaou/) with decision 59/2023 of the Quality of Life Committee, of 31 October 2023 |
+| Agios Nikolaos, Elounda | approved | [notice](https://www.agiosnikolaos.gr/2023/11/08/egkrish-sap-agiou-nikolaou/) with decision 59/2023 of the Quality of Life Committee, of 31 October 2023. The notice calls that the approval. The decision itself ends by referring the matter to the municipal council for the final decision, and no decision of the council was found on the municipality's site, so the sentence says so |
 | Chalkida | approved | [notice](https://dimoschalkideon.gr/oloklirosi-schediou-astikis-prosvasimotitas-dimou-chalkideon/) of 5 July 2025, last paragraph: decision 417/2025 |
 | Ilioupoli | approved | [notice](https://ilioupoli.gr/index.php/2024/06/28/oloklirothike-mesa-se-molis-6-mines-apo-ti-nea-dimotiki-archi-to-schedio-astikis-prosvasimotitas-sto-dimo-ilioupolis/) of 28 June 2024: decision 259/2024 |
 | Corinth | approved | [decision 340/2024](https://korinthos.gr/wp-content/uploads/2024/06/340.2024-%CE%94%CE%99%CE%91%CE%A5%CE%93%CE%95%CE%99%CE%91.pdf): it approves and accepts the three volumes, and the municipality's press release of 25 November 2024 calls that the approval |
