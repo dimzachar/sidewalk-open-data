@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 import pytest
 from test_find import load, look, rows
-from test_map import ready
+from test_map import TEXT, ready
 
 ROOT = Path(__file__).parent.parent
 SECOND = list(csv.DictReader((ROOT / 'data/second_names.csv').open(encoding='utf8')))
@@ -33,3 +33,11 @@ def test_a_street_with_the_name_itself_goes_first(visit):
 def test_a_second_name_opens_the_street(visit):
     page = ready(visit(town='')); look(page, '28ης Οκτωβρίου Αθήνα'); page.locator('#town-list li[data-street="Πατησίων"]').first.click()
     page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Πατησίων'"); assert page.get_attribute('#town', 'data-town') == 'athens' and not page.problems
+
+def test_half_of_a_double_name_leads_to_the_town(visit):
+    """"Παπάγου" is also a street in many towns, and "Νεάπολη" a neighbourhood. The town, or its neighbourhood of that name, is among the first three all the same."""
+    page = ready(visit(town='')); doubles = {k[5:]: v for k, v in TEXT.items() if k.startswith('area.') and '-' in v['el']}; assert 'papagou-cholargos' in doubles
+    for town, names in doubles.items():
+        for half in names['el'].split('-'):
+            look(page, half); first = page.locator('#town-list li').evaluate_all('x => x.slice(0, 3).map(e => [e.dataset.town, e.innerText])')
+            assert any(t == town or names['el'] in said or names['en'] in said for t, said in first), (half, first)
