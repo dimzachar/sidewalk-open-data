@@ -58,7 +58,7 @@
    "published": "2026-05-21"
   }
  },
- "access_plan_about": {"state": "approved", "source": "news_report", "read": "not_opened_again"},
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -99,10 +99,9 @@
  "letter": {"email": "info@heraklion.gr", "page": "https://www.heraklion.gr/", "seen": "2026-12-28"},
  "access_plan": {
   "approved": true,
-  "report": true,
-  "en": "According to a news report, the municipal council approved the accessibility plan on 29 September 2025.",
-  "el": "Σύμφωνα με δημοσίευμα, το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε το δημοτικό συμβούλιο στις 29 Σεπτεμβρίου 2025.",
-  "url": "https://cretaone.gr/egkrithike-to-schedio-astikis-prosvasimotitas-toy-dimoy-irakleioy/",
-  "seen": "2026-12-29"
+  "en": "The municipal council approved the accessibility plan on 29 September 2025.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε το δημοτικό συμβούλιο στις 29 Σεπτεμβρίου 2025.",
+  "url": "https://www.heraklion.gr/egkrithike-to-schedio-astikis-prosvasi/",
+  "seen": "2027-01-01"
  }
 }

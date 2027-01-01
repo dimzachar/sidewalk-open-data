@@ -64,7 +64,7 @@
    "read.heraklion_blank"
   ]
  },
- "access_plan_about": {"state": "nothing_found", "seen": "2026-12-29"},
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -112,5 +112,12 @@
   "email": "info@glyfada.gr",
   "page": "https://glyfada.gr/en/contact/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The municipality’s Quality of Life Committee approved the accessibility plan on 29 December 2023 (decision 59/2023).",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Επιτροπή Ποιότητας Ζωής του δήμου στις 29 Δεκεμβρίου 2023 (απόφαση 59/2023).",
+  "url": "https://glyfada.gr/apofasi_epz_2023_59/",
+  "seen": "2027-01-01"
  }
 }

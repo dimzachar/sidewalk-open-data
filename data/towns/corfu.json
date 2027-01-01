@@ -84,7 +84,7 @@
    "published": "2026-12-26"
   }
  },
- "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "title"},
  "open_data": {
   "town": {
    "coverage": {
@@ -128,9 +128,9 @@
  "letter": {"page": "https://corfu.gr/epikoinwnia/", "seen": "2026-12-28"},
  "access_plan": {
   "approved": false,
-  "en": "The municipality put the study for the accessibility plan of the town to public consultation in May 2025.",
-  "el": "Ο δήμος έθεσε τη μελέτη για το Σχέδιο Αστικής Προσβασιμότητας της πόλης σε δημόσια διαβούλευση τον Μάιο του 2025.",
-  "url": "https://corfu.gr/dhmosia-diaboyleysh-sxetika-me-th-meleth-poy-ekponhthhke-gia-to-sxedio-astikhs-prosbasimothtas-s-a-p-gia-thn-polh-ths-kerkyras/",
-  "seen": "2026-12-29"
+  "en": "In August 2025 the Municipal Committee approved the protocols by which the municipality took delivery of its accessibility plan (decision 37-382).",
+  "el": "Τον Αύγουστο του 2025 η Δημοτική Επιτροπή ενέκρινε τα πρωτόκολλα με τα οποία ο δήμος παρέλαβε το Σχέδιο Αστικής Προσβασιμότητάς του (απόφαση 37-382).",
+  "url": "https://corfu.gr/arithmos-apofashs-37-382-thema-egkrish-prwtokollwn-paralabhs-ths-yphresias-ekponhsh-sxedioy-astikhs-prosbasimothtas-s-a-p-sto-dhmoy-kentrikhs-kerkyras-kai-diapontiwn-nhswn/",
+  "seen": "2027-01-01"
  }
 }

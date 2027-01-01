@@ -106,7 +106,7 @@
    "published": "2026-12-28"
   }
  },
- "access_plan_about": {"state": "approved", "source": "news_report", "read": "not_opened_again"},
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -162,10 +162,9 @@
  "letter": {"email": "protokolo@larissa.gov.gr", "page": "https://www.larissa.gov.gr/", "seen": "2026-12-27"},
  "access_plan": {
   "approved": true,
-  "report": true,
-  "en": "According to a news report, the Municipal Committee approved the accessibility plan on 19 March 2025 (decision 234/2025).",
-  "el": "Σύμφωνα με δημοσίευμα, το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή στις 19 Μαρτίου 2025 (απόφαση 234/2025).",
-  "url": "https://www.onlarissa.gr/2025/07/02/dimos-larisaion-astiki-prosvasimotita-se-13-perioches-me-chrimatodotisi-apo-to-prasino-tameio/",
-  "seen": "2026-12-29"
+  "en": "The Municipal Committee approved the accessibility plan on 19 March 2025 (decision 234/2025).",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή στις 19 Μαρτίου 2025 (απόφαση 234/2025).",
+  "url": "https://www.larissa.gov.gr/dimos-larisaion-astiki-prosvasimotita-se-13-perioxes-me-xrimatodotisi-apo-to-prasino-tameio/",
+  "seen": "2027-01-01"
  }
 }

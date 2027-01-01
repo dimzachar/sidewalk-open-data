@@ -117,7 +117,7 @@
    "published": "2023-01"
   }
  },
- "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {
@@ -163,9 +163,9 @@
  "letter": {"email": "protokollo@haidari.gr", "page": "https://www.haidari.gr/tilefona-epikoinonias/", "seen": "2026-12-27"},
  "access_plan": {
   "approved": false,
-  "en": "The municipality asked residents about its accessibility plan, until 30 June 2023.",
-  "el": "Ο δήμος ρώτησε τους κατοίκους για το Σχέδιο Αστικής Προσβασιμότητάς του, έως τις 30 Ιουνίου 2023.",
-  "url": "https://www.haidari.gr/ylopoiisi-toy-protoy-schedioy-astikis/",
-  "seen": "2026-12-29"
+  "en": "The municipality announced on 20 December 2023 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 20 Δεκεμβρίου 2023 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://www.haidari.gr/oloklirosi-schedioy-astikis-prosvasi/",
+  "seen": "2027-01-01"
  }
 }

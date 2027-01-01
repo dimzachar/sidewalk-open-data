@@ -299,14 +299,14 @@ describe("the answers", () => {
 			source_kind: "news_report",
 			url: expect.stringContaining("https://"),
 		});
-		const [glyfada] = (await ask("list_towns", { town: "glyfada" })).body.towns;
-		expect(glyfada.accessibility_plan).toMatchObject({
+		const [karditsa] = (await ask("list_towns", { town: "karditsa" })).body.towns;
+		expect(karditsa.accessibility_plan).toMatchObject({
 			state: "nothing_found",
 			source_kind: null,
 			known: { en: expect.stringContaining("does not mean that there is none") },
 		});
 		const { body } = await ask("list_towns");
-		expect(body.towns.find(({ town }) => town === "glyfada")?.accessibility_plan).toBe("nothing_found");
+		expect(body.towns.find(({ town }) => town === "karditsa")?.accessibility_plan).toBe("nothing_found");
 	});
 
 	it("find the streets around a point, nearest first, and read on", async () => {
