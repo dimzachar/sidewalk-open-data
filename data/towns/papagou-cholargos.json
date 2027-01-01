@@ -105,8 +105,8 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "The municipality publishes proposals of its accessibility plan as map layers.",
-  "el": "Ο δήμος δημοσιεύει προτάσεις του Σχεδίου Αστικής Προσβασιμότητάς του ως επίπεδα χάρτη.",
+  "en": "The municipality has published proposals of its accessibility plan as map layers.",
+  "el": "Ο δήμος έχει δημοσιεύσει προτάσεις του Σχεδίου Αστικής Προσβασιμότητάς του ως επίπεδα χάρτη.",
   "url": "https://data.europa.eu/data/datasets/gis-papagou-cholargou-wms-papxol_vec-sap_desirelines",
   "seen": "2027-01-01"
  }
