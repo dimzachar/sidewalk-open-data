@@ -54,6 +54,7 @@ TOWNS = {
     'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'delta': ('del', (22.634, 40.601, 22.868, 40.702), (13, 6), 'https://gis.dimosdelta.gr' + WFS + 'delta_vec:tsp_pol_ot'),
     'oraiokastro': ('ora', (22.789, 40.682, 22.982, 40.820), (16, 14), ORAIOKASTRO + 'v_tsp_pol_ot'),
+    'papagou-cholargos': ('pap', (23.780, 37.971, 23.817, 38.012), (4, 5), 'https://services.dpapxol.gov.gr' + WFS + 'papxol_vec:v_sx_ot_revision_fek_active'),
     'syros-ermoupoli': ('syr', (24.902, 37.427, 24.949, 37.453), (4, 3), 'https://syros.getmap.gr' + WFS + 'syros:tsp_pol_ot'),
     'katerini': ('kat', (22.420, 40.232, 22.590, 40.328), (9, 8), 'http://giskaterini.infodim.gr:8091' + WFS + 'Polites:xaraktirismoi_ot'),
     'penteli': ('pen', (23.810, 38.020, 23.905, 38.075), (6, 5), tuple(PENTELI_LINES + f'&resultOffset={n}' for n in range(0, 11000, 1000))),
@@ -110,7 +111,10 @@ BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou',
 # where a block counts only if it has a number, or the title of its plan, in this field: nothing says that the others are in the plan
 NUMBER = {'volos': 'arithmos_O', 'oraiokastro': 'titlos_poleodomikis_meletis'}
 # where the layer draws strips of green as blocks, and some lie in a street: beside a narrow one it is not clear what the whole street is, so it gets no width
-STRIPS = {'oraiokastro'}
+STRIPS = {'oraiokastro', 'papagou-cholargos'}
+# where the layer says in one field what a block is: that field, the word for a traffic island, and the field with the word for a block that is only proposed. There the title lists every decree that ever touched a block, also one
+# that was annulled itself, so it says nothing about the plan of today
+KINDS = {'papagou-cholargos': ('ot_num', 'ΝΗΣΙΔΑ', 'type_ot', '(Πρόταση)', 'titlos')}
 # where another layer of the municipality says which plans were annulled
 ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final',
             'penteli': PENTELI + '0/query?where=1%3D1&outFields=RefName&outSR=2100&f=geojson'}
@@ -130,12 +134,12 @@ def fetch(folder, name, url):
     if not os.path.exists(f): subprocess.run(['curl', '-sSf', '--proxytunnel', '-m', '120', '-o', f, url], check=True)
     return f
 
-def legal_blocks(file):
+def legal_blocks(file, kinds=None):
     """The city blocks, from a GeoJSON file or a zipped shapefile, without the repealed ones (Agrinio marks them) and
-    without traffic islands (Patras marks them): a street goes on past an island."""
+    without traffic islands (Patras marks them, and a town in KINDS): a street goes on past an island."""
     if not zipfile.is_zipfile(file):
         found = [f for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']]
-        return [make_valid(shape(f['geometry'])) for f in found if (f.get('properties') or {}).get('isxys_ot') != 'Κατεργηθέν']
+        return [make_valid(shape(f['geometry'])) for f in found if (f.get('properties') or {}).get('isxys_ot') != 'Κατεργηθέν' and not (kinds and f['properties'][kinds[0]] == kinds[1])]
     with zipfile.ZipFile(file) as z: shp, dbf = (z.read(next(n for n in z.namelist() if n.endswith(e))) for e in ('.shp', '.dbf'))
     count, head, size = struct.unpack('<IHH', dbf[4:12]); at, names = 1, {}
     for k in range(32, head - 1, 32): names[dbf[k:k + 11].split(b'\0')[0].decode('utf8')] = (at, at + dbf[k + 16]); at += dbf[k + 16]
@@ -149,11 +153,12 @@ def legal_blocks(file):
         rings = [xy[i:j] for i, j in zip(cut, cut[1:])]; found.append(make_valid(Polygon(rings[0], rings[1:])))
     return found
 
-def without_a_plan(file):
+def without_a_plan(file, kinds=None):
     """The blocks that the layer itself says have no plan in force. A street beside one of them gets no planned width."""
     if zipfile.is_zipfile(file): return []
-    return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']
-            and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
+    island, called, kind, proposed, titles = kinds or (None,) * 5
+    return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry'] and not (kinds and f['properties'][island] == called)
+            and (any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for k, v in f['properties'].items() if k != titles) or kinds and proposed in f['properties'][kind])]
 
 def arcgis(files):
     """All features of a layer that an ArcGIS server sends in parts, or those of a GeoJSON file in the same form."""
@@ -296,7 +301,7 @@ def features(town, cache, survey=lambda lines: {}):
     if known: blocks, void = [l for l, _ in known], STRtree([]); own_lines, own_widths = zip(*known)
     elif town in DRAWN: own_lines, blocks = drawn(files); void = STRtree([b for f in said[len(files):] for b in without_a_plan(f)])
     elif town in NATIONAL: blocks, unsure = national(files, NATIONAL[town]); void = STRtree([b for f in files for b in without_a_plan(f)])
-    else: blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)] + unsure + ([b for b in blocks if narrow(b)] if town in STRIPS else []))
+    else: blocks = [b for f in files for b in legal_blocks(f, KINDS.get(town))]; void = STRtree([b for f in said for b in without_a_plan(f, KINDS.get(town))] + unsure + ([b for b in blocks if narrow(b)] if town in STRIPS else []))
     left_out = {b.wkb for b in unsure}; near = STRtree([b for b in blocks if b.wkb not in left_out])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)

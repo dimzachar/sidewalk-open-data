@@ -974,31 +974,32 @@
   "municipality_el": "Παπάγου-Χολαργός",
   "regional_unit": "North Athens",
   "population_2021": 45164,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
    {
-    "title": "Legal street lines and city blocks",
-    "url": "https://services.dpapxol.gov.gr/geoserver/wfs",
+    "title": "City blocks (v_sx_ot_revision_fek_active)",
+    "url": "https://data.europa.eu/data/datasets/gis-papagou-cholargou-wms-papxol_vec-v_sx_ot_revision_fek_active",
     "page": null,
     "kind": "city plan",
     "covers": [
      "planned street"
     ],
-    "form": "unknown",
-    "date": null,
-    "terms": "CC BY 4.0 in the European catalogue",
-    "checked": "search result only",
-    "note": "Listed in the European catalogue. The server gave a gateway time-out on every try. Layers to try: papxol_vec:v_sx_ot_revision_fek_active, with v_sx_ot_revision_fek_katapesei for the annulled blocks."
+    "form": "vector",
+    "date": "2026-11-26",
+    "terms": "CC BY 4.0 in the national catalogue; the service itself states Fees NONE, AccessConstraints NONE",
+    "checked": "opened",
+    "note": "829 blocks. Gives the planned width of the whole street. The 172 blocks that left the plan in 1979 are in v_sx_ot_revision_fek_katapesei and are not used."
    }
   ],
   "looked_at": [
    "own GIS site: https://gis.dpapxol.gov.gr: its map server timed out again",
    "tried again 2026-12-27: services.dpapxol.gov.gr accepts the connection, then its map server answers 504 after 90 seconds, also for one feature; gis.dpapxol.gov.gr is not in the allowed hosts; the robots rules of www.dpapxol.gov.gr refuse the page of the accessibility plan (decision 26/2023)",
    "opened 2026-12-27: gis.dpapxol.gov.gr shows its page and has no map server of its own (404); services.dpapxol.gov.gr answers 504 after 90 seconds again",
-   "tried again 2026-12-29: services.dpapxol.gov.gr answers 504 after 90 seconds again, for the list of layers and for one layer. The national catalogue lists about 100 layers under CC BY 4.0: city blocks, street lines, buildings, roads and the proposals of the accessibility plan, but none named as sidewalk widths"
+   "tried again 2026-12-29: services.dpapxol.gov.gr answers 504 after 90 seconds again, for the list of layers and for one layer. The national catalogue lists about 100 layers under CC BY 4.0: city blocks, street lines, buildings, roads and the proposals of the accessibility plan, but none named as sidewalk widths",
+   "opened 2026-12-31: services.dpapxol.gov.gr answers again: 146 layers, none named as the width of a road or sidewalk. Two hold the proposals of the accessibility plan"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-29"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Oropos",

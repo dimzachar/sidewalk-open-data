@@ -1,8 +1,4 @@
-{"read_on": "2026-12-31", "towns": {
-"agia-paraskevi": {
- "w289005615": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"},
- "w59626393": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"}
-},
+{"read_on": "2027-01-01", "towns": {
 "agioi-anargyroi-kamatero": {
  "n6222934811": {"el": "Δήμος Φυλής", "en": "Municipality of Fyli"},
  "n6245525849": {"el": "Δήμος Αχαρνών", "en": "Municipality of Acharnes", "town": "acharnes"},
@@ -22,7 +18,6 @@
  "n987485685": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
  "r2989418": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "r3568068": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
- "r3720800": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "w101817097": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "w101817174": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "w101817211": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
@@ -57,7 +52,6 @@
  "w51516061": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "w62331508": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
  "w656208315": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
- "w780288205": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"},
  "w85396448": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "w89943252": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "w969818517": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
@@ -65,10 +59,9 @@
  "w992553931": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"}
 },
 "chalandri": {
- "n1236161917": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"},
+ "n1236161917": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos", "town": "papagou-cholargos"},
  "r3000647": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
- "w56384602": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
- "w84579593": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"}
+ "w56384602": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"}
 },
 "dafni-ymittos": {
  "n2482323248": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
@@ -148,7 +141,6 @@
 },
 "keratsini-drapetsona": {
  "n575364896": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
- "w1311846920": {"el": "Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη", "en": "Municipality of Nikaia-Agios Ioannis Rentis", "town": "nikaia-rentis"},
  "w140759794": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
  "w192243880": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
  "w210662342": {"el": "Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη", "en": "Municipality of Nikaia-Agios Ioannis Rentis", "town": "nikaia-rentis"},
@@ -156,6 +148,7 @@
  "w65250770": {"el": "Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη", "en": "Municipality of Nikaia-Agios Ioannis Rentis", "town": "nikaia-rentis"}
 },
 "kifisia": {
+ "n5369376192": {"el": "Δήμος Αμαρουσίου", "en": "Municipality of Marousi", "town": "maroussi"},
  "n5985426212": {"el": "Δήμος Αχαρνών", "en": "Municipality of Acharnes", "town": "acharnes"},
  "w651912603": {"el": "Δήμος Διονύσου", "en": "Municipality of Dionysos"}
 },

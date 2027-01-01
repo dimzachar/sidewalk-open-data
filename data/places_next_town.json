@@ -1,4 +1,4 @@
-{"read_on": "2026-12-30", "towns": {
+{"read_on": "2027-01-01", "towns": {
 "agia-paraskevi": {
  "node/13077441517": {"el": "Δήμος Χαλανδρίου", "en": "Municipality of Chalandri"},
  "node/4180275150": {"el": "Δήμος Χαλανδρίου", "en": "Municipality of Chalandri"},
@@ -283,6 +283,16 @@
  "way/160308145": {"el": "Δήμος Αιγάλεω", "en": "Municipality of Aigaleo"},
  "way/438926230": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
  "way/575709522": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"}
+},
+"papagou-cholargos": {
+ "node/4225294691": {"el": "Δήμος Αγίας Παρασκευής", "en": "Municipality of Agia Paraskevi"},
+ "node/4226587099": {"el": "Δήμος Αγίας Παρασκευής", "en": "Municipality of Agia Paraskevi"},
+ "way/181327257": {"el": "Δήμος Αγίας Παρασκευής", "en": "Municipality of Agia Paraskevi"},
+ "way/208978514": {"el": "Δήμος Αθηναίων", "en": "Municipality of Athens"},
+ "way/316732250": {"el": "Δήμος Αθηναίων", "en": "Municipality of Athens"},
+ "way/422802016": {"el": "Δήμος Αγίας Παρασκευής", "en": "Municipality of Agia Paraskevi"},
+ "way/422938925": {"el": "Δήμος Αγίας Παρασκευής", "en": "Municipality of Agia Paraskevi"},
+ "way/474638260": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"}
 },
 "penteli": {
  "way/410354599": {"el": "Δήμος Βριλησσίων", "en": "Municipality of Vrilissia"},
