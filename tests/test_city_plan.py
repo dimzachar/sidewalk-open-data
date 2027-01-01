@@ -13,7 +13,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'oraiokastro': 65, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'voula': 85, 'katerini': 195, 'penteli': 95, 'volos': 165,
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'oraiokastro': 65, 'papagou-cholargos': 66, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'voula': 85, 'katerini': 195, 'penteli': 95, 'volos': 165,
       'rhodes': 70, 'ioannina': 230, 'kordelio-evosmos': 128, 'kallithea': 70, 'glyfada': 160,
       'trikala': 160, 'alexandroupoli': 101, 'karditsa': 130, 'veria': 109, 'drama': 112, 'xanthi': 78, 'komotini': 73, 'kifisia': 235, 'neapoli-sykies': 89, 'nea-smyrni': 63,
       'tripoli': 73, 'pyrgos': 48, 'livadeia': 44, 'preveza': 44, 'arta': 36, 'lefkada': 20, 'zakynthos': 24, 'sparta': 38, 'nafplio': 34, 'argostoli': 29, 'kastoria': 55, 'grevena': 28, 'igoumenitsa': 40, 'edessa': 39, 'kilkis': 51, 'karpenisi': 28, 'amfissa': 23, 'mytilene': 38}         # planned widths in each are at least this long
@@ -87,6 +87,13 @@ def test_a_block_without_a_plan_in_force_is_found_by_what_the_layer_says(tmp_pat
             'Έγκριση επέκτασης τοπικού ρυμοτομικού σχεδίου στην εκτός σχεδίου κτηματική περιοχή', 'Έγκριση τοπικού ρυμοτομικού σχεδίου σε εκτός σχεδίου περιοχές']      # Xanthi 847/Δ/1992, Komotini 802/Δ/1988
     (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'note': s, 'id': 1}, 'geometry': square} for s in said]}), encoding='utf8')
     assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 11
+
+def test_papagou_cholargos_says_in_one_field_what_a_block_is(tmp_path):
+    """Its titles list every decree that touched a block, also one that was annulled, and say nothing about the plan of today."""
+    square = lambda w: {'type': 'Polygon', 'coordinates': [[[0, 0], [w, 0], [w, 1], [0, 1], [0, 0]]]}; kinds = build.KINDS['papagou-cholargos']
+    said = [('12', 'ΟΤ', 'ΑΚΥΡΩΘΗΚΕ - Τροποποίηση'), ('ΝΗΣΙΔΑ', 'ΚΧ (Μη θεσμοθετημένη)', 'α'), ('ΚΧ', 'ΚΧ (Πρόταση)', 'α'), ('7', 'ΚΦ (Μη θεσμοθετημένο)', 'α'), ('8', 'ΚΧ (Πρόταση αλλαγή Χρήσης)', 'α')]
+    (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'ot_num': n, 'type_ot': k, 'titlos': t}, 'geometry': square(w)} for w, (n, k, t) in enumerate(said, 1)]}), encoding='utf8')
+    assert [b.area for b in build.legal_blocks(tmp_path / 'blocks', kinds)] == [1, 3, 4, 5] and [b.area for b in build.without_a_plan(tmp_path / 'blocks', kinds)] == [3, 4]
 
 def test_a_block_without_a_number_is_found_where_only_numbered_blocks_count(tmp_path):
     square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}
