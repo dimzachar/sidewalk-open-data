@@ -13,3 +13,7 @@ Read on 1 January 2027 on the municipality's site. The page says it under "How t
 
 - Most of the square and streets around it have been pedestrian since [15 December 2026](https://www.agiosnikolaos.gr/2026/12/14/apo-tin-triti-15-dekemvriou-tithetai-se-efarmogi-i-pezodromisi-tis-kentrikis-plateias-tou-agiou-nikolaou/). This is the first phase, with temporary layouts and signs. New paving comes in a second one.
 - Which streets: a sketch in the notice of [22 November 2026](https://www.agiosnikolaos.gr/2026/11/22/stis-26-noemvriou-programmatizetai-i-enarxi-tis-protis-fasis-monimis-pezodromisis-tis-kentrikis-plateias-ston-agio-nikolao/) has them in green. The [consultation of November 2025](https://www.agiosnikolaos.gr/2025/11/12/symmetochi-sti-dimosia-diavoulefsi-gia-proteinomenes-kykloforiakes-rythmiseis-kai-paremvaseis-ston-paraliako-dromo-kai-gia-tin-pezodromisi-tmimatos-plateias-el-venizelou/) names the two half circles of the square, Arkadiou and Klytonymou among others. Decision 294/2025 itself (ΦΕΚ Β 1338/11.03.2026) was not read.
+
+## Terms
+
+The notices state no reuse terms; the site's footer has only "Copyright © 2026 - Άγιος Νικόλαος". Only the facts and dates above are taken from them, in our own words and with a link. The sketch is not copied. The terms of the widths are at the end of [README.md](../../README.md) and in `data/towns/agios-nikolaos.json`.
