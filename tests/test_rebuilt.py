@@ -83,6 +83,11 @@ def test_the_printed_report_names_none_of_them(visit):
     assert not page.problems
 
 
+def test_the_street_by_the_market_of_chania_is_among_them():
+    """The drawing of the works has both sidewalks of Plateia Agoras from Plastira to Giannari, and only the first metres east of that."""
+    assert 'cha-57' in REBUILT and not {'cha-58', 'cha-59', 'cha-194'} & set(REBUILT)
+
+
 # ---- the other pages and tools, docs/rebuilt.md
 
 def test_a_share_that_counts_them_says_so():

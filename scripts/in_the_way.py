@@ -143,7 +143,9 @@ def ramps(data, t):
     for name in ('access', 'crossings'):      # a source can draw its crossings apart from the ramps that it rates
         if name not in t['map']: continue
         records += again.read(f"{data}/{t['map'][name]}.geojson")['features']
+    rebuilt = town_files.rebuilt(data)
     for x in records:
+        if town_files.before_works(x, rebuilt): continue
         p = x['properties']; xy = [to_m(*c) for c in (x['geometry']['coordinates'] if x['geometry']['type'] == 'LineString' else [x['geometry']['coordinates']])]
         if (v := p.get('rating') or p.get('ramps') or p.get('condition')) and p.get('place') != 'footbridge':
             for i in p['stretches']: out.setdefault(i, []).append((p['id'], LineString(xy) if len(xy) > 1 else Point(xy), v))

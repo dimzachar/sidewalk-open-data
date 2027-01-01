@@ -6,7 +6,7 @@ import build_walk, in_the_way
 from conftest import stretch as open_stretch
 from test_in_the_way import letter
 from test_map import details, painted, ready
-from test_ramps_in_letters import KINDS, LONGEST, PLAN, ROOT, STREETS, T, TEXT, count, load, place, read
+from test_ramps_in_letters import KINDS, LONGEST, PLAN, REBUILT, ROOT, STREETS, T, TEXT, count, counted, load, place, read
 
 CROSSINGS, RAMPS = load('chania-crossings'), load('chania-access'); N = Counter(x['properties']['ramps'] for x in CROSSINGS)
 SOURCE = {k: TEXT[f'ramps.{n}.chania'] for k, n in (('crossings', 'crossings'), ('ramps', 'source'))}
@@ -15,17 +15,27 @@ known = lambda p: p['settlement'] == 'chania' and p['road_class'] not in ('pedes
 
 def of_street(name, records, key):
     """What the records say on all stretches of a street, each once: the letter is about the whole street."""
-    ids = {x['properties']['id'] for x in STREETS['chania'] if x['properties']['street_name'] == name and known(x['properties'])}; return Counter(x['properties'][key] for x in records if ids & set(x['properties']['stretches']))
+    ids = {x['properties']['id'] for x in STREETS['chania'] if x['properties']['street_name'] == name and known(x['properties'])}; return Counter(x['properties'][key] for x in records if counted(x) and ids & set(x['properties']['stretches']))
 crossings_of, ramps_of = (lambda name: of_street(name, CROSSINGS, 'ramps')), (lambda name: of_street(name, RAMPS, 'rating'))
 
 def test_the_crossings_and_the_rated_ramps_are_counted_apart():
     found = in_the_way.ramps_on(in_the_way.ramps(ROOT / 'data', {'map': {'access': 'chania-access', 'crossings': 'chania-crossings'}}), [x['properties']['id'] for x in STREETS['chania']])
-    rated = Counter(x['properties']['rating'] for x in RAMPS if x['properties']['stretches']); drawn = Counter(x['properties']['ramps'] for x in CROSSINGS if x['properties']['stretches'])
+    rated = Counter(x['properties']['rating'] for x in RAMPS if x['properties']['stretches'] and counted(x)); drawn = Counter(x['properties']['ramps'] for x in CROSSINGS if x['properties']['stretches'] and counted(x))
     assert in_the_way.ramps_told(found, 'rated') == [rated['not_adequate'], sum(rated.values())] and in_the_way.ramps_told(found, 'crossings') == [drawn['none'], drawn['one_end'], sum(drawn.values())]
 
 def test_the_page_has_both_and_the_routes_are_as_before():
     shown = json.loads((ROOT / '_site/chania-access.json').read_text(encoding='utf8')); assert Counter(x['kind'] for x in shown) == {'ramp': len(RAMPS), 'crossing': len(CROSSINGS)}
-    assert json.loads((ROOT / '_site/chania-walk.json').read_text(encoding='utf8'))['crossings'] == json.loads(json.dumps(build_walk.crossings(STREETS['chania'], RAMPS)))
+    assert json.loads((ROOT / '_site/chania-walk.json').read_text(encoding='utf8'))['crossings'] == json.loads(json.dumps(build_walk.crossings(STREETS['chania'], list(filter(counted, RAMPS)))))
+
+def test_ramps_from_before_a_street_was_rebuilt_are_on_the_map_and_count_nowhere(visit):
+    """Also at the corner of a street that was not: Πηγά Μελετίου had a ramp rated not adequate at Πειραιώς, where the sidewalks are new."""
+    old = {x['properties']['id'] for x in RAMPS + CROSSINGS if not counted(x)}; assert any(set(x['properties']['stretches']) - set(REBUILT) and x['properties']['rating'] == 'not_adequate' for x in RAMPS if x['properties']['id'] in old)
+    shown = json.loads((ROOT / '_site/chania-access.json').read_text(encoding='utf8')); assert {x['id'] for x in shown if x.get('rebuilt')} == old
+    assert not set(json.loads((ROOT / '_site/chania-walk.json').read_text(encoding='utf8'))['crossings']) & {'cha-5', 'cha-52', 'cha-55'}
+    name, every = 'Πηγά Μελετίου', lambda key, of: Counter(x['properties'][key] for x in of if {s['properties']['id'] for s in STREETS['chania'] if s['properties']['street_name'] == 'Πηγά Μελετίου'} & set(x['properties']['stretches']))
+    assert every('rating', RAMPS)['not_adequate'] > ramps_of(name)['not_adequate']
+    page = visit(town='chania'); ready(page, False); open_stretch(page, 'chania', lambda p: p['id'] == 'cha-1158'); text, bad = letter(page), ramps_of(name)
+    said = T('ask-town.plan_bad', n=every('rating', RAMPS)['not_adequate'], all=sum(every('rating', RAMPS).values())); assert name.split()[0] in text and said not in text and (not bad['not_adequate'] or str(bad['not_adequate']) in text) and not page.problems
 
 def test_the_view_and_the_card_say_what_the_plan_shows(visit):
     page = ready(visit(town='chania')); page.click('#m-steps'); page.wait_for_function("document.getElementById('few').textContent.includes('pedestrian crossings')"); painted(page)
