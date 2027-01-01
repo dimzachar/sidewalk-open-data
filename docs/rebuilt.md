@@ -32,15 +32,23 @@ One rule: **what is said of one street** takes its sidewalks for unknown or says
 - Chalandri, Andrea Papandreou: the ends are those of the notice of February 2024.
 - Chalandri, Iroon Polytechneiou: the works began on 25 October 2021 and were finished by October 2024. The widths of this part are of 2018, so they are from before. The part west of Ioannou Apostolopoulou was visited in 2023 and was not in the works.
 - Lykovrysi, Agias Varvaras: the notice of December 2025 names only the central square, and that of November 2025 the street, without its ends. From Grigoriou Lampraki to Nikolaou Plastira is our reading: the part along the square.
+- Chania, Chatzimichali Giannari, Skalidi, Peiraios and Monis Gonias: the agendas of the municipal committee of 8 December and 29 September 2025 have the approval of the protocol by which the municipality takes over the finished works. Such a protocol is drawn up after the works have ended, so it counts as "finished". An agenda that only sets up the committee for it, or extends a deadline, does not.
+- Chania, the ends on these streets: the notice of March 2024 gives the parts where the road was paved "in the streets of the project". The project has only a part of Peiraios, so the rest of it, from Meletiou Piga to the sea, keeps its widths. Monis Gonias was rebuilt from Selinou to Kissamou, about 384 m in the technical report, and the widths cover the same 397 m. Skalidi has two names in the data.
+- Chania, Plateia 1866: the municipality wrote on 28 July 2025 that the works on the square and around it had ended, and took them over in April 2026. The notice of December 2022 says that the streets around the square become level with it.
 - Athens, Faidrou: the notice says 249 m² and not where.
 
-## Looked at on 2026-12-31 and left out
+## Looked at and left out
 
-No dated source says that these are finished, or the place is not on the map:
+Searched on 2026-12-31 unless another day is given. No dated source says that these are finished, or the place is not on the map:
 
 - Athens: Sofokleous, Dikaiarchou, Kalvou, Degleri, Panga and Agias Eirinis were in progress in March 2024.
 - Chalandri: Agiou Georgiou starts soon (16 December 2026). Eptanisou was handed over in December 2025, but the notice speaks of a new path and square and not of the street's sidewalks.
-- Chania: Deligiannaki was called restored in September 2023 and "being finished" in February 2024. Kydonias is in works.
+- Chania, looked at again on 2027-01-01 in the full texts of 2,368 notices of the municipality:
+  - Zymvrakakidon, Margouniou, Partheniou Kelaidi and Peridou, in the project of 30 city blocks: some of its streets are finished (Karaiskaki, Mylonogianni, Ypsilanton, Grigoriou E, none with widths here). No notice says so of these four, and on 28 December 2026 the committee had a last extension of the deadline on its agenda. The Sfakianaki of that project is Konstantinou, and ours is Ioannou.
+  - Emmanouil Mountaki, from Tsontou Varda to Sotiriou Krokida: "being completed" in August 2024, and the crossings were still being built in April 2025.
+  - Apokoronou, by the school of Koumpes: the works around the school were finished in summer 2024, in streets without widths here. Those on Apokoronou itself are called recent, without the part.
+  - Deligiannaki: called restored in September 2023 and "being finished" in February 2024.
+  - Kydonias, from Kissamou to Zymvrakakidon: the sidewalks were begun in November 2025 and the road was paved in June 2026, but nothing says that the sidewalks are finished.
 - Elefsina, the streets of the centre: in progress in September 2024.
 - Florina, the road along the river: finished, but its stretches could not be told apart on the map.
 - Lamia, Leonidou: in works in December 2026.

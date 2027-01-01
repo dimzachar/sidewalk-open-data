@@ -75,7 +75,7 @@ def about_works(data, texts, lang, town):
     return [words(texts, lang, f'works.{town}', **d['plan']['metres'], ramps=len(d['points']['ramp']))]
 
 def works_done(data, texts, town, listed):
-    """{el, en} about the works on sidewalks that a source calls finished (data/rebuilt/<town>.json), the newest first and at most NEWEST by name, each ([line for the list of questions], [its sources]), both empty in a town without any. A line says no more than
+    """{el, en} about the works on sidewalks that a source calls finished (data/rebuilt/<town>.json), the newest first and at most NEWEST by name (more only when the newest month alone has more), each ([line for the list of questions], [its sources]), both empty in a town without any. A line says no more than
     that works on sidewalks of these streets were finished by that month, and who says so: not how much was built, nor how wide it is now. listed: whether the question has a list of streets, which it then asks about."""
     works = {(w['street'], w['done']): w for w in town_files.rebuilt(data).values() if w['town'] == town}; groups, out = {}, {}
     for w in sorted(works.values(), key=lambda w: (w['done'], -w['n']), reverse=True): groups.setdefault((w['done'], w['source']['en']), []).append(w)

@@ -42,7 +42,7 @@ def test_the_card_judges_every_stretch_as_the_dataset_says(visit):
 @pytest.mark.parametrize('town, wanted', [('chania', 'fits'), ('chania', 'wide'), ('athens', 'fits'), ('athens', 'wide'), ('chania', 'unknown'), ('rafina', 'none'), ('chania', 'narrow')])
 def test_the_answer_comes_before_the_widths_and_says_what_it_leaves_out(visit, town, wanted):
     page = visit(town=town, locale='el-GR'); ready(page, False)
-    stretch(page, town, lambda p: p['street_name'] and verdict(p) == wanted and p.get('road_class') not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and not p.get('survey_steps'))
+    stretch(page, town, lambda p: p['street_name'] and p['id'] not in REBUILT and verdict(p) == wanted and p.get('road_class') not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and not p.get('survey_steps'))
     said = page.inner_html('#fits'); assert said.startswith(TEXT[f'fit.{wanted}']['el'])
     assert ('0,9 μ.' in said) == (wanted != 'none') and (wanted == 'wide' or wanted == 'none' or 'υπολογίζονται' in said) and page.locator('#fits').bounding_box()['y'] < page.locator('#card .t').first.bounding_box()['y'] and not page.problems
 
