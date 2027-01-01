@@ -41,6 +41,7 @@ One rule: **what is said of one street** takes its sidewalks for unknown or says
 - Chalkida, Karamourtzouni: the notice of July 2026 says "finished", that of June 2025 gives the part, from Ermou to Lykofronos. The data spells the street in two ways.
 - Chalkida, Arethousis: the works went from the Darigk junction to the museum "Arethousa", beyond the last stretch of the map. From there to Agios Stefanos they were only contracted in July 2026.
 - Elliniko, Iasonidou: the municipality wrote on 24 November 2025 that it was finished, and a year before that all its sidewalks were being rebuilt.
+- Acharnes, Parnithos, from Pagkalou to Aristotelous: on 2 April 2026 the technical service wrote to the municipal committee that the works were almost complete, and that only the underground bins and some trees were left to place. So the sidewalks were finished, although the contract was not closed. The contract is of March 2024. Another paper for the committee, of 1 December 2025, turns down a request to cut a tree at Parnithos 71, because "after the redevelopment of this street" its sidewalk is wide enough.
 - Athens, Faidrou: the notice says 249 m² and not where.
 
 ## Looked at and left out
@@ -63,10 +64,19 @@ Searched on 2026-12-31 unless another day is given. No dated source says that th
 - Ilioupoli, looked at on 2027-01-01: protocols for finished works on sidewalks were approved in 2025 and 2026, and none names a street.
 - Paionia, looked at again on 2027-01-01: the works at the entrances of Polykastro were taken over in November 2026. Only the tender of 2022 names streets, before the contract, so nothing shows what was built on Ethnikis Amynis and Megalou Alexandrou (`docs/towns/paionia.md`).
 - Serres, Rafina, Dafni-Ymittos and Orestiada, looked at again on 2027-01-01 in the full texts: nothing more.
-- Elefsina, the streets of the centre: in progress in September 2024.
+- Elefsina, the streets of the centre, Iera Odos, Kanellopoulou and Pagkalou among them: in progress in September 2024, and on 23 December 2025 the council had a fourth extension of the deadline of phase B1 on its agenda.
 - Florina, the road along the river: finished, but its stretches could not be told apart on the map.
-- Lamia, Leonidou: in works in December 2026.
+- Lamia, Leonidou: in works in December 2026. Athinon was being rebuilt in September 2025, and nothing says that it is finished.
+- Acharnes, looked at again on 2027-01-01 in the papers of the municipal committee: works on sidewalks of the centre were finished in February 2024, but neither the study nor the papers name a street. The Pavlou Mela that was taken over in September 2026 is the one in Thrakomakedones, which is not on the map.
+- Irakleio, looked at on 2027-01-01: Kountouriotou was still in works on 30 October 2026. The sidewalk of Kastamonis, on the side of Irakleio, was begun in January 2026, and no notice says that it is finished.
+- Kos, looked at on 2027-01-01: the contract of November 2021 for 7 km of sidewalks was ended early in January 2024, and nothing says which streets were built. The sidewalks of the area "Laika" were in works in February 2026.
+- Rethymno, looked at on 2027-01-01:
+  - Apostolaki: the works were taken over in July 2024, but the committee for that was set up in November 2023, a few weeks after the survey, so they may have ended before it.
+  - Melissinou: still in works in January 2025, and no notice says that they ended.
+  - Askoutsi, Daskalaki, Prevelaki and the other streets between Kountouriotou and Moatsou: a last deadline was approved in September 2024, and nothing says that they are finished.
+- Chalandri, looked at again on 2027-01-01: nothing more. Sofokli Venizelou was in works in September 2026.
 - Piraeus, Tsamadou from Ethnikis Antistaseos to Dimitriou Gounari: finished by September 2026, but the map has only the part beyond Iroon Polytechneiou.
 - Rafina, Napoleontos Soukatzidi: a notice of April 2026 names one new sidewalk "on Neapoleos and Soukatzidi". Where on its 706 m is unknown, and the known gaps of the street would leave the lists.
+- Argos has only planned widths, which no works can make out of date.
 - Larissa, Georgiadou: finished in July 2026, but the town's widths have no date.
 - Pavlos Melas and Kalamaria: their sites do not let programs read them.
