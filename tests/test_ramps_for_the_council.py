@@ -5,7 +5,7 @@ from collections import Counter
 import pytest
 from test_figures import amount
 from test_map import ready
-from test_ramps_in_letters import PLAN, RECORDS, ROOT, STREETS, T, TEXT, state, told, walked
+from test_ramps_in_letters import PLAN, RECORDS, ROOT, STREETS, T, TEXT, counted, state, told, walked
 from test_report import report, section, streets, text
 
 SIDES = ('left', 'right')
@@ -13,7 +13,7 @@ asked = lambda town: json.loads((ROOT / f'_site/{town}-question.json').read_text
 
 def there(town, ids):
     """What is recorded where one crosses these stretches: of the crossings (or of the ramps that are rated), and of the ramps there. Each once, also one that belongs to two stretches."""
-    here = [x for x in RECORDS[town] if ids & set(x['properties']['stretches'])]; return Counter(v for x in here if (v := told(x))), Counter(v for x in here if (v := state(x)))
+    here = [x for x in RECORDS[town] if counted(x) and ids & set(x['properties']['stretches'])]; return Counter(v for x in here if (v := told(x))), Counter(v for x in here if (v := state(x)))
 
 def lines(town, ids, lang):
     """The words of the letter about a street, the worst first."""

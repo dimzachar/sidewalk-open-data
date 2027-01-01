@@ -26,14 +26,17 @@ def told(x):
     """What a record says that a letter counts, or None."""
     p = x['properties']; return p.get('rating') or (p.get('ramps') if p.get('place') in ('junction', 'mid_block', 'pedestrian_street') else None)
 
+REBUILT = town_files.rebuilt(ROOT / 'data')
+counted = lambda x: not set(x['properties']['stretches']) & set(REBUILT)      # not from before the street was rebuilt (docs/rebuilt.md)
+
 def of_stretch(town):
     out = defaultdict(list)
-    for x in RECORDS[town]:
+    for x in filter(counted, RECORDS[town]):
         for i in x['properties']['stretches']: out[i].append(x)
     return out
 BY = {t: of_stretch(t) for t in RECORDS}
 PLAN = defaultdict(list)      # the crossings that Chania's plan draws apart from the ramps that it rates (test_chania_crossings.py)
-for x in load('chania-crossings'):
+for x in filter(counted, load('chania-crossings')):
     for i in x['properties']['stretches']: PLAN[i].append(x['properties'])
 count = lambda town, p: Counter(v for x in BY[town][p['id']] if (v := told(x)))
 state = lambda x: x['properties'].get('condition')      # of a ramp in Athens: poor, good or works

@@ -206,6 +206,10 @@ def rebuilt(data):
                 out[i] = {**work, 'town': name[:-5], 'n': n}
     return out
 
+def before_works(record, rebuilt):
+    """Whether this crossing or ramp is at a stretch that was rebuilt since (rebuilt() above), also at the corner of another street. Its ramps may be new by now, so no letter, list or route counts them."""
+    return any(i in rebuilt for i in record['properties']['stretches'])
+
 def finished(work, texts, lang):
     """The sentence about a work for the card of a street, with a link to its source."""
     year, month = work['done'].split('-')

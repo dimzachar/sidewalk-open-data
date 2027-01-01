@@ -248,9 +248,10 @@ async function recorded(get, town, part) {
   return (await Promise.all((part ? [`-${part}`, `-${part}-border`] : parts ? Object.keys(parts).map(n => `-${n}`) : ['']).map(n => get(`${file}${n}-access.json`)))).flat();
 }
 /** The records of the view "Crossings, ramps" on these stretches (a Set of ids), sorted by what is a reason to write: crossings with no ramp or one at one end only, all crossings with a ramp record (here), ramps in poor
-    condition and all ramps there (built), and ramps rated not adequate and all that are rated. The report of a town (report.js) counts with it too, and scripts/in_the_way.py counts the same for the other texts. */
+    condition and all ramps there (built), and ramps rated not adequate and all that are rated. The report of a town (report.js) counts with it too, and scripts/in_the_way.py counts the same for the other texts.
+    Those at a street that was rebuilt since (rebuilt) are left out: its ramps may be new by now. */
 function sorted(on, records) {
-  const mine = records.filter(o => o.stretches.some(i => on.has(i))), here = mine.filter(o => o.ramps && o.place !== 'footbridge'), rated = mine.filter(o => o.rating), built = mine.filter(o => o.condition);
+  const mine = records.filter(o => !o.rebuilt && o.stretches.some(i => on.has(i))), here = mine.filter(o => o.ramps && o.place !== 'footbridge'), rated = mine.filter(o => o.rating), built = mine.filter(o => o.condition);
   return { here, rated, built, none: here.filter(o => o.ramps === 'none'), one: here.filter(o => o.ramps === 'one_end'), bad: rated.filter(o => o.rating === 'not_adequate'), poor: built.filter(o => o.condition === 'poor') };
 }
 /** What the source records of the ramps where one crosses these parts of the street: {none, one, all} for its crossings and {poor, built} for the ramps there, and {bad, rated} for ramps that it rates, and in `at` the streets where
