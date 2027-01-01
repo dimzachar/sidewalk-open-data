@@ -4,7 +4,7 @@
    - Each line lies where the source draws it, one for a street and not for each side. A line with several works has the colour of the largest, and its row names them all.
    - No letter, question, colour of a view or file of the open dataset uses them.
    The data is data/works/papagou-cholargos.json, made by scripts/read_papagou_works.py. tests/test_street_works.py checks it. proposed.js and plan-works.js draw the works of Xanthi and Irakleio, which come from sources of another kind. */
-const COLOUR = { widen: '#c2410c', renew: '#7c3aed', clear: '#0369a1', pedestrian: '#be185d', other: '#15803d' }, KINDS = Object.keys(COLOUR), FIRST = 10, WIDE = 5;
+const COLOUR = { widen: '#c2410c', renew: '#7c3aed', clear: '#0369a1', pedestrian: '#be185d', other: '#15803d' }, KINDS = Object.keys(COLOUR), FIRST = 12, WIDE = 5;
 let all = false, stop = () => {};
 
 export default {

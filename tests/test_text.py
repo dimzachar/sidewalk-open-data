@@ -128,3 +128,9 @@ def test_no_file_holds_the_leftovers_of_a_merge():
     """Scripts and data with them stop the build. A guide in docs/ was published with both versions and the marks between them."""
     files = [f for d in ('.github', 'data/towns', 'docs', 'migrations', 'scripts', 'site', 'tests', 'worker') for f in (ROOT / d).rglob('*') if f.suffix in ('.css', '.html', '.js', '.json', '.md', '.py', '.sh', '.sql', '.ts', '.yml') and 'vendor' not in f.parts]
     assert len(files) > 300 and [str(f.relative_to(ROOT)) for f in [*files, *ROOT.glob('*.md')] if re.search(r'^(<{7}|>{7}) ', f.read_text(encoding='utf8'), re.M)] == []
+
+def test_a_list_that_offers_its_first_rows_has_as_many_as_the_button_says():
+    """"Show the first 12" stood under two lists that open with 10 rows."""
+    said = {int(re.search(r'\d+', v)[0]) for v in TEXT['rank.first'].values()}; assert len(said) == 1
+    for f in (ROOT / 'site').rglob('*.js'):
+        if "T('rank.first')" in (code := f.read_text(encoding='utf8')): assert {int(n) for n in re.findall(r'\bFIRST = (\d+)', code)} == said, f.name

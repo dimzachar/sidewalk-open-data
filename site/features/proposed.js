@@ -4,7 +4,7 @@
    - Each line and point lies where the source draws it, in the source's colour, on both sides of a street where it does. Its terms allow no altered version. A white edge keeps black in sight on the dark page.
    - The list has the streets that the works run along. The lines have no names, so scripts/read_xanthi_plan.py tells by place, and leaves out what is not clear.
    The data is data/proposed/<town>.json, with the figures and the letters of scripts/build_proposed.py. tests/test_proposed.py works them out again. */
-const WIDE = { new: 5, improve: 2.5, shared: 3.5, surface: 3.5, nothing: 1.5 }, FIRST = 10, CLOSE = 14; // the thickness of each kind, rows of the list, and the zoom from which the points show: further out they would hide the lines
+const WIDE = { new: 5, improve: 2.5, shared: 3.5, surface: 3.5, nothing: 1.5 }, FIRST = 12, CLOSE = 14; // the thickness of each kind, rows of the list, and the zoom from which the points show: further out they would hide the lines
 let all = false, stop = () => {};
 
 export default {
