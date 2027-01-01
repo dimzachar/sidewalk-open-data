@@ -19,6 +19,7 @@ TOWNS = town_files.towns(ROOT / 'data')
 load = lambda n: again.read(ROOT / 'data' / n)
 SOURCES = load('published_widths.json')['sources']
 BOX = '#feature-street-ask-town'
+REBUILT = town_files.rebuilt(ROOT / 'data')
 LETTERS = town_files.letters(ROOT / 'data')
 GIVEN = ('kos_mayor@kos.gr', 'dpilis@otenet.gr', 'epikoinonia.ilioupoli.gr@outlook.com', 'neapoli.sykies@ddt.gov.gr', 'dimospyrgou@1489.syzefxis.gov.gr', 'dimosgrevenon@0641.syzefxis.gov.gr',
          'dimspart@otenet.gr', 'dimoszak@otenet.gr', 'katerini@katerini.gr', 'egaleo@egaleo.gr', 'ilion@ilion.gr')      # what these websites give as the address of the whole municipality
@@ -44,7 +45,7 @@ def expected(town, district=None):
             missing = thin = blank = 0; has = []
             for i in street:
                 p, line = all[i]
-                if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue
+                if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps') or p['id'] in REBUILT: continue      # a rebuilt one has no letter and counts in none (docs/rebuilt.md)
                 v = [side(p, 'left'), side(p, 'right')]
                 if not any(v) and p.get('survey_sidewalk_narrower_m') is not None: said = v = [in_class(p['survey_sidewalk_narrower_m']), in_class(p['survey_sidewalk_wider_m'])]
                 else: said = [c for s, c in zip(('left', 'right'), v) if not (c in (None, 'none') and divided(line, s, [all[o][1] for o in street if o != i] + away[name]))]
@@ -60,7 +61,7 @@ EVERY = '''async ([file, part]) => {
   const rows = Data.unpack(await (await fetch(file + '.json')).json()).filter(p => p.settlement === town), tight = c => c === 'none' || !'>≥'.includes(c[0]) && +c.replace(/^[<≤]/, '').split('-').at(-1) <= 1.5;
   if (window.names) for (const p of rows) p.street_name = names[p.id];
   for (const p of rows) {
-    if (!p.street_name || tools.onFoot(p) || ['pedestrian', 'steps'].includes(p.road_class) || !(tools.sides(p).some(c => c && tight(c)) || p.survey_sidewalk_narrower_m < 1.5)) continue;
+    if (!p.street_name || p.rebuilt || tools.onFoot(p) || ['pedestrian', 'steps'].includes(p.road_class) || !(tools.sides(p).some(c => c && tight(c)) || p.survey_sidewalk_narrower_m < 1.5)) continue;
     const box = document.createElement('div'); await feature.street(box, { ...tools, tight, town, part, rows, street: p }); out[p.id] = box.querySelector('textarea')?.value ?? null;
   }
   return out; }'''
