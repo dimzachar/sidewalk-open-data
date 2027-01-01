@@ -55,6 +55,7 @@ def test_the_page_says_what_they_are_and_draws_them_until_it_closes(visit, width
     page.wait_for_function(f"want => {{ const seen = ({INK})(); return want.every(c => seen.includes(c)); }}", arg=['#ffffff', '#c2410c', '#0369a1']); assert 'grayscale' in page.evaluate("document.querySelector('.leaflet-roads-pane').style.filter")
     box.locator('[data-all]').click(); page.wait_for_function(f"document.querySelectorAll('{AT} .rk').length === 38"); rows = ' '.join(box.locator('.rk').all_inner_texts())
     assert all(w in rows for w in (('από Κορυτσάς έως Αναστάσεως', 'και ο παράδρομος') if el else ('from Korytsas to Anastaseos', 'and its service road'))) and page.evaluate('document.documentElement.scrollWidth') <= width
+    fewer = box.locator('[data-all]'); said = int(re.search(r'\d+', fewer.inner_text())[0]); fewer.click(); page.wait_for_function(f"document.querySelectorAll('{AT} .rk').length === {said}")      # the button says how many rows it leaves
     page.click(f'{AT} > summary'); page.wait_for_function(f"!({INK})().length"); assert page.evaluate("document.querySelector('.leaflet-roads-pane').style.filter") == '' and not page.problems
 
 def test_a_row_opens_its_street(visit):
