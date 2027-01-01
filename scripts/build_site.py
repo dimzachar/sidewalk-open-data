@@ -47,17 +47,18 @@ def write_towns():
     for town,t in towns.items():
         if 'file' not in t:search.add(town,None,[x for x in S if x['properties']['settlement']==town]);continue
         F=load(t['file']);known+=[x['properties']['id'] for x in F];N=json.load(open(f"{DATA}/{t['names']}.json",encoding='utf8')) if 'names' in t else None;A=load(t['access']) if 'access' in t else []
-        drawn=A+(load(t['crossings']) if 'crossings' in t else [])      # what the view "Crossings, ramps" shows. The routes and the places without a good ramp nearby read A alone
+        drawn=A+(load(t['crossings']) if 'crossings' in t else [])      # what the view "Crossings, ramps" shows. The routes and the places without a good ramp nearby read A alone, without the ramps from before a street was rebuilt
+        now=[x for x in A if not town_files.before_works(x,REBUILT)]
         middle=city_streets.road_middle(F) if t.get('parts') else {}
         for part in t.get('parts') or [None]:
             rows=[x for x in F if part is None or x['properties']['district']==part]
             save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([{**packed(x),**({'road_middle':middle[i]} if (i:=x['properties']['id']) in middle else {})} for x in rows]));search.add(town,part,rows,N)
-            slim=lambda some:[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in some]
+            slim=lambda some:[{k:v for k,v in {**x['properties'],'xy':spot(x),'rebuilt':1 if town_files.before_works(x,REBUILT) else None}.items() if v is not None and k not in('settlement','district')} for x in some]
             if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',slim(x for x in drawn if part is None or x['properties']['district']==part))
             # a crossing at the border of two parts can cross a street of the one and be counted to the other. The letters and the report of this part need it too
             if A and part:mine={x['properties']['id'] for x in rows};save(f"{t['file']}-{part}-border-access.json",slim(x for x in A if x['properties']['district']!=part and mine&set(x['properties']['stretches'])))
             if part and 'walk' in t['views']:save(f"{t['file']}-{part}-wide.json",pack.rows([{k:v for k,v in packed(x).items() if k not in('xl','xr')} for x in city_streets.wide_beside(F,part)]))      # for "A wider sidewalk close by"
-        if W:=build_walk.build(t,F,A,REBUILT):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
+        if W:=build_walk.build(t,F,now,REBUILT):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
         if {'routes','stepless'}&{*t['tools']}:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
         if 'links' in t:save(t['links']+'.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('links/'+town)]))      # streets that only lead from one measured street to the next
         if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
@@ -68,7 +69,7 @@ def write_towns():
             save(f"{t['file']}-city-streets.json",city_streets.build(F))      # what holds for a street in all its districts together
             for name,rows in city_lists.build([x for x in town_files.inside(DATA,F) if x['properties']['id'] not in REBUILT]).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
             if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(town_files.inside(DATA,F),{**near,'places':build_health.without_practices(near['places'])},REBUILT))
-        if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
+        if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,now,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
         if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
         if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
         if os.path.exists(at:=f'{DATA}/checks/{town}.json'):save(t['file']+'-check.json',read_athens_check.page(at,f'{DATA}/checks/{town}.csv'))      # what a draft of the city's own plan notes of its sidewalks

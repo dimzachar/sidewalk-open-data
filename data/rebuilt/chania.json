@@ -1,8 +1,28 @@
 {
  "works": [
   {
+   "street": "Πλατεία Αγοράς",
+   "from": "Στρατηγού Πλαστήρα Νικόλαου",
+   "to": "Γιάνναρη Χατζημιχάλη",
+   "part": false,
+   "done": "2025-12",
+   "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2025/dimotiki08122025/",
+   "source": {
+    "en": "Municipality of Chania",
+    "el": "Δήμος Χανίων"
+   },
+   "named": {
+    "url": "https://www.chania.gr/files/55/44778/1.te.arhit.pdf",
+    "en": "technical report of the works, 2021",
+    "el": "τεχνική έκθεση των έργων, 2021"
+   },
+   "ids": [
+    "cha-57"
+   ]
+  },
+  {
    "street": "Γιάνναρη Χατζημιχάλη",
-   "from": "Ανδρέα Παπανδρέου",
+   "from": "Πλατεία Αγοράς",
    "to": "Χάληδων",
    "part": false,
    "done": "2025-12",
@@ -12,9 +32,9 @@
     "el": "Δήμος Χανίων"
    },
    "named": {
-    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
-    "en": "notice of March 2024",
-    "el": "ανακοίνωση Μαρτίου 2024"
+    "url": "https://www.chania.gr/files/55/44778/1.te.arhit.pdf",
+    "en": "technical report of the works, 2021",
+    "el": "τεχνική έκθεση των έργων, 2021"
    },
    "ids": [
     "cha-566",
@@ -37,9 +57,9 @@
     "el": "Δήμος Χανίων"
    },
    "named": {
-    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
-    "en": "notice of March 2024",
-    "el": "ανακοίνωση Μαρτίου 2024"
+    "url": "https://www.chania.gr/files/55/44778/1.te.arhit.pdf",
+    "en": "technical report of the works, 2021",
+    "el": "τεχνική έκθεση των έργων, 2021"
    },
    "ids": [
     "cha-54",
@@ -60,9 +80,9 @@
     "el": "Δήμος Χανίων"
    },
    "named": {
-    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
-    "en": "notice of March 2024",
-    "el": "ανακοίνωση Μαρτίου 2024"
+    "url": "https://www.chania.gr/files/55/44778/1.te.arhit.pdf",
+    "en": "technical report of the works, 2021",
+    "el": "τεχνική έκθεση των έργων, 2021"
    },
    "ids": [
     "cha-53",
@@ -81,9 +101,9 @@
     "el": "Δήμος Χανίων"
    },
    "named": {
-    "url": "https://www.chania.gr/enimerosi/nea/arxeia-dt/arxeiodt-2024/06032024asfaltostrosi/",
-    "en": "notice of March 2024",
-    "el": "ανακοίνωση Μαρτίου 2024"
+    "url": "https://www.chania.gr/files/55/44778/1.te.arhit.pdf",
+    "en": "technical report of the works, 2021",
+    "el": "τεχνική έκθεση των έργων, 2021"
    },
    "ids": [
     "cha-4",
