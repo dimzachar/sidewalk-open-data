@@ -1211,8 +1211,8 @@
   "en": "<b>The gap between buildings is not a street width.</b> It is estimated from building outlines and includes sidewalks and front yards. It is useful as a check: on 416 of the 423 stretches where both exist, the smallest widths the survey allows fit inside it.",
   "el": "<b>Η απόσταση μεταξύ κτιρίων δεν είναι πλάτος δρόμου.</b> Εκτιμάται από τα περιγράμματα των κτιρίων και περιλαμβάνει πεζοδρόμια και προκήπια. Χρησιμεύει ως έλεγχος: σε 416 από τα 423 τμήματα όπου υπάρχουν και τα δύο, τα μικρότερα πλάτη που επιτρέπει η αποτύπωση χωρούν μέσα της."},
  "read.planned": {
-  "en": "<b>Planned</b> widths are proposals. No confirmation was found that they were built. Seafront works were announced for November 2026.",
-  "el": "Τα <b>προτεινόμενα</b> πλάτη είναι προτάσεις. Δεν βρέθηκε επιβεβαίωση ότι κατασκευάστηκαν. Τα έργα στον παραλιακό δρόμο είχαν ανακοινωθεί για τον Νοέμβριο του 2026."},
+  "en": "<b>Planned</b> widths are proposals. No confirmation was found that they were built.",
+  "el": "Τα <b>προτεινόμενα</b> πλάτη είναι προτάσεις. Δεν βρέθηκε επιβεβαίωση ότι κατασκευάστηκαν."},
  "take.title": {
   "en": "Take the data",
   "el": "Πάρτε τα δεδομένα"},
