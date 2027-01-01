@@ -114,19 +114,55 @@
   "municipality_el": "Παγγαίο",
   "regional_unit": "Kavala",
   "population_2021": 29592,
-  "status": "unreachable",
+  "status": "summary only",
   "sources": [
    {
-    "title": "Mobility plan, P.2, analysis",
+    "title": "Mobility plan, P.2, analysis of the existing situation",
     "url": "https://dimospaggaiou.gr/wp-content/uploads/2022/07/2_v.4.pdf",
-    "page": null,
+    "page": "126-128",
     "kind": "mobility plan",
     "covers": [],
+    "form": "text",
+    "date": "2022-07",
+    "terms": "no licence found, the footer says © 2026 Δήμος Παγγαίου",
+    "checked": "opened",
+    "note": "149 parts of 28 streets in the centre of Eleftheroupoli were looked at. Sidewalks are up to 1.5 m wide on 47% of them, 1.5 to 2.05 m on 40% and wider on 13%. 14% have none. Totals only, no street by street."
+   },
+   {
+    "title": "Traffic study of Eleftheroupoli, technical report of its second phase",
+    "url": "https://dimospaggaiou.gr/diavoulefsis/olokliromenes-diavoulefsis/dimosia-diavoulefsi-kikloforiaki-meleti-eleftheroupolis/",
+    "page": null,
+    "kind": "traffic study",
+    "covers": [],
+    "form": "text",
+    "date": "2025-12",
+    "terms": "no licence found, the footer says © 2026 Δήμος Παγγαίου",
+    "checked": "opened",
+    "note": "Proposals only. Its first phase, on the existing situation, is not on the page."
+   },
+   {
+    "title": "Traffic study of Nea Peramos, programme of the consultation of 19 March 2025",
+    "url": "https://dimospaggaiou.gr/%ce%ba%cf%85%ce%ba%ce%bb%ce%bf%cf%86%ce%bf%cf%81%ce%b9%ce%b1%ce%ba%ce%ae-%ce%bc%ce%b5%ce%bb%ce%ad%cf%84%ce%b7-%cf%84%ce%b7%cf%82-%cf%80%ce%b5%cf%81%ce%b9%ce%bf%cf%87%ce%ae%cf%82-%cf%84%ce%b7%cf%82/",
+    "page": null,
+    "kind": "traffic study",
+    "covers": [],
+    "form": "text",
+    "date": "2025-03",
+    "terms": "no licence found, the footer says © 2026 Δήμος Παγγαίου",
+    "checked": "page read",
+    "note": "Only the programme of the evening is there, not the study."
+   },
+   {
+    "title": "Accessibility plan, announcement that it is finished, 27 April 2023",
+    "url": "https://dimospaggaiou.gr/deltio-typou-sxedio-astikis-prosvasimotitas-dimou-paggaiou/",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
     "form": "unknown",
-    "date": null,
-    "terms": "not read",
-    "checked": "search result only",
-    "note": "the server closes the connection"
+    "date": "2023-04",
+    "terms": "no licence found, the footer says © 2026 Δήμος Παγγαίου",
+    "checked": "page read",
+    "note": "The page links a Google Drive folder that answers \"not found\"."
    },
    {
     "title": "National planning map, layer 6: 3153 city blocks filed under ΠΑΓΓΑΙΟΥ",
@@ -148,12 +184,10 @@
    "national planning map, layer 6: 3153 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "31 December 2026: the server closes the connection"
+   "1 January 2027: the site answers. Mobility plan, traffic studies of Eleftheroupoli and Nea Peramos, accessibility plan: totals only"
   ],
-  "needs_host": [
-   "dimospaggaiou.gr"
-  ],
-  "checked_on": "2026-12-31"
+  "needs_host": [],
+  "checked_on": "2027-01-01"
  },
  {
   "municipality": "Kropia",
@@ -1953,19 +1987,34 @@
   "municipality_el": "Βισαλτία",
   "regional_unit": "Serres",
   "population_2021": 16032,
-  "status": "unreachable",
+  "status": "to be decided",
   "sources": [
    {
-    "title": "Accessibility plan, consultation page",
+    "title": "Accessibility plan in preparation, consultation of 13 July 2026",
     "url": "https://dimosvisaltias.gr/22635-2/",
     "page": null,
     "kind": "accessibility plan",
     "covers": [],
-    "form": "unknown",
-    "date": null,
-    "terms": "not read",
-    "checked": "search result only",
-    "note": "the server closes the connection"
+    "form": "text",
+    "date": "2026-07",
+    "terms": "no licence found, the footer says © Copyrights 2024 Δήμος Βισαλτίας. All Rights Reserved",
+    "checked": "opened",
+    "note": "Announces the consultation, open to 25 July 2026, and links the map below. The plan itself is not there."
+   },
+   {
+    "title": "Map of the accessibility plan, layer ΠΕΖΟΔΡΟΜΙΑ",
+    "url": "https://www.google.com/maps/d/viewer?mid=1R0mckCAAvfTVvSHqpB5zzorMTWdu5H4",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk",
+     "street"
+    ],
+    "form": "vector",
+    "date": "2026-07",
+    "terms": "no licence found, the footer says © Copyrights 2024 Δήμος Βισαλτίας. All Rights Reserved",
+    "checked": "opened",
+    "note": "492 lines, one per side of a street, in Nigrita, Terpni, Mavrothalassa, Dimitritsi and Sitochori, each with a class for the width of the sidewalk and one for the street (πλάτος οδού). The day of the recording is not stated. Not on the map: not decided."
    },
    {
     "title": "National planning map, layer 6: 1158 city blocks filed under ΒΙΣΑΛΤΙΑΣ",
@@ -1987,12 +2036,10 @@
    "national planning map, layer 6: 1158 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "31 December 2026: the server closes the connection"
+   "1 January 2027: the site answers. The consultation page of the accessibility plan links a public map with classes of width"
   ],
-  "needs_host": [
-   "dimosvisaltias.gr"
-  ],
-  "checked_on": "2026-12-31"
+  "needs_host": [],
+  "checked_on": "2027-01-01"
  },
  {
   "municipality": "Eurotas",
