@@ -43,13 +43,58 @@
    ]
   },
   {
+   "street": "Μ. Παπαδημητρίου",
+   "part": true,
+   "done": "2024-11",
+   "url": "https://dimoschalkideon.gr/oloklirothike-i-anaplasi-ton-odon-papadimitrioy-kai-papanastasioy-sti-chalkida/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "ids": [
+    "chk-32243402-0",
+    "chk-32243402-1",
+    "chk-32243402-2",
+    "chk-32243402-3",
+    "chk-32243413-0"
+   ]
+  },
+  {
+   "street": "Παπαναστασίου",
+   "part": true,
+   "done": "2024-11",
+   "url": "https://dimoschalkideon.gr/oloklirothike-i-anaplasi-ton-odon-papadimitrioy-kai-papanastasioy-sti-chalkida/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "ids": [
+    "chk-32243666-0",
+    "chk-544668226-0",
+    "chk-544668226-1",
+    "chk-544668226-2",
+    "chk-544668226-3",
+    "chk-544668226-4",
+    "chk-544668226-5",
+    "chk-663776388-0",
+    "chk-663776388-1",
+    "chk-663776389-0",
+    "chk-1181685913-0",
+    "chk-1181685915-0",
+    "chk-1181685915-1",
+    "chk-1181685916-0",
+    "chk-1579648528-0",
+    "chk-1579648537-0"
+   ]
+  },
+  {
    "street": "28ης Οκτωβρίου",
    "part": false,
    "done": "2025-07",
-   "url": "https://tvstar.gr/2025/07/16/dimos-chalkideon-se-pliri-exelixi-i-anaplasi-tis-leoforou-el-venizelou-foto/",
+   "url": "https://dimoschalkideon.gr/se-pliri-exelixi-i-anaplasi-tis-leoforou-el-venizelou%f0%9f%9a%a7/",
    "source": {
-    "en": "announcement of the Municipality of Chalkida on tvstar.gr",
-    "el": "ανακοίνωση του Δήμου Χαλκιδέων στο tvstar.gr"
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
    },
    "ids": [
     "chk-216904155-10",
@@ -65,10 +110,10 @@
    "street": "Αρεθούσης",
    "part": false,
    "done": "2025-07",
-   "url": "https://tvstar.gr/2025/07/16/dimos-chalkideon-se-pliri-exelixi-i-anaplasi-tis-leoforou-el-venizelou-foto/",
+   "url": "https://dimoschalkideon.gr/se-pliri-exelixi-i-anaplasi-tis-leoforou-el-venizelou%f0%9f%9a%a7/",
    "source": {
-    "en": "announcement of the Municipality of Chalkida on tvstar.gr",
-    "el": "ανακοίνωση του Δήμου Χαλκιδέων στο tvstar.gr"
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
    },
    "ids": [
     "chk-85984825-0",
@@ -83,6 +128,85 @@
     "chk-85984825-9",
     "chk-85984825-10",
     "chk-85984825-11"
+   ]
+  },
+  {
+   "street": "Κριεζώτου",
+   "part": true,
+   "done": "2025-07",
+   "url": "https://dimoschalkideon.gr/synentefxi-tis-dimarchou-chalkideon-stin-ekpobi-ta-en-dimo-tis-ert%f0%9f%94%b4/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "named": {
+    "url": "https://dimoschalkideon.gr/anavathmizetai-i-odos-kriezotou-apo-ton-dimo-chalkideon%e2%9c%85/",
+    "en": "notice of February 2025",
+    "el": "ανακοίνωση του Φεβρουαρίου 2025"
+   },
+   "ids": [
+    "chk-32131142-0",
+    "chk-32131142-1",
+    "chk-32131142-2",
+    "chk-32131142-3",
+    "chk-32131142-4",
+    "chk-32131142-5",
+    "chk-32131142-6",
+    "chk-32131142-7",
+    "chk-32131142-8",
+    "chk-336960085-0",
+    "chk-336960085-1",
+    "chk-336960085-2",
+    "chk-336960086-0",
+    "chk-336960087-0",
+    "chk-422461045-0",
+    "chk-544668227-0",
+    "chk-544668227-1",
+    "chk-544668227-2",
+    "chk-733069047-0"
+   ]
+  },
+  {
+   "street": "Γαζέπη Ηρακλή",
+   "from": "Μπαλαλαίων",
+   "to": "Κριεζώτου",
+   "part": false,
+   "done": "2025-07",
+   "url": "https://dimoschalkideon.gr/synentefxi-tis-dimarchou-chalkideon-stin-ekpobi-ta-en-dimo-tis-ert%f0%9f%94%b4/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "named": {
+    "url": "https://dimoschalkideon.gr/xekinise-i-anaplasi-tis-odoy-gazepi-apo-ton-dimo-chalkideon/",
+    "en": "notice of April 2024",
+    "el": "ανακοίνωση του Απριλίου 2024"
+   },
+   "ids": [
+    "chk-32148361-6",
+    "chk-32148361-7"
+   ]
+  },
+  {
+   "street": "Νεοφύτου Λουκά",
+   "from": "Ελευθερίου Βενιζέλου",
+   "to": "Μ. Παπαδημητρίου",
+   "part": false,
+   "done": "2025-07",
+   "url": "https://dimoschalkideon.gr/synentefxi-tis-dimarchou-chalkideon-stin-ekpobi-ta-en-dimo-tis-ert%f0%9f%94%b4/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "named": {
+    "url": "https://dimoschalkideon.gr/anavathmizetai-tmima-tis-odou-neofytou-apo-ton-dimo-chalkideon%f0%9f%9a%9c/",
+    "en": "notice of March 2025",
+    "el": "ανακοίνωση του Μαρτίου 2025"
+   },
+   "ids": [
+    "chk-569782385-0",
+    "chk-569782385-1",
+    "chk-569782385-2"
    ]
   },
   {
@@ -139,6 +263,26 @@
     "chk-1579648540-7",
     "chk-1579648540-8",
     "chk-1579648541-0"
+   ]
+  },
+  {
+   "street": "Καραμουτζούνη",
+   "from": "Ερμού",
+   "to": "Λυκόφρωνος",
+   "part": false,
+   "done": "2026-07",
+   "url": "https://dimoschalkideon.gr/%e2%9c%85oloklirothike-i-anavathmisi-tis-odou-karamourtzouni-stin-kykloforia-apo-to-proi-tou-savvatou-25-iouliou/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "named": {
+    "url": "https://dimoschalkideon.gr/stin-anavathmisi-tis-odou-karamourtzouni-prochora-o-dimos-chalkideon%f0%9f%9a%a7/",
+    "en": "notice of June 2025",
+    "el": "ανακοίνωση του Ιουνίου 2025"
+   },
+   "ids": [
+    "chk-422461046-4"
    ]
   }
  ]

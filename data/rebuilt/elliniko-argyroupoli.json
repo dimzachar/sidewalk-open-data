@@ -2,12 +2,17 @@
  "works": [
   {
    "street": "Ιασωνίδου",
-   "part": true,
-   "done": "2026-11",
-   "url": "https://www.efimeridasfygmos.gr/2026/11/1500.html",
+   "part": false,
+   "done": "2025-11",
+   "url": "https://www.elliniko-argyroupoli.gr/geitonia-geitonia-veltionoume-synechos-ta-pezodromia-tis-polis-mas/",
    "source": {
-    "en": "report on efimeridasfygmos.gr",
-    "el": "δημοσίευμα στο efimeridasfygmos.gr"
+    "en": "Municipality of Elliniko-Argyroupoli",
+    "el": "Δήμος Ελληνικού-Αργυρούπολης"
+   },
+   "named": {
+    "url": "https://www.elliniko-argyroupoli.gr/i-plateia-sourmenon-sto-elliniko-anagennithike-kai-mas-ypodechetai-olous/",
+    "en": "notice of November 2024",
+    "el": "ανακοίνωση του Νοεμβρίου 2024"
    },
    "ids": [
     "ear-97393972-0",
