@@ -64,7 +64,7 @@ export default defineConfig({
 			REPORTS: bindings.d1({ name: "sidewalk-reports" }),
 			BACKUPS: bindings.d1({ name: "sidewalk-backups" }),
 			ASSETS: bindings.assets(), // the published files, for worker/open-data.ts
-			ASKS: bindings.rateLimit({ namespace: "4102", simple: { limit: 120, period: 60 } }), // questions to the MCP server
+			ASKS: bindings.rateLimit({ namespace: "4102", simple: { limit: 120, period: 60 } }), // questions to the MCP server and to /api/v1/
 			WRITES: bindings.rateLimit({ namespace: "4101", simple: { limit: 10, period: 60 } }), // messages of one visitor
 			ALL_WRITES: bindings.rateLimit({ namespace: "4103", simple: { limit: 30, period: 60 } }), // messages of all visitors together
 			STATUS: bindings.rateLimit({ namespace: "4104", simple: { limit: 30, period: 60 } }), // health and the nightly jobs

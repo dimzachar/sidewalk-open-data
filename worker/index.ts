@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { backUp } from "./backup.ts";
+import { serveApi } from "./api.ts";
 import { BATCHES, runChecks } from "./checks.ts";
 import { addPress, forget, presses } from "./cant-pass.ts";
 import { visitorOf } from "./limits.ts";
@@ -17,6 +18,9 @@ async function answer(request: Request): Promise<Response> {
 	const { pathname, searchParams } = url;
 	if (pathname === "/mcp") {
 		return serveMcp(request);
+	}
+	if (pathname.startsWith("/api/v1/")) {
+		return serveApi(request, url);
 	}
 	if (pathname.startsWith("/data/v1/tiles/")) {
 		return serveTile(request, pathname);

@@ -415,8 +415,11 @@ async function beforeRegion(asked: string) {
 }
 const NOT_HERE =
 	"This place is not on the map, so there is no data of its streets here. Say so, and why. That is not a finding about them. Do not answer with a street of the same name in another town.";
-/** A town by any of its names, or the answer that says why there is none. */
-async function townOf(asked: string, towns: Record<string, Town>) {
+/** A town by any of its names, or what is known instead: the towns that it can mean, why it is not on the map, or the nearest names. */
+export async function lookUpTown(
+	asked: string,
+	towns: Record<string, Town>,
+): Promise<{ town: string } | { several: Array<string> } | { told: object } | { unknown: true }> {
 	const key = keyOf(asked, towns);
 	if (key !== undefined) {
 		return { town: key };
@@ -425,18 +428,18 @@ async function townOf(asked: string, towns: Record<string, Town>) {
 	const beside = await besideATown(asked, towns);
 	if (beside.ahead) {
 		return {
-			none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: beside.gone, a_town_with_data_that_sounds_the_same: named_so }),
+			told: { on_the_map: false, note: NOT_HERE, not_on_the_map: beside.gone, a_town_with_data_that_sounds_the_same: named_so },
 		};
 	}
 	if (named_so.length === 1) {
 		return { town: named_so[0] };
 	}
 	if (named_so.length) {
-		return { none: refuse(`"${asked}" can mean several towns here: ${named_so.join(", ")}. Ask again with one of them.`) };
+		return { several: named_so };
 	}
 	const gone = await notOnTheMap(asked);
 	if (gone.length) {
-		return { none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: gone }) };
+		return { told: { on_the_map: false, note: NOT_HERE, not_on_the_map: gone } };
 	}
 	const region = await beforeRegion(asked);
 	if (region) {
@@ -446,19 +449,37 @@ async function townOf(asked: string, towns: Record<string, Town>) {
 		}
 		const missing = there.length ? [] : await notOnTheMap(region.name);
 		if (missing.length) {
-			return { none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: missing }) };
+			return { told: { on_the_map: false, note: NOT_HERE, not_on_the_map: missing } };
 		}
 	}
 	const like = await townsLike(asked, towns);
-	return {
-		none: Object.keys(like).length
-			? answer({
+	return Object.keys(like).length
+		? {
+				told: {
 					note: `There is no town "${asked}". These names are the nearest. Do not take one for the answer: ask the person whether it is meant.`,
 					did_you_mean: like,
-				})
-			: refuse(
-					`There is no town "${asked}". If it is a neighbourhood, station, sight or other place, find_places finds it by name. Known towns: ${Object.keys(towns).join(", ")}.`,
-				),
+				},
+			}
+		: { unknown: true };
+}
+/** The same for a tool: the town, or the answer that says why there is none. */
+async function townOf(
+	asked: string,
+	towns: Record<string, Town>,
+): Promise<{ town: string; none?: undefined } | { town?: undefined; none: ReturnType<typeof answer> }> {
+	const found = await lookUpTown(asked, towns);
+	if ("town" in found) {
+		return found;
+	}
+	if ("told" in found) {
+		return { none: answer(found.told) };
+	}
+	return {
+		none: refuse(
+			"several" in found
+				? `"${asked}" can mean several towns here: ${found.several.join(", ")}. Ask again with one of them.`
+				: `There is no town "${asked}". If it is a neighbourhood, station, sight or other place, find_places finds it by name. Known towns: ${Object.keys(towns).join(", ")}.`,
+		),
 	};
 }
 
@@ -613,6 +634,98 @@ function without({ widths }: Town) {
 			};
 }
 
+interface Area {
+	lat: number;
+	lon: number;
+	radius_m: number;
+	sidewalk: "any" | "missing" | "missing on both sides" | "not fully known";
+	narrower_than_m?: number;
+	marked?: Marked;
+	language: Language;
+	offset: number;
+	limit: number;
+}
+/** The stretches around a point as they are told, and the same ones as the dataset has them. Also for worker/api.ts. */
+export async function streetsInArea({ lat, lon, radius_m, sidewalk, narrower_than_m, marked, language: lang, offset, limit }: Area) {
+	const [{ towns }, there] = await Promise.all([readIndex(), readBox(boxAround(lat, lon, radius_m))]);
+	const near = there
+		.map((stretch) => ({ stretch, away: distance(flat(stretch.line, { lat, lon })) }))
+		.filter(({ away }) => away <= radius_m)
+		.toSorted((a, b) => a.away - b.away || (a.stretch.id < b.stretch.id ? -1 : 1));
+	const wanted = near.filter(({ stretch }) => {
+		const kind = sidewalks(stretch);
+		return (
+			(sidewalk === "any" ||
+				(sidewalk === "missing" && kind.startsWith("none on")) ||
+				(sidewalk === "missing on both sides" && kind === "none on both sides") ||
+				kind === sidewalk) &&
+			(narrower_than_m === undefined || certainlyUnder(stretch, narrower_than_m)) &&
+			(marked === undefined || (stretch.rebuilt_by === undefined && hasMark(stretch, marked)))
+		);
+	});
+	const shown = wanted.slice(offset, offset + limit);
+	const all = near.map(({ stretch }) => stretch);
+	const some = shown.map(({ stretch }) => stretch);
+	const where = await placed(nameless(some), lang);
+	const about = {
+		...(await origin(
+			all,
+			some.flatMap(({ widths }) => widths),
+			some,
+		)),
+		...(all.length
+			? null
+			: {
+					note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered.",
+					...(await nearestTo(lat, lon, towns)),
+				}),
+		...(marked !== undefined && all.length && !all.some((stretch) => looked(stretch, SUBJECT[marked]))
+			? {
+					important: `No source here records "${marked}" for these streets. That does not mean that there is none.${all.some(({ town }) => towns[town].only_on_the_map) ? " only_on_the_map in conditions says what the map has beyond these answers." : ""}`,
+				}
+			: null),
+		metres_of_street_in_the_area: lengths(all),
+		...page(wanted.length, offset, shown.length),
+		stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), ...where.get(stretch.id), distance_m: Math.round(away) })),
+	};
+	return { told: about, some };
+}
+
+/** One list of a town's streets, narrowest first. Also for worker/api.ts. */
+export async function narrowestStreets(
+	town: string,
+	{ part, kind, offset, limit }: Pick<Ranking, "part"> & { kind?: Width["kind"]; offset: number; limit: number },
+) {
+	const { least_read_m, lists } = await readRankings(town);
+	// the file has the survey first, which covers most streets. A plan never stands in for today
+	const list = lists.find((one) => one.part === part && (kind ? one.kind === kind : one.state === "existing"));
+	const others = lists.filter((one) => one !== list).map(called);
+	if (!list) {
+		return {
+			note: `No ${kind ?? "present-day"} ${part} widths to rank in ${town}. That is not a finding about its streets.`,
+			lists_there_are: others,
+		};
+	}
+	const { streets, streets_ranked, streets_only_missing, classes, sources } = list;
+	const shown = await named(town, streets.slice(offset, offset + limit));
+	return {
+		...(await origin(
+			[{ town }],
+			sources.map((source) => ({ source })),
+		)),
+		list: called(list),
+		...(list.state === "planned" ? { important: "These are planned widths, not the streets of today." } : null),
+		other_lists: others,
+		left_out: `Streets without a name, with under ${least_read_m} m read, pedestrian streets and steps, estimates and figures of low confidence. Streets with the same name count as one.`,
+		streets_ranked,
+		...(part === "sidewalk" ? { streets_not_ranked_because_every_sidewalk_read_is_missing: streets_only_missing } : null),
+		...(classes.length ? { streets_by_typical_class: classes } : null),
+		...page(streets.length, offset, shown.length),
+		...(streets.length < streets_ranked ? { note: `Only the first ${streets.length} can be listed.` } : null),
+		streets: shown,
+	};
+}
+
 function buildServer(): McpServer {
 	const server = new McpServer(
 		{ name: "greek-sidewalk-widths", title: "Greek street and sidewalk widths", version: "1.0.0", websiteUrl: GUIDE },
@@ -705,49 +818,7 @@ function buildServer(): McpServer {
 			}),
 			annotations: readOnly,
 		},
-		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, marked, language: lang, offset, limit }) => {
-			const [{ towns }, there] = await Promise.all([readIndex(), readBox(boxAround(lat, lon, radius_m))]);
-			const near = there
-				.map((stretch) => ({ stretch, away: distance(flat(stretch.line, { lat, lon })) }))
-				.filter(({ away }) => away <= radius_m)
-				.toSorted((a, b) => a.away - b.away || (a.stretch.id < b.stretch.id ? -1 : 1));
-			const wanted = near.filter(({ stretch }) => {
-				const kind = sidewalks(stretch);
-				return (
-					(sidewalk === "any" ||
-						(sidewalk === "missing" && kind.startsWith("none on")) ||
-						(sidewalk === "missing on both sides" && kind === "none on both sides") ||
-						kind === sidewalk) &&
-					(narrower_than_m === undefined || certainlyUnder(stretch, narrower_than_m)) &&
-					(marked === undefined || (stretch.rebuilt_by === undefined && hasMark(stretch, marked)))
-				);
-			});
-			const shown = wanted.slice(offset, offset + limit);
-			const all = near.map(({ stretch }) => stretch);
-			const some = shown.map(({ stretch }) => stretch);
-			const where = await placed(nameless(some), lang);
-			return answer({
-				...(await origin(
-					all,
-					some.flatMap(({ widths }) => widths),
-					some,
-				)),
-				...(all.length
-					? null
-					: {
-							note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered.",
-							...(await nearestTo(lat, lon, towns)),
-						}),
-				...(marked !== undefined && all.length && !all.some((stretch) => looked(stretch, SUBJECT[marked]))
-					? {
-							important: `No source here records "${marked}" for these streets. That does not mean that there is none.${all.some(({ town }) => towns[town].only_on_the_map) ? " only_on_the_map in conditions says what the map has beyond these answers." : ""}`,
-						}
-					: null),
-				metres_of_street_in_the_area: lengths(all),
-				...page(wanted.length, offset, shown.length),
-				stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), ...where.get(stretch.id), distance_m: Math.round(away) })),
-			});
-		},
+		async (asked) => answer((await streetsInArea(asked)).told),
 	);
 
 	server.registerTool(
@@ -927,34 +998,7 @@ function buildServer(): McpServer {
 			if (town === undefined) {
 				return none;
 			}
-			const { least_read_m, lists } = await readRankings(town);
-			// the file has the survey first, which covers most streets. A plan never stands in for today
-			const list = lists.find((one) => one.part === part && (kind ? one.kind === kind : one.state === "existing"));
-			const others = lists.filter((one) => one !== list).map(called);
-			if (!list) {
-				return answer({
-					note: `No ${kind ?? "present-day"} ${part} widths to rank in ${town}. That is not a finding about its streets.`,
-					lists_there_are: others,
-				});
-			}
-			const { streets, streets_ranked, streets_only_missing, classes, sources } = list;
-			const shown = await named(town, streets.slice(offset, offset + limit));
-			return answer({
-				...(await origin(
-					[{ town }],
-					sources.map((source) => ({ source })),
-				)),
-				list: called(list),
-				...(list.state === "planned" ? { important: "These are planned widths, not the streets of today." } : null),
-				other_lists: others,
-				left_out: `Streets without a name, with under ${least_read_m} m read, pedestrian streets and steps, estimates and figures of low confidence. Streets with the same name count as one.`,
-				streets_ranked,
-				...(part === "sidewalk" ? { streets_not_ranked_because_every_sidewalk_read_is_missing: streets_only_missing } : null),
-				...(classes.length ? { streets_by_typical_class: classes } : null),
-				...page(streets.length, offset, shown.length),
-				...(streets.length < streets_ranked ? { note: `Only the first ${streets.length} can be listed.` } : null),
-				streets: shown,
-			});
+			return answer(await narrowestStreets(town, { part, kind, offset, limit }));
 		},
 	);
 

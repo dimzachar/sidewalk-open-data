@@ -14,7 +14,7 @@ from build_news import MONTHS
 from page_folds import fold, folds
 
 SOURCE = 'https://github.com/dimzachar/sidewalk-open-data'
-UPDATED = datetime.date(2026, 12, 30)
+UPDATED = datetime.date(2027, 1, 2)
 LANGS = ('en', 'el')
 OPEN = {'terms': ('who', 'short'), 'privacy': ('who', 'short')}      # what a page shows at once. The other parts wait in folds
 FOLDED = {'terms': ('widths', 'data', 'share', 'code', 'reports', 'programs', 'wrong', 'liability', 'law'),
@@ -95,7 +95,8 @@ def llms(texts, index):
         row('What the municipalities say themselves', 'data/v1/findings.csv', 'what the own plans of 14 municipalities say about their sidewalks, with the plan, page, date and what each figure counts. Cite the municipality for it'),
         row('Accessibility plans', 'data/v1/accessibility-plans.csv', 'how far the accessibility plan of each municipality is by the source that was found, with its address, whether it is the municipality or a news report, and the day it was seen. nothing_found does not mean that there is no plan'),
         row('What the columns mean', 'data', 'every column and word, and the terms of each town'),
-        f'- [MCP server]({SOURCE}/blob/master/docs/mcp.md): how to connect to {SITE}/mcp, which answers questions about streets, areas, ramps and crossings, the narrowest sidewalks, the worst streets of a town, and the bad streets around a school, hospital or bus stop, each with its source, its limits and the page with a ready letter to the municipality. It only reads. No account needed', '',
+        f'- [MCP server]({SOURCE}/blob/master/docs/mcp.md): how to connect to {SITE}/mcp, which answers questions about streets, areas, ramps and crossings, the narrowest sidewalks, the worst streets of a town, and the bad streets around a school, hospital or bus stop, each with its source, its limits and the page with a ready letter to the municipality. It only reads. No account needed',
+        f'- [Questions by web address]({SOURCE}/blob/master/docs/api.md): the streets near a point and the narrowest streets of a town by a plain GET request, for apps that do not speak MCP', '',
         '## Pages', '', *(row(name, path, note) for path, name, note in pages), '',
         '## Terms', '',
         row(t('legal.terms'), 'terms', 'what the widths can and cannot tell, and how the data may be used'),

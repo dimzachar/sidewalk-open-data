@@ -1,18 +1,18 @@
-"""The MCP server is open to everybody, so it must not be able to reach what visitors of the map send. Its answers are tested in tests/worker/mcp.test.ts."""
+"""The MCP server and /api/v1/ are open to everybody, so they must not be able to reach what visitors of the map send. Its answers are tested in tests/worker/mcp.test.ts and api.test.ts."""
 import json, re
 from pathlib import Path
 
 WORKER = Path(__file__).parent.parent / 'worker'
 
 def test_it_reads_only_the_published_files():
-    seen, todo, bindings = set(), ['mcp.ts'], set()
+    seen, todo, bindings = set(), ['mcp.ts', 'api.ts'], set()
     while todo:
         name = todo.pop()
         if name in seen: continue
         seen.add(name); code = (WORKER / name).read_text(encoding='utf8')
         todo += re.findall(r'from "\./([\w-]+\.ts)"', code)
         bindings |= set(re.findall(r'\benv\b(?!\s*})(.\w*)', re.sub(r'import .*', '', code)))
-    assert seen == {'mcp.ts', 'bad-streets.ts', 'places.ts', 'streets.ts', 'nearest.ts', 'open-data.ts', 'geometry.ts', 'limits.ts'}
+    assert seen == {'mcp.ts', 'api.ts', 'bad-streets.ts', 'places.ts', 'streets.ts', 'nearest.ts', 'open-data.ts', 'geometry.ts', 'limits.ts'}
     assert bindings == {'.ASSETS', '.ASKS'}       # neither of the databases, and env is never handed on whole
 
 def test_the_guide_names_every_town_for_non_commercial_use_and_the_sidewalks_of_a_repeated_word():
