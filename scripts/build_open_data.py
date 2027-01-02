@@ -533,6 +533,9 @@ def described(texts, towns, sources, lang):
         ('towns/{town}-features.geojson', 'features'), (f'features/{ZOOM}/{{x}}/{{y}}.json', 'feature_tile'), (f'features/{ZOOM}/index.json', 'feature_tiles'))]
     yield 'p', [('code', 'marks'), ' ' + T('field.marks')]
     yield 'p', [T('api.versions')]
+    yield 'p', [T('api.ask')]
+    yield 'table', ['URL', T('meaning')], [[('code', '/api/v1/near?lat=37.9868&lon=23.7343&narrower_than_m=1.5'), T('api.near')], [('code', '/api/v1/narrowest?town=chania'), T('api.narrowest_ask')]]
+    yield 'p', [T('api.ask_limit') + ' (', link(T('api.ask_guide'), 'https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/api.md'), ')']
     yield 'p', [T('api.mcp') + ' ', ('code', '/mcp'), ' (', link(T('api.guide'), 'https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md'), ')']
 
 def plain(name):

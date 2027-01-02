@@ -27,6 +27,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
+| `docs/api.md` | How an app asks for streets by a plain web address |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
 | `scripts/` | Everything that makes the dataset and the site, and puts it online |
 | `tests/` | The data rules, and tests of the map, the Worker and the deploy |
@@ -77,7 +78,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 | What | Limit |
 |---|---|
 | Map and dataset files | None. Cloudflare serves them free without the Worker, also when the Worker's day is used up |
-| `/mcp` | 120 requests a minute per visitor |
+| `/mcp` and `/api/v1/` together | 120 requests a minute per visitor |
 | Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
 | Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day. Those of the Worker itself have as much room of their own |
 | Misses | 5 a visit, 10 a minute per visitor, 30 a minute from everybody. They share the visitor's 10 a minute with reports and faults |
@@ -99,6 +100,14 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 - What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
 - An area is at most 450 m wide, so that it lies in four map squares. Reading more would not fit in the 10 ms of processor time that a free Worker has.
 - One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but single map squares of the dataset, reports, the nightly jobs and a deploy fail until midnight UTC.
+
+## Questions by web address
+
+`/api/v1/near` and `/api/v1/narrowest` give apps the answers of the MCP tools `streets_in_area` and `narrowest_streets` to a plain GET request. [docs/api.md](docs/api.md) is the guide.
+
+- `worker/api.ts` reads the address and calls the same functions as the tools in `worker/mcp.ts`, so the two cannot differ. It may not use the databases either.
+- Programs of other people rely on it. Never rename or remove a parameter or a field, also not in the two shared functions: a breaking change goes to `/api/v2/`. Few addresses on purpose, because one that is online cannot be taken back.
+- It shares the 120 questions a minute of the MCP server, so it adds no room for floods from one address.
 
 ## Rebuilding the dataset
 
